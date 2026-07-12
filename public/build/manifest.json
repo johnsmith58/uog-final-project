@@ -1,0 +1,28 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-CGD4YbaB.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-o2NBGpHh.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/components/EcoPartner/Review.vue"
+    ]
+  },
+  "resources/js/components/EcoPartner/Review.vue": {
+    "file": "assets/Review-Bub-jmJC.js",
+    "name": "Review",
+    "src": "resources/js/components/EcoPartner/Review.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "css": [
+      "assets/Review-B-P1RvKc.css"
+    ]
+  }
+}

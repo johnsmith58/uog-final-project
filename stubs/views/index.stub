@@ -1,0 +1,30 @@
+@extends('layouts.master')
+@section('title', 'Dashboard')
+@section('breadcrumb', '{{NAME}}')
+@section('breadcrumb-info', '{{NAME}} List')
+@section('content')
+    <div class="container">
+        <x-flash-common-errors />
+        <x-flash-message />
+        <div class="row">
+            <div class="col-md-12">
+                <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.{{LOWER_PLURAL_NAME}}" title="{{NAME}} List">
+                    <x-slot name="tbody">
+                        @foreach ($lists as $item)
+                            <tr>
+                                <td>{{ $loop->iteration }}</td>
+
+                                {{-- This is sample code --}}
+                                <td>{{ $item->name }}</td>
+                                <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
+                                {{-- This is sample code --}}
+
+                                <x-table-action :id="$item->id" route-name="admin.{{LOWER_PLURAL_NAME}}" />
+                            </tr>
+                        @endforeach
+                    </x-slot>
+                </x-table-list>
+            </div>
+        </div>
+    </div>
+@endsection

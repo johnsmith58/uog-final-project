@@ -1,0 +1,18 @@
+@extends('layouts.master')
+@section('title', 'Admin')
+@section('breadcrumb', 'Admin')
+@section('breadcrumb-info', 'Edit Admin')
+@section('content')
+    <div class="container">
+        <form action="{{ route('admin.admins.update', $admin->id) }}" method="POST">
+            @method("PATCH")
+            <x-form.form-wrapper form-mode="edit" back-route="{{ route('admin.admins.show', $admin->id) }}" form-title="Admin"
+                :id="$admin->id">
+                @include('admin.admins.form', [
+                    'data' => $admin,
+                    'formMode' => "edit"
+                ])
+            </x-form.form-wrapper>
+        </form>
+    </div>
+@endsection

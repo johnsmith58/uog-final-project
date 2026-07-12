@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace $NAMESPACE$;
+
+use $INTERFACE_NAMESPACE$;
+use $BASE_REPOSITORY$;
+use $MODEL$;
+
+class $CLASS_NAME$Repository extends $BASE_REPOSITORY_NAME$ implements $INTERFACE_NAME$
+{
+    public function model(): String
+    {
+        return $CLASS_NAME$::class;
+    }
+}

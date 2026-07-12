@@ -1,0 +1,18 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use $INTERFACE_NAMESPACE$;
+use $SERVICE_INTERFACE_NAMESPACE$;
+
+class $CLASS_NAME$Service implements $CLASS_NAME$ServiceInterface
+{
+    protected $repository;
+
+    public function __construct($CLASS_NAME$RepositoryInterface $repository)
+    {
+        $this->repository = $repository;
+    }
+
+    // Add methods specific to your service here
+}

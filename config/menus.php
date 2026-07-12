@@ -1,0 +1,280 @@
+<?php
+return [
+    "sidebars" => [
+        [
+            "title" => "Main",
+            "menus" => [
+                [
+                    "title" => "Dashboard",
+                    "route" => "admin.dashboard",
+                    "default_params" => null,
+                    "svg_icon" => "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'>
+                          <rect x='2' y='2' width='9' height='9' rx='2' fill='currentColor'></rect>
+                          <rect opacity='0.3' x='13' y='2' width='9' height='9' rx='2' fill='currentColor'></rect>
+                          <rect opacity='0.3' x='13' y='13' width='9' height='9' rx='2' fill='currentColor'></rect>
+                          <rect opacity='0.3' x='2' y='13' width='9' height='9' rx='2' fill='currentColor'></rect>
+                        </svg>",
+                    "permissions" => [],
+                    "tags" => ["admin"],
+                    "menus" => []
+                ]
+            ]
+        ],
+        // [
+        //     "title" => "Patient",
+        //     "menus" => [
+        //         [
+        //             "title" => "Patient",
+        //             "route" => "admin.users.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-people-fill"></i>',
+        //             "permissions" => ['view_user'],
+        //             "tags" => ["users", "users/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Patient Default Folder",
+        //             "route" => "admin.patient_default_folder.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-folder2-open"></i>',
+        //             "permissions" => [],
+        //             "tags" => ["patient_default_folder", "patient_default_folder/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Invoices",
+        //             "route" => "admin.invoices.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-receipt-cutoff"></i>',
+        //             "permissions" => [],
+        //             "tags" => ["invoices", "invoices/*"],
+        //             "menus" => []
+        //         ]
+        //     ]
+        // ],
+        // [
+        //     "title" => "Content Management",
+        //     "menus" => [
+        //         [
+        //             "title" => "News",
+        //             "svg_icon" => '<i class="bi bi-newspaper"></i>',
+        //             "permissions" => ['view_news_category'],
+        //             "tags" => ["news-categories", "news-categories/*", "news", "news/*"],
+        //             "menus" => [
+        //                 [
+        //                     "title" => "News Category",
+        //                     "route" => "admin.news-categories.index",
+        //                     "default_params" => [
+        //                         "page" => 1,
+        //                         "per_page" => 10,
+        //                         "order_by" => "desc"
+        //                     ],
+        //                     "svg_icon" => '<i class="bi bi-list-task"></i>',
+        //                     "permissions" => ['view_news_category'],
+        //                     "tags" => ["news-categories", "news-categories/*"],
+        //                     "menus" => []
+        //                 ],
+        //                 [
+        //                     "title" => "News",
+        //                     "route" => "admin.news.index",
+        //                     "default_params" => [
+        //                         "page" => 1,
+        //                         "per_page" => 10,
+        //                         "order_by" => "desc"
+        //                     ],
+        //                     "svg_icon" => '<i class="bi bi-newspaper"></i>',
+        //                     "permissions" => ['view_news'],
+        //                     "tags" => ["news", "news/*"],
+        //                     "menus" => []
+        //                 ]
+        //             ]
+        //         ],
+        //         [
+        //             "title" => "FAQs",
+        //             "route" => "admin.faqs.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-newspaper"></i>',
+        //             "permissions" => ['view_faq'],
+        //             "tags" => ["faqs", "faqs/*", "faq-categories", "faq-categories/*"],
+        //             "menus" => [
+        //                 [
+        //                     "title" => "FAQ Category",
+        //                     "route" => "admin.faq-categories.index",
+        //                     "default_params" => [
+        //                         "page" => 1,
+        //                         "per_page" => 10,
+        //                         "order_by" => "desc"
+        //                     ],
+        //                     "svg_icon" => '<i class="bi bi-list-task"></i>',
+        //                     "permissions" => ['view_faq_category'],
+        //                     "tags" => ["faq-categories", "faq-categories/*"],
+        //                     "menus" => []
+        //                 ],
+        //                 [
+        //                     "title" => "FAQs",
+        //                     "route" => "admin.faqs.index",
+        //                     "default_params" => [
+        //                         "page" => 1,
+        //                         "per_page" => 10,
+        //                         "order_by" => "desc"
+        //                     ],
+        //                     "svg_icon" => '<i class="bi bi-newspaper"></i>',
+        //                     "permissions" => ['view_faq'],
+        //                     "tags" => ["faqs", "faqs/*"],
+        //                     "menus" => []
+        //                 ]
+        //             ]
+        //         ]
+        //     ]
+        // ],
+        // [
+        //     "title" => "Bookings",
+        //     "menus" => [
+        //         [
+        //             "title" => "Services",
+        //             "route" => "admin.services.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-list-task"></i>',
+        //             "permissions" => ['view_service'],
+        //             "tags" => ["services", "services/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Practitioner",
+        //             "route" => "admin.practitioners.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-person-check-fill"></i>',
+        //             "permissions" => ['view_practitioner'],
+        //             "tags" => ["practitioners", "practitioners/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Consultation Methods",
+        //             "route" => "admin.consultation_methods.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-list-task"></i>',
+        //             "permissions" => ['view_consultation_method'],
+        //             "tags" => ["consultation_methods", "consultation_methods/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Bookings",
+        //             "route" => "admin.bookings.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-calendar2-check-fill"></i>',
+        //             "permissions" => ["view_booking"],
+        //             "tags" => ["bookings", "bookings/*"],
+        //             "menus" => []
+        //         ],
+        //         [
+        //             "title" => "Online Appointment Booking",
+        //             "route" => "admin.online_appointment_booking.index",
+        //             "default_params" => [
+        //                 "page" => 1,
+        //                 "per_page" => 10,
+        //                 "order_by" => "desc"
+        //             ],
+        //             "svg_icon" => '<i class="bi bi-calendar-week"></i>',
+        //             "permissions" => [],
+        //             "tags" => ["online_appointment_booking", "online_appointment_booking/*"],
+        //             "menus" => []
+        //         ],
+        //     ]
+        // ],
+        [
+            "title" => "User Management",
+            "menus" => [
+                [
+                    "title" => "Admin/Staff",
+                    "route" => "admin.admins.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
+                    "permissions" => ["view_admin"],
+                    "tags" => ["admins", "admins/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "Roles",
+                    "route" => "admin.roles.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["roles", "roles/*"],
+                    "menus" => []
+                ]
+            ]
+        ],
+        [
+            "title" => "Setting",
+            "menus" => [
+                [
+                    "title" => "Setting",
+                    "route" => "admin.settings.audit-logs.index",
+                    "svg_icon" => '<i class="bi bi-gear"></i>',
+                    "permissions" => [],
+                    "tags" => ["settings/*"],
+                    "menus" => [
+                        [
+                            "title" => "Audit Log",
+                            "route" => "admin.settings.audit-logs.index",
+                            "default_params" => null,
+                            "svg_icon" => '<i class="bi bi-door-open-fill"></i>',
+                            "permissions" => [],
+                            "tags" => ["settings/audit-log"],
+                            "menus" => []
+                        ],
+                        // [
+                        //     "title" => "Booking Reminder",
+                        //     "route" => "admin.settings.booking-reminder.index",
+                        //     "default_params" => null,
+                        //     "svg_icon" => '<i class="bi bi-door-open-fill"></i>',
+                        //     "permissions" => ["view_booking_reminder"],
+                        //     "tags" => ["settings/booking-reminder"],
+                        //     "menus" => []
+                        // ]
+                    ]
+                ],
+            ]
+        ]
+    ]
+];

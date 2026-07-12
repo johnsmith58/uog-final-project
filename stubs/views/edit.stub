@@ -1,0 +1,18 @@
+@extends('layouts.master')
+@section('title', '{{NAME}}')
+@section('breadcrumb', '{{NAME}}')
+@section('breadcrumb-info', 'Edit {{NAME}}')
+@section('content')
+    <div class="container">
+        <form action="{{ route('admin.{{LOWER_PLURAL_NAME}}.update', ${{LOWER_NAME}}->id) }}" method="POST">
+            @method("PATCH")
+            <x-form.form-wrapper form-mode="edit" back-route="{{ route('admin.{{LOWER_PLURAL_NAME}}.show', ${{LOWER_NAME}}->id) }}" form-title="{{NAME}}"
+                :id="${{LOWER_NAME}}->id">
+                @include('admin.{{KEBAB_PLURAL_NAME}}.form', [
+                    'data' => ${{LOWER_NAME}},
+                    'formMode' => "edit"
+                ])
+            </x-form.form-wrapper>
+        </form>
+    </div>
+@endsection

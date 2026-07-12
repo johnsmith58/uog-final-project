@@ -1,0 +1,334 @@
+@media (min-width: 1400px) {
+    .container,
+    .container-lg,
+    .container-md,
+    .container-sm,
+    .container-xl,
+    .container-xxl {
+        max-width: 1920px !important;
+    }
+}
+#showVariableproduct {
+    display: none;
+}
+/* #change-colour {
+    display: none;
+} */
+.clr-field {
+    width: 100%;
+}
+#user_filter {
+    float: left;
+}
+
+#user_length {
+    float: right;
+}
+
+#DataTables_Table_0_filter {
+    float: left;
+}
+
+#DataTables_Table_0_length {
+    float: right;
+}
+
+.filter-style {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+}
+
+.schedule-date {
+    max-width: 100%;
+    height: 35px;
+    font-size: 10px;
+}
+
+.published-date {
+    max-width: 100%;
+    height: 35px;
+    font-size: 9px;
+}
+/* Begin:Quills editor */
+.editor.ql-container.ql-snow,
+#home-editor,
+#about-us-editor,
+#service-editor {
+    height: 300px;
+    border-radius: 0 0 10px 10px;
+    overflow-y: scroll;
+}
+
+#home-meta-editor {
+    height: 150px;
+    border-radius: 0 0 10px 10px;
+    overflow-y: scroll;
+}
+
+div.ql-html-buttonGroup {
+    position: absolute;
+    bottom: -20px;
+    transform: scale(1.5);
+    left: calc(50% - 60px);
+}
+
+.ql-html-buttonCancel {
+    margin-right: 0 !important;
+    color: #000;
+    background-color: #e4e6ef;
+    border-radius: 5px;
+    font-size: 10px;
+    padding: 3px 8px 3px 8px;
+}
+
+.ql-html-buttonOk {
+    background-color: #009ef7;
+    font-size: 10px;
+    color: #fff;
+    padding: 3px 8px 3px 8px;
+    border-radius: 5px;
+}
+
+.ql-tooltip.ql-editing {
+    left: 0 !important;
+    overflow: auto !important;
+    top: 50px !important;
+}
+
+.ql-formats button {
+    font-size: 15px;
+}
+
+.ql-html-popupTitle {
+    margin-bottom: 15px !important;
+}
+
+.ql-toolbar.ql-snow .ql-picker .ql-fill,
+.ql-toolbar.ql-snow .ql-picker .ql-stroke,
+.ql-toolbar.ql-snow button .ql-fill,
+.ql-toolbar.ql-snow button .ql-stroke {
+    stroke: #000;
+}
+
+.ql-snow .ql-picker .ql-picker-label {
+    color: #000000;
+}
+
+.ql-formats {
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    padding-top: 10px;
+    height: 45px;
+    border-radius: 6px;
+}
+
+div.ql-html-textArea {
+    background: #fff;
+    position: absolute;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: calc(100% - 80px) !important;
+}
+/* End:Quills editor */
+.aside-dark .menu .menu-item.here > .menu-link {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.aside.aside-dark .aside-logo {
+    background-color: #ffffff;
+}
+
+.aside-menu {
+    background-color: #212121;
+}
+
+.aside-dark .menu .menu-item .menu-link.active {
+    background-color: #212121;
+}
+
+.aside-dark
+    .menu
+    .menu-item.hover:not(.here)
+    > .menu-link:not(.disabled):not(.active):not(.here),
+.aside-dark
+    .menu
+    .menu-item:not(.here)
+    .menu-link:hover:not(.disabled):not(.active):not(.here) {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.aside-dark .menu .menu-item .menu-link .menu-title {
+    color: #ffffff;
+}
+
+.aside-dark .menu .menu-item .menu-link.active .menu-title {
+    color: #88a9ff;
+}
+
+.aside-dark .menu .menu-item .menu-section {
+    color: #9ccdff !important;
+}
+
+.aside-dark .menu .menu-item .menu-link .menu-icon,
+.aside-dark .menu .menu-item .menu-link .menu-icon .svg-icon,
+.aside-dark .menu .menu-item .menu-link .menu-icon i {
+    color: #ffffff !important;
+}
+
+.aside-dark
+    .menu
+    .menu-item.hover:not(.here)
+    > .menu-link:not(.disabled):not(.active):not(.here)
+    .menu-bullet
+    .bullet,
+.aside-dark
+    .menu
+    .menu-item:not(.here)
+    .menu-link:hover:not(.disabled):not(.active):not(.here)
+    .menu-bullet
+    .bullet {
+    /* background-color: #111C41; */
+}
+
+#holder-blog-image img,
+#holder-banner-image img,
+#holder-chart-image img,
+#holder-graph-image img,
+#holder-meta-image img {
+    width: 100%;
+    height: 100% !important;
+}
+
+.help-block {
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: 0.925rem;
+    color: #f1416c;
+}
+
+.sticky-sidebar {
+    position: sticky !important;
+    bottom: 0;
+    background-color: #212121 !important;
+}
+
+ul {
+    list-style: none;
+}
+
+.row > * {
+    margin-top: 0 !important;
+}
+
+.ck-content * {
+    all: revert;
+}
+
+.html-content * {
+    font-size: 16px;
+    color: #444758;
+    line-height: 1.5;
+    font-style: normal;
+}
+
+.content {
+    padding: 0 0 30px 0 !important;
+}
+
+/* @media (min-width: 992px) { */
+    .header-fixed.toolbar-fixed .wrapper {
+        padding-top: calc(35px + var(--kt-toolbar-height));
+    }
+/* } */
+
+input[disabled] {
+    color: #b5b5c3 !important;
+    border: none !important;
+}
+
+.form-select-solid {
+    background-color: unset !important;
+    border: 1px solid #e4e6ef !important;
+    /* border-color: unset !important;
+    color: unset !important; */
+}
+
+.sector-type-1 {
+    color: #1d69aa;
+}
+.sector-type-2 {
+    color: #1cac09;
+}
+.sector-type-3 {
+    color: #b9b60b;
+}
+
+.submission-status-1,
+.submission-status-5,
+.submission-status-11 {
+    background-color: #fff4e4;
+    color: #f09f27;
+    border-radius: 6px;
+    padding: 4px 12px;
+}
+.submission-status-6,
+.submission-status-2,
+.submission-status-9 {
+    background-color: #c9f7f5;
+    color: #1bc5bd;
+    border-radius: 6px;
+    padding: 4px 12px;
+}
+.submission-status-0,
+.submission-status-4,
+.submission-status-7 {
+    background-color: #ffe2e5;
+    color: #f64e60;
+    border-radius: 6px;
+    padding: 4px 12px;
+}
+.submission-status-8,
+.submission-status-10 {
+    background-color: #d9f3ff;
+    color: #009ef7;
+    border-radius: 6px;
+    padding: 4px 12px;
+}
+.submission-status-3 {
+    background-color: #f3f6f9;
+    color: #97a6b7;
+    border-radius: 6px;
+    padding: 4px 12px;
+}
+.sector-badge-1 {
+    height: 16px;
+    width: 16px;
+    border-radius: 100px;
+    background-color: #dde5f2;
+}
+.sector-badge-2 {
+    height: 16px;
+    width: 16px;
+    border-radius: 100px;
+    background-color: #b6caf0;
+}
+.sector-badge-3 {
+    height: 16px;
+    width: 16px;
+    border-radius: 100px;
+    background-color: #3977f1;
+}
+
+.sortable-handle {
+    cursor: move;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+}
+.assessor-item {
+    margin-bottom: 0.75rem;
+}

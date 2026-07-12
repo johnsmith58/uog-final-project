@@ -1,0 +1,22 @@
+@extends('layouts.master')
+@section('title', '{{NAME}}')
+@section('breadcrumb', '{{NAME}}')
+@section('breadcrumb-info', '{{NAME}} Details')
+@section('content')
+    <div class="container">
+        <x-flash-common-errors />
+        <x-flash-message />
+
+        <x-detail-view :model="${{LOWER_NAME}}" form-title="{{NAME}} Details" edit-route="admin.{{LOWER_PLURAL_NAME}}.edit" :id="${{LOWER_NAME}}->id">
+            {{-- This is sample code --}}
+            <div class="row mb-7">
+                <label class="col-lg-4 fw-semibold text-muted">{{NAME}} Name</label>
+                <div class="col-lg-8">
+                    <span class="fw-bold fs-6 text-gray-800">{{ ${{LOWER_NAME}}->name }}</span>
+                </div>
+            </div>
+            {{-- This is sample code --}}
+        </x-detail-view>
+
+    </div>
+@endsection

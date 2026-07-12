@@ -1,0 +1,54 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\CommonController;
+use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserProfileController;
+
+require __DIR__ . '/auth.php';
+
+Route::group(['middleware' => 'auth', 'as' => 'admin.'], function () {
+
+    //dashboard
+    Route::get('/', [DashboardController::class, 'dashboardView'])->name('dashboard');
+    Route::get('admin', [DashboardController::class, 'dashboardView'])->name('dashboard');
+
+    Route::get('/barchar-data-by-filter/{filter}/{type}', [DashboardController::class, 'getBarChartDataByFilter'])->name('barchar-data-by-filter');
+
+    //users
+    Route::resource('users', UserController::class);
+
+    //common
+    Route::post('common/switch/{modelName}/{modelId}/{colName}', [CommonController::class, 'switchActive'])->name('common.switch-active');
+    Route::get('common/get-ids/{modelName}', [CommonController::class, 'getIds'])->name('common.get-ids');
+    Route::post('common/bulk-actions', [CommonController::class, 'bulkActions'])->name('common.bulk-actions');
+    Route::post('common/import-excel/{modelName}', [CommonController::class, 'importExcel'])->name('common.import-excel');
+
+    Route::resource('roles', RoleController::class);
+
+    Route::resource('admins', AdminController::class);
+
+    //setting
+    Route::group(['as' => 'settings.', 'prefix' => 'settings'], function () {
+        Route::get('audit-log', [AuditLogController::class, 'logIndex'])->name('audit-logs.index');
+    });
+
+    Route::get('auth/user/{authId}', [UserProfileController::class, 'loginUser'])->name('auth.user');
+    Route::get('auth/user/edit/{authId}', [UserProfileController::class, 'editLoginUser'])->name('auth.user.edit');
+    Route::patch('auth/user/update/{authId}', [UserProfileController::class, 'updateLoginUser'])->name('auth.user.update');
+
+    Route::post('get-user-attachment-datas', [UserController::class, 'getUserAttachmentData'])->name('get-user-attachment-data');
+
+    Route::post('get-user-invoice-datas', [UserController::class, 'getUserInvoiceData'])->name('get-user-invoice-data');
+
+    Route::group(['prefix' => 'laravel-filemanager'], function () {
+        \UniSharp\LaravelFilemanager\Lfm::routes();
+    });
+});
+
+
+Route::view('/{any}', 'errors.404')->where('any', '.*');

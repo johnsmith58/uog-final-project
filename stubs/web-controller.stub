@@ -1,0 +1,91 @@
+<?php
+
+namespace {{NAMESPACE}};
+
+use App\Http\Controllers\Controller;
+use App\Http\Interfaces\Repositories\Admin\{{MODEL_NAME}}RepositoryInterface;
+use App\Http\Interfaces\Services\Admin\{{MODEL_NAME}}ServiceInterface;
+use App\Http\Requests\Admin\{{MODEL_NAME}}Request;
+use App\Models\{{MODEL_NAME}};
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
+
+class {{CLASS_NAME}} extends Controller
+{
+    /**
+     * This is sample format
+     */
+
+    private $repository, $service;
+
+    public function __construct({{MODEL_NAME}}RepositoryInterface $repository, {{MODEL_NAME}}ServiceInterface $service)
+    {
+        $this->repository = $repository;
+        $this->service = $service;
+    }
+
+    public function index({{MODEL_NAME}}Request $request)
+    {
+        $lists = $this->repository->getAllByRequest($request);
+        $tbHeaders = $this->getListHeaders();
+        return view('admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.index', compact(['lists', 'tbHeaders']));
+    }
+
+    private function getListHeaders(): array
+    {
+        return [
+            [
+                "title" => "Name",
+                "is_sort" => true,
+                "column" => "name"
+            ],
+            [
+                "title" => "Created At",
+                "is_sort" => true,
+                "column" => "created_at"
+            ]
+        ];
+    }
+
+    public function create()
+    {
+        return view('admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.create');
+    }
+
+    public function store({{MODEL_NAME}}Request $request)
+    {
+        ${{MODEL_NAME_CAMEL_CASE}} = $this->service->store($request->validated());
+
+        Session::flash('alert-success', __('dashboard.create_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+
+        return redirect()->route("admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.show", ${{MODEL_NAME_CAMEL_CASE}}->id);
+    }
+
+    public function show({{MODEL_NAME}} ${{MODEL_NAME_CAMEL_CASE}})
+    {
+        return view('admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.show', compact(['{{MODEL_NAME_CAMEL_CASE}}']));
+    }
+
+    public function edit({{MODEL_NAME}} ${{MODEL_NAME_CAMEL_CASE}})
+    {
+        return view('admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.edit', compact(['{{MODEL_NAME_CAMEL_CASE}}']));
+    }
+
+    public function update({{MODEL_NAME}}Request $request, {{MODEL_NAME}} ${{MODEL_NAME_CAMEL_CASE}})
+    {
+        ${{MODEL_NAME_CAMEL_CASE}} = $this->service->update(${{MODEL_NAME_CAMEL_CASE}}, $request->validated());
+
+        Session::flash('alert-success', __('dashboard.update_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+
+        return redirect()->route("admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.show", ${{MODEL_NAME_CAMEL_CASE}}->id);
+    }
+
+    public function destroy({{MODEL_NAME}} ${{MODEL_NAME_CAMEL_CASE}})
+    {
+        $this->service->destroy(${{MODEL_NAME_CAMEL_CASE}});
+
+        Session::flash('alert-success', __('dashboard.destroy_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+
+        return redirect()->back();
+    }
+}

@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UserProfileRequest;
+use Illuminate\Http\Request;
+use App\Models\Admin;
+use Illuminate\Support\Facades\Hash;
+use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
+use Illuminate\Support\Facades\Session;
+
+class UserProfileController extends Controller
+{
+
+    private $service;
+
+    public function __construct( AdminServiceInterface $service )
+    {
+
+        $this->service = $service;
+
+    }
+
+    public function loginUser(string $authId)
+    {
+        $data = auth()->user();
+        return view('admin.user-profile.show', compact(['data']));
+    }
+
+    public function editLoginUser(string $authId)
+    {
+        $data = auth()->user();
+        return view('admin.user-profile.edit', compact(['data']));
+    }
+
+    public function updateLoginUser(UserProfileRequest $request, string $authId)
+    {
+        $admin = Admin::find($authId);
+        $admin = $this->service->updateLoginUser($admin, $request->validated());
+
+        if(!$admin){
+             return back()->with(['com-errors' => "Your old password doesn't match"]);
+        }
+
+        Session::flash('alert-success', __('dashboard.update_' . getModelClassName($admin) . '_success'));
+
+        return view('admin.user-profile.show', ['data' => $admin]);
+
+    }
+
+}
