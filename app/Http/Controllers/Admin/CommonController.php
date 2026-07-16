@@ -311,4 +311,21 @@ class CommonController extends Controller
             throw new Exception($e->getMessage());
         }
     }
+
+    public function updateLocale(Request $request)
+    {
+        $request->validate([
+            'lang' => 'required|in:en,mm,jp',
+        ]);
+
+        $lang = $request->input('lang');
+
+        // Set the locale in the session
+        $request->session()->put('locale', $lang);
+
+        // Optionally, you can also set the locale for the current request
+        app()->setLocale($lang);
+
+        return redirect()->back();
+    }
 }

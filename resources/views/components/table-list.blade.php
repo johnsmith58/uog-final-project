@@ -50,7 +50,7 @@
                                 {{-- @can("create_$permission") --}}
                                 <div class="d-flex justify-content-end" data-kt-customer-table-toolbar="base">
                                     <a href="{{ route("$routeName.create", $createParam) }}"
-                                        class="btn-sm btn btn-primary"><i class="fa fa-plus"></i> Add New </a>
+                                        class="btn-sm btn btn-primary"><i class="fa fa-plus"></i> {{ __('default.add_new') }} </a>
                                 </div>
                                 {{-- @endcan --}}
                             @endif
@@ -65,7 +65,7 @@
                         <div class="flex items-center flex-nowrap">
                             <i class="bi bi-search fs-2 mr-3"></i>
                             <input type="text" class="form-control" autocomplete="false"
-                                placeholder="Search by keyword..." name="search" value="{{ request()->search }}"
+                                placeholder="{{ __('default.search_by_keyword') }}" name="search" value="{{ request()->search }}"
                                 id="search_input"
                                 style="border-top-right-radius: .625rem !important; border-bottom-right-radius: .625rem !important; min-width: 300px;" />
                         </div>
@@ -90,9 +90,10 @@
                                             <select id="bulk_actions_select" class="form-select form-select-solid"
                                                 data-control="select2" data-placeholder="Select an option"
                                                 data-hide-search="true">
-                                                <option disabled selected>Bulk Actions</option>
-                                                <option data-message="Are you sure to delete all?" value="delete_all">
-                                                    Delete All</option>
+                                                <option disabled selected>{{ __('default.bulk_actions') }}</option>
+                                                <option data-message="{{ __('default.delete_all') }}" value="delete_all">
+                                                    {{ __('default.delete_all') }}
+                                                </option>
                                             </select>
                                         </div>
                                     </div>
@@ -136,12 +137,12 @@
                                 <span class="indicator-progress">
                                     <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
                                 </span>
-                                <span class="select_all_text ml-3 underline">Select all {{ $list->total() }}</span>
+                                <span class="select_all_text ml-3 underline">{{ __('default.select_all') }} {{ $list->total() }}</span>
                             </button>
 
                             <button type="button" class="text-md font-medium underline text-red-500"
                                 id="deselect_all_click">
-                                Deselect all
+                                {{ __('default.deselect_all') }}
                             </button>
                         </div>
                     </div>
@@ -216,7 +217,7 @@
                                     </th>
                                 @endforeach
                                 @if ($disableAction)
-                                    <th class="text-end min-w-[120px] sorting_disabled action-td">Actions</th>
+                                    <th class="text-end min-w-[120px] sorting_disabled action-td">{{ __('default.action') }}</th>
                                 @endif
                             </tr>
                         </thead>
@@ -229,8 +230,7 @@
                     <div
                         class="col-sm-12 col-md-5 d-flex align-items-center justify-content-center justify-content-md-start">
                         @if ($typeOfRoute == 'index')
-                            <span class='text-gray-500 text-sm'>Displaying items from {{ $list->currentPage() }} to
-                                {{ $list->perPage() }} of total {{ $list->total() }} items.</span>
+                            <span class='text-gray-500 text-sm'>{{ __('default.diplaying_items_from') }} {{ $list->currentPage() }} {{ __('default.to') }} {{ $list->perPage() }} {{ __('default.of') }} {{ $list->total() }} {{ __('default.items') }}.</span>
                         @endif
                     </div>
                     <div

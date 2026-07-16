@@ -4,8 +4,7 @@
             <div class="btn btn-icon btn-active-light-primary w-30px h-30px w-md-40px h-md-40px"
                 id="kt_aside_mobile_toggle">
                 <span class="svg-icon svg-icon-1">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                        fill="none">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path d="M21 7H3C2.4 7 2 6.6 2 6V4C2 3.4 2.4 3 3 3H21C21.6 3 22 3.4 22 4V6C22 6.6 21.6 7 21 7Z"
                             fill="currentColor" />
                         <path opacity="0.3"
@@ -35,7 +34,7 @@
                                 @foreach ($k1['menus'] as $k1)
                                     <div class="menu-item">
                                         <a class="menu-link py-3 items-center" href="{{ route($k1['route']) }}">
-                                            <span class="menu-title">{{ $k1['title'] }}</span>
+                                            <span class="menu-title">{{ __($k1['title']) }}</span>
                                         </a>
                                     </div>
                                 @endforeach
@@ -43,7 +42,7 @@
                                 <div data-kt-menu-trigger="click" data-kt-menu-placement="bottom-start"
                                     class="menu-item menu-lg-down-accordion me-lg-1">
                                     <span class="menu-link py-3">
-                                        <span class="menu-title">{{ $k1['title'] }}</span>
+                                        <span class="menu-title">{{ __($k1['title']) }}</span>
                                         <span class="menu-arrow d-lg-none"></span>
                                     </span>
                                     <div
@@ -51,15 +50,14 @@
                                         @foreach ($k1['menus'] as $k2)
                                             @if (count($k2['menus']) > 0)
                                                 <div data-kt-menu-trigger="{default:'click', lg: 'hover'}"
-                                                    data-kt-menu-placement="right-start"
-                                                    class="menu-item menu-lg-down-accordion">
+                                                    data-kt-menu-placement="right-start" class="menu-item menu-lg-down-accordion">
                                                     <span class="menu-link py-3">
                                                         <span class="menu-icon">
                                                             <!--begin::Svg Icon | path: icons/duotune/ecommerce/ecm007.svg-->
                                                             {!! $k2['svg_icon'] !!}
                                                             <!--end::Svg Icon-->
                                                         </span>
-                                                        <span class="menu-title">{{ $k2['title'] }}</span>
+                                                        <span class="menu-title">{{ __($k2['title']) }}</span>
                                                         <span class="menu-arrow"></span>
                                                     </span>
                                                     <div
@@ -74,8 +72,7 @@
                                                                         <span class="menu-bullet">
                                                                             <span class="bullet bullet-dot"></span>
                                                                         </span>
-                                                                        <span
-                                                                            class="menu-title">{{ $k3['title'] }}</span>
+                                                                        <span class="menu-title">{{ __($k3['title']) }}</span>
                                                                         <span class="menu-arrow"></span>
                                                                     </span>
                                                                     <div
@@ -83,13 +80,11 @@
                                                                         @foreach ($k3['menus'] as $k4)
                                                                             <div class="menu-item">
                                                                                 <a class="menu-link py-3"
-                                                                                href="{{ isset($k4['default_params']) && $k4['default_params'] != null ? route($k4['route'], $k4['default_params']) : route($k4['route']) }}">
+                                                                                    href="{{ isset($k4['default_params']) && $k4['default_params'] != null ? route($k4['route'], $k4['default_params']) : route($k4['route']) }}">
                                                                                     <span class="menu-bullet">
-                                                                                        <span
-                                                                                            class="bullet bullet-dot"></span>
+                                                                                        <span class="bullet bullet-dot"></span>
                                                                                     </span>
-                                                                                    <span
-                                                                                        class="menu-title">{{ $k4['title'] }}</span>
+                                                                                    <span class="menu-title">{{ __($k4['title']) }}</span>
                                                                                 </a>
                                                                             </div>
                                                                         @endforeach
@@ -98,12 +93,11 @@
                                                             @else
                                                                 <div class="menu-item">
                                                                     <a class="menu-link py-3"
-                                                                    href="{{ isset($k3['default_params']) && $k3['default_params'] != null ? route($k3['route'], $k3['default_params']) : route($k3['route']) }}">
+                                                                        href="{{ isset($k3['default_params']) && $k3['default_params'] != null ? route($k3['route'], $k3['default_params']) : route($k3['route']) }}">
                                                                         <span class="menu-bullet">
                                                                             <span class="bullet bullet-dot"></span>
                                                                         </span>
-                                                                        <span
-                                                                            class="menu-title">{{ $k3['title'] }}</span>
+                                                                        <span class="menu-title">{{ __($k3['title']) }}</span>
                                                                     </a>
                                                                 </div>
                                                             @endif
@@ -122,7 +116,7 @@
                                                             {!! $k2['svg_icon'] !!}
                                                             <!--end::Svg Icon-->
                                                         </span>
-                                                        <span class="menu-title">{{ $k2['title'] }}</span>
+                                                        <span class="menu-title">{{ __($k2['title']) }}</span>
                                                     </a>
                                                 </div>
                                             @endif
@@ -173,84 +167,75 @@
                     <!--end::Menu separator-->
                     <!--begin::Menu item-->
                     <div class="menu-item px-5">
-                        <a href={{ route('admin.auth.user', Auth::user()->id) }} class="menu-link px-5">My
-                            Profile</a>
+                        <a href={{ route('admin.auth.user', Auth::user()->id) }} class="menu-link px-5">{{ __('default.my_profile') }}</a>
                     </div>
                     <!--end::Menu item-->
-                    <!--begin::Menu item-->
-                    {{-- <div class="menu-item px-5">
-                        <a href="../../demo1/dist/apps/projects/list.html" class="menu-link px-5">
-                            <span class="menu-text">My Projects</span>
-                            <span class="menu-badge">
-                                <span class="badge badge-light-danger badge-circle fw-bolder fs-7">3</span>
-                            </span>
-                        </a>
-                    </div>
-                    <!--end::Menu item-->
-                    <!--begin::Menu item-->
                     <div class="menu-item px-5" data-kt-menu-trigger="hover" data-kt-menu-placement="left-start">
                         <a href="#" class="menu-link px-5">
-                            <span class="menu-title">My Subscription</span>
-                            <span class="menu-arrow"></span>
+                            <span class="menu-title position-relative">{{ __('default.language') }}
+                                <span class="fs-8 rounded bg-light px-3 py-2 position-absolute translate-middle-y top-50 end-0 d-flex">
+                                    @php
+                                        $currentLocaleLabel = match (app()->getLocale()) {
+                                            'mm' => __('default.myanmar'),
+                                            'jp' => __('default.japanese'),
+                                            default => __('default.english'),
+                                        };
+                                        $currentLocaleFlag = match (app()->getLocale()) {
+                                            'mm' => asset('backend/media/flags/myanmar.svg'),
+                                            'jp' => asset('backend/media/flags/japan.svg'),
+                                            default => asset('backend/media/flags/united-kingdom.svg'),
+                                        };
+                                    @endphp
+                                    {{ $currentLocaleLabel }}
+                                    <img class="w-15px h-15px rounded-1 ms-2" src="{{ $currentLocaleFlag }}" alt="">
+                                </span>
+                            </span>
                         </a>
                         <!--begin::Menu sub-->
-                        <div class="menu-sub menu-sub-dropdown w-175px py-4">
+                        <div class="menu-sub menu-sub-dropdown w-175px py-4" style="">
+                            @php
+                                $currentRouteName = request()->route() ? request()->route()->getName() : null;
+                                $currentRouteParams = request()->route() ? request()->route()->parameters() : [];
+                                $currentQueryParams = request()->query();
+                            @endphp
                             <!--begin::Menu item-->
                             <div class="menu-item px-3">
-                                <a href="../../demo1/dist/account/referrals.html" class="menu-link px-5">Referrals</a>
+                                <a href="{{ route('common.update-locale', ['lang' => 'en']) }}"
+                                   class="menu-link d-flex px-5 {{ app()->getLocale() === 'en' ? 'active' : '' }}">
+                                    <span class="symbol symbol-20px me-4">
+                                        <img class="rounded-1" src="{{ asset('backend/media/flags/united-kingdom.svg') }}" alt="">
+                                    </span>{{ __('default.english') }}
+                                </a>
                             </div>
                             <!--end::Menu item-->
                             <!--begin::Menu item-->
                             <div class="menu-item px-3">
-                                <a href="../../demo1/dist/account/billing.html" class="menu-link px-5">Billing</a>
+                                <a href="{{ route('common.update-locale', ['lang' => 'mm']) }}"
+                                   class="menu-link d-flex px-5 {{ app()->getLocale() === 'mm' ? 'active' : '' }}">
+                                    <span class="symbol symbol-20px me-4">
+                                        <img class="rounded-1" src="{{ asset('backend/media/flags/myanmar.svg') }}" alt="">
+                                    </span>{{ __('default.myanmar') }}
+                                </a>
                             </div>
                             <!--end::Menu item-->
                             <!--begin::Menu item-->
                             <div class="menu-item px-3">
-                                <a href="../../demo1/dist/account/statements.html" class="menu-link px-5">Payments</a>
-                            </div>
-                            <!--end::Menu item-->
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <a href="../../demo1/dist/account/statements.html" class="menu-link d-flex flex-stack px-5">Statements
-                                <i class="fas fa-exclamation-circle ms-2 fs-7" data-bs-toggle="tooltip" title="" data-bs-original-title="View your statements" aria-label="View your statements"></i></a>
-                            </div>
-                            <!--end::Menu item-->
-                            <!--begin::Menu separator-->
-                            <div class="separator my-2"></div>
-                            <!--end::Menu separator-->
-                            <!--begin::Menu item-->
-                            <div class="menu-item px-3">
-                                <div class="menu-content px-3">
-                                    <label class="form-check form-switch form-check-custom form-check-solid">
-                                        <input class="form-check-input w-30px h-20px" type="checkbox" value="1" checked="checked" name="notifications">
-                                        <span class="form-check-label text-muted fs-7">Notifications</span>
-                                    </label>
-                                </div>
+                                <a href="{{ route('common.update-locale', ['lang' => 'jp']) }}"
+                                   class="menu-link d-flex px-5 {{ app()->getLocale() === 'jp' ? 'active' : '' }}">
+                                    <span class="symbol symbol-20px me-4">
+                                        <img class="rounded-1" src="{{ asset('backend/media/flags/japan.svg') }}" alt="">
+                                    </span>{{ __('default.japanese') }}
+                                </a>
                             </div>
                             <!--end::Menu item-->
                         </div>
                         <!--end::Menu sub-->
                     </div>
-                    <!--end::Menu item-->
-                    <!--begin::Menu item-->
-                    <div class="menu-item px-5">
-                        <a href="../../demo1/dist/account/statements.html" class="menu-link px-5">My Statements</a>
-                    </div>
-                    <!--end::Menu item-->
-                    <!--begin::Menu separator-->
-                    <div class="separator my-2"></div>
-                    <!--end::Menu separator-->
-                    <!--begin::Menu item-->
-                    <div class="menu-item px-5 my-1">
-                        <a href="../../demo1/dist/account/settings.html" class="menu-link px-5">Account Settings</a>
-                    </div> --}}
-                    <!--end::Menu item-->
                     <!--begin::Menu item-->
                     <div class="menu-item px-5">
                         <a class="menu-link px-5" href="{{ url('logout') }}"
                             onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                            Sign Out
+                            {{ __('default.sign_out') }}
                             <form id="logout-form" action="{{ route('logout') }}" method="POST">
                                 @csrf
                             </form>

@@ -11,7 +11,12 @@ use App\Http\Controllers\Admin\UserProfileController;
 
 require __DIR__ . '/auth.php';
 
-Route::group(['middleware' => 'auth', 'as' => 'admin.'], function () {
+Route::get('common/locale', [CommonController::class, 'updateLocale'])->name('common.update-locale');
+
+Route::group([
+    'middleware' => ['auth', 'locale'],
+    'as' => 'admin.'
+], function () {
 
     //dashboard
     Route::get('/', [DashboardController::class, 'dashboardView'])->name('dashboard');

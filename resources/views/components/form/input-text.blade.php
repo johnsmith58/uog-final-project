@@ -6,7 +6,7 @@
                 type="{{ $inputType }}"
                 name="{{ $inputName }}"
                 class="form-control form-control-lg form-control-solid"
-                placeholder="Enter {{ $inputTitle }}..."
+                placeholder="{{ $inputTitle }} {{ __('default.enter') }}..."
                 value="{{ old($inputName) ?? $inputValue }}" {{ $inputActive ? '' : 'readonly' }}
                 @if($isRequired) required @endif
             />

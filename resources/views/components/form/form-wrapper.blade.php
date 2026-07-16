@@ -23,7 +23,7 @@
                 onclick="window.location.href='{{ str_replace('&amp;', '&', $backRoute) }}'">
                 <div class="flex items-center">
                     <img src="{{ asset('backend/media/icons/duotune/akar-icons_arrow-back.svg') }}" style="width: 17px;" alt="" class="mr-2" />
-                    <span>Back</span>
+                    <span>{{ __('default.cancel') }}</span>
                 </div>
             </button>
         @endif
@@ -39,7 +39,7 @@
         @if($isSaveBtnHide == false)
         <button id="saveButton" type="submit" class="btn btn-primary btn-sm" onclick="handleSaveClick(this)"
             data-submit="save" data-icon='<i class="bi bi-pencil-square"></i> Save'>
-            <i class="bi bi-pencil-square"></i> Save Changes
+            <i class="bi bi-pencil-square"></i> {{ __('default.save_changes') }}
         </button>
         @endif
         @if ($isPreviewBtnHide == false)
@@ -57,7 +57,7 @@
         @if ($isBackBtnHide == false)
             <button class="btn btn-secondary btn-sm cancel text-gray-600 font-semibold" type="button"
                 onclick="window.location.href='{{ str_replace('&amp;', '&', $backRoute) }}'">
-                Cancel
+                {{ __('default.cancel') }}
             </button>
         @endif
     </div>

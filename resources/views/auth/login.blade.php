@@ -60,14 +60,14 @@
 								<!--begin::Heading-->
 								<div class="mb-10">
 									<!--begin::Title-->
-									<h1 class="text-dark mb-3">Sign In</h1>
+									<h1 class="text-dark mb-3">{{ __('default.sign_in') }}</h1>
 									<!--end::Title-->
 								</div>
 								<!--begin::Heading-->
 								<!--begin::Input group-->
 								<div class="fv-row mb-10">
 									<!--begin::Label-->
-									<label class="form-label fs-6 fw-bolder text-dark">Username</label>
+									<label class="form-label fs-6 fw-bolder text-dark">{{ __('default.username') }}</label>
 									<!--end::Label-->
 									<!--begin::Input-->
                                     <input id="username" type="text" style="background-color: #fff;" class="form-control form-control-lg form-control-solid @error('username') is-invalid @enderror" name="username" value="{{ old('username') }}"  autocomplete="username" autofocus>
@@ -85,12 +85,12 @@
 									<!--begin::Wrapper-->
 									<div class="d-flex flex-stack mb-2">
 										<!--begin::Label-->
-										<label class="form-label fw-bolder text-dark fs-6 mb-0">Password</label>
+										<label class="form-label fw-bolder text-dark fs-6 mb-0">{{ __('default.password') }}</label>
 										<!--end::Label-->
 										<!--begin::Link-->
                                         @if (Route::has('password.request'))
                                             <a class="link-primary fs-6 fw-bolder" href="{{ route('password.request') }}">
-												Forgot Password?
+												{{ __('default.forget_password') }}
                                             </a>
                                         @endif
 										<!--end::Link-->
@@ -112,7 +112,7 @@
 											<input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
 
 											<label class="form-check-label" for="remember">
-												{{ __('Remember Me') }}
+												{{ __('default.remember_me') }}
 											</label>
 										</div>
 									</div>
@@ -122,7 +122,7 @@
 								<div class="">
 									<!--begin::Submit button-->
                                     <button id="saveButton" type="submit" class="btn btn-primary btn-lg" onclick="handleSaveClick(this)"
-                                        data-submit="save" data-icon='<i class="bi bi-pencil-square"></i> Save'> Login
+                                        data-submit="save" data-icon='<i class="bi bi-pencil-square"></i> Save'> {{ __('default.login') }}
                                     </button>
 									<!--end::Submit button-->
 								</div>

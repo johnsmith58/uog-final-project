@@ -50,7 +50,7 @@
                         <div class="menu-item">
                             <div class="menu-content pt-8 pb-2">
                                 <span
-                                    class="menu-section text-muted text-uppercase fs-8 ls-1">{{ $k1['title'] }}</span>
+                                    class="menu-section text-muted text-uppercase fs-8 ls-1">{{ __($k1['title']) }}</span>
                             </div>
                         </div>
                     @endif
@@ -65,7 +65,7 @@
                                             {!! $k2['svg_icon'] !!}
                                             <!--end::Svg Icon-->
                                         </span>
-                                        <span class="menu-title">{{ $k2['title'] }}</span>
+                                        <span class="menu-title">{{ __($k2['title']) }}</span>
                                     </a>
                                 </div>
                             @else
@@ -79,7 +79,7 @@
                                             </span>
                                             <!--end::Svg Icon-->
                                         </span>
-                                        <span class="menu-title">{{ $k2['title'] }}</span>
+                                        <span class="menu-title">{{ __($k2['title']) }}</span>
                                         <span class="menu-arrow"></span>
                                     </span>
                                     <div class="menu-sub menu-sub-accordion menu-active-bg {{ active($k2['tags'], 'here show') }}">
@@ -92,7 +92,7 @@
                                                             <span class="menu-bullet">
                                                                 <span class="bullet bullet-dot"></span>
                                                             </span>
-                                                            <span class="menu-title">{{ $k3['title'] }}</span>
+                                                            <span class="menu-title">{{ __($k3['title']) }}</span>
                                                             <span class="menu-arrow"></span>
                                                         </span>
                                                         <div class="menu-sub menu-sub-accordion menu-active-bg">
@@ -104,7 +104,7 @@
                                                                             <span class="bullet bullet-dot"></span>
                                                                         </span>
                                                                         <span
-                                                                            class="menu-title">{{ $k5['title'] }}</span>
+                                                                            class="menu-title">{{ __($k5['title']) }}</span>
                                                                     </a>
                                                                 </div>
                                                             @endforeach
@@ -117,7 +117,7 @@
                                                             <span class="menu-bullet">
                                                                 <span class="bullet bullet-dot"></span>
                                                             </span>
-                                                            <span class="menu-title">{{ $k3['title'] }}</span>
+                                                            <span class="menu-title">{{ __($k3['title']) }}</span>
                                                         </a>
                                                     </div>
                                                 @endif
@@ -130,7 +130,7 @@
                                                         <span class="menu-bullet">
                                                             <span class="bullet bullet-dot"></span>
                                                         </span>
-                                                        <span class="menu-title">{{ $k4['title'] }}</span>
+                                                        <span class="menu-title">{{ __($k4['title']) }}</span>
                                                     </a>
                                                 </div>
                                             @endforeach
@@ -193,7 +193,7 @@
                                 </span>
                                 <!--end::Svg Icon-->
                             </span>
-                            <span class="menu-title sidebar-text">Sign Out</span>
+                            <span class="menu-title sidebar-text">{{ __('default.sign_out') }}</span>
                             <form id="logout-form" action="{{ route('logout') }}" method="POST">
                                 @csrf
                             </form>

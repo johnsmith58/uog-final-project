@@ -21,7 +21,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         "staff_id",
         "name",
         "email",
-        // "roles.name"
+        "roles.name"
     ];
     protected $filterByActive = ["is_active"];
 

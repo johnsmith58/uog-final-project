@@ -48,35 +48,35 @@ class AdminController extends Controller
     {
         return [
             [
-                "title" => "Staff ID",
+                "title" => __('default.staff_id'),
                 "is_sort" => true,
                 "column" => "staff_id"
             ],
             [
-                "title" => "Name",
+                "title" => __('default.name'),
                 "is_sort" => true,
                 "column" => "name"
             ],
             [
-                "title" => "Email",
+                "title" => __('default.email'),
                 "is_sort" => true,
                 "column" => "email"
             ],
             [
-                "title" => "Role",
+                "title" => __('default.role'),
                 "is_sort" => false
             ],
             [
-                "title" => "Created at",
+                "title" => __('default.created_at'),
                 "is_sort" => true,
                 "column" => "created_at"
             ],
             [
-                "title" => "Status",
+                "title" => __('default.status'),
                 "is_sort" => false
             ],
             [
-                "title" => "Activate",
+                "title" => __('default.activate'),
                 "is_sort" => false,
                 "permission" => "activate_admin"
             ]

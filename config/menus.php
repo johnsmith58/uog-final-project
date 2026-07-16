@@ -2,10 +2,10 @@
 return [
     "sidebars" => [
         [
-            "title" => "Main",
+            "title" => "default.main",
             "menus" => [
                 [
-                    "title" => "Dashboard",
+                    "title" => "default.dashboard",
                     "route" => "admin.dashboard",
                     "default_params" => null,
                     "svg_icon" => "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'>
@@ -214,10 +214,10 @@ return [
         //     ]
         // ],
         [
-            "title" => "User Management",
+            "title" => "default.user_management",
             "menus" => [
                 [
-                    "title" => "Admin/Staff",
+                    "title" => "default.user",
                     "route" => "admin.admins.index",
                     "default_params" => [
                         "page" => 1,
@@ -230,7 +230,7 @@ return [
                     "menus" => []
                 ],
                 [
-                    "title" => "Roles",
+                    "title" => "default.role",
                     "route" => "admin.roles.index",
                     "default_params" => [
                         "page" => 1,
@@ -245,17 +245,17 @@ return [
             ]
         ],
         [
-            "title" => "Setting",
+            "title" => "default.setting",
             "menus" => [
                 [
-                    "title" => "Setting",
+                    "title" => "default.setting",
                     "route" => "admin.settings.audit-logs.index",
                     "svg_icon" => '<i class="bi bi-gear"></i>',
                     "permissions" => [],
                     "tags" => ["settings/*"],
                     "menus" => [
                         [
-                            "title" => "Audit Log",
+                            "title" => "default.audit_log",
                             "route" => "admin.settings.audit-logs.index",
                             "default_params" => null,
                             "svg_icon" => '<i class="bi bi-door-open-fill"></i>',

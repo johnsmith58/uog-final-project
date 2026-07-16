@@ -19,7 +19,7 @@
                         fill="currentColor"></path>
                 </svg>
             </span>
-            Edit</a>
+            {{ __('default.edit') }}</a>
 
     </div>
 
@@ -28,7 +28,7 @@
 
         <div class="mt-10">
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Created By</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.created_by') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">
                         @if ($model?->createdByUser)
@@ -40,11 +40,11 @@
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Updated By</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.updated_by') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">
                         @if ($model?->updatedByUser)
-                            <a class="underline" href="{{ route('admin.admins.show', $model->updatedByUser) }}">{{ $model->createdByUser->username }}</a>
+                            <a class="underline" href="{{ route('admin.admins.show', $model->updatedByUser) }}">{{ $model->updatedByUser->username }}</a>
                         @else
                             {{ '---' }}
                         @endif
@@ -52,13 +52,13 @@
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Created At</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.created_at') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">{{ $model->created_at?->format('d M Y,h:m:s a') ?? '---' }}</span>
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Updated At</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.updated_at') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">{{ $model->updated_at?->format('d M Y,h:m:s a') ?? '---' }}</span>
                 </div>

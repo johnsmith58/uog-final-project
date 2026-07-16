@@ -8,7 +8,7 @@
             :list="$lists"
             :list-headers="$tbHeaders"
             route-name="admin.admins"
-            title="Staff List"
+            :title="__('default.staff_list')"
             :model-name="'Admin'"
             :permission="'admin'"
             :statuses="['1' => 'Unlock', '0' => 'Lock']"
@@ -33,7 +33,7 @@
                         <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
                         <td>
                             <div id="status-{{ $item->id }}">
-                                <x-badge :status="$item->is_active" :value="['unlock', 'lock']" />
+                                <x-badge :status="$item->is_active" :value="[__('default.unlock'), __('default.lock')]" />
                             </div>
                         </td>
                         @can('activate_admin')

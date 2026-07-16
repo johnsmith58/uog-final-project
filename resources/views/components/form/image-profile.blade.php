@@ -14,7 +14,7 @@
                 <label
                     class="btn btn-icon btn-circle btn-color-muted btn-active-color-primary w-25px h-25px bg-body shadow"
                     data-kt-image-input-action="change" data-bs-toggle="tooltip"
-                    data-bs-dismiss="click" title="Change avatar">
+                    data-bs-dismiss="click" title="{{ __('default.change_avatar') }}">
                     <i class="bi bi-pencil-fill fs-7"></i>
 
                     <!--begin::Inputs-->
@@ -31,7 +31,7 @@
                 <span
                     class="btn btn-icon btn-circle btn-color-muted btn-active-color-primary w-25px h-25px bg-body shadow"
                     data-kt-image-input-action="cancel" data-bs-toggle="tooltip"
-                    data-bs-dismiss="click" title="Cancel avatar">
+                    data-bs-dismiss="click" title="{{ __('default.remove_avatar') }}">
                     <i class="bi bi-x fs-2"></i>
                 </span>
                 <!--end::Cancel button-->
