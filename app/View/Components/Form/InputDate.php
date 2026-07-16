@@ -19,6 +19,7 @@ class InputDate extends Component
     public ?string $maxNextYear;
 
     public ?DateTime $inputValue;
+    public ?bool $isRequired;
     /**
      * Create a new component instance.
      */
@@ -30,6 +31,7 @@ class InputDate extends Component
         ?string $maxNextYear = null,
         ?string $format = null,
         ?DateTime $inputValue = null,
+        ?bool $isRequired = true
     ) {
         $this->inputTitle = $inputTitle;
         $this->inputName = $inputName;
@@ -38,6 +40,7 @@ class InputDate extends Component
         $this->maxNextYear = $maxNextYear ?? 0;
         $this->format = $format ?? "YYYY/MM/DD";
         $this->inputValue = $inputValue;
+        $this->isRequired = $isRequired;
     }
 
     /**

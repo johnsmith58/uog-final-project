@@ -1,42 +1,141 @@
 <div class="row">
-    <div class="col-md-12">
+    <div class="col-md-9">
         <div class="card mb-3">
             <div class="card-header">
                 <h3 class="card-title">
-                    Admin Information
+                    Basic Information
                 </h3>
             </div>
+            
+            <div class="card-body">
+                <div class="row">
+                    {{-- <x-form.input-text :input-title="'Staff ID'" inputName="staff_id" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->staff_id : null" /> --}}
+
+                    <x-form.input-text :input-title="'Name'" inputName="name" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->name : null" />
+
+                    <x-form.input-date :input-title="'Date of Birth'" inputName="dob" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->dob : null" :minYear="1899" />
+
+                    <x-form.input-select :is-plain-text="true" :input-title="'Gender'" inputName="gender" className="col-6"
+                        :options="$genders" :input-value="isset($data) ? $data->gender->value : null" />
+                    
+                    <x-form.input-text :input-title="'Identification Number'" inputName="identification_number" className="col-6"
+                        inputType="text" :input-value="isset($data) ? $data->identification_number : null" />
+
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    Contact Information
+                </h3>
+            </div>
+            
+            <div class="card-body">
+                <div class="row">
+                    <x-form.input-text :input-title="'Phone Number'" inputName="phone_number" className="col-6" inputType="number"
+                        :input-value="isset($data) ? $data->phone_number : null" :is-required="false" />
+                    <x-form.input-text :input-title="'Email'" inputName="email" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->email : null" :is-required="false" />
+
+                    <x-form.input-text :input-title="'Emergency Contact Name'" inputName="emergency_contact_name" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->emergency_contact_name : null" :is-required="false" />
+                    <x-form.input-text :input-title="'Emergency Contact Phone'" inputName="emergency_contact_phone" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->emergency_contact_phone : null" :is-required="false" />
+
+                    <x-form.input-text :input-title="'Residential Address'" inputName="residential_address" className="col-12" inputType="text"
+                        :input-value="isset($data) ? $data->residential_address : null" :is-required="false" />
+
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    Employment Information
+                </h3>
+            </div>
+            
+            <div class="card-body">
+                <div class="row">
+                    <x-form.input-select :is-plain-text="false" :input-title="'Position'" inputName="position_id" className="col-6"
+                        :options="$positions" :input-value="isset($data) ? $data->position_id : null" />
+                    <x-form.input-select :is-plain-text="false" :input-title="'Department'" inputName="department_id" className="col-6"
+                        :options="$departments" :input-value="isset($data) ? $data->department_id : null" />
+
+                    <x-form.input-select :is-plain-text="true" :input-title="'Employment Type'" inputName="employment_type" className="col-6"
+                        :options="$employeeTypes" :input-value="isset($data) ? $data->employment_type->value : null" />
+                    <x-form.input-select :is-plain-text="true" :input-title="'Employment Status'" inputName="employment_status" className="col-6"
+                        :options="$employeeStatus" :input-value="isset($data) ? $data->employment_status->value : null" />
+
+                    <x-form.input-date :input-title="'Join Date'" inputName="joined_date" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->joined_date : null" />
+                    <x-form.input-date :input-title="'End Date'" inputName="end_date" className="col-6" inputType="text"
+                        :input-value="isset($data) ? $data->end_date : null" :is-required="false" />
+
+                </div>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title">
+                    System Account
+                </h3>
+            </div>
+            
             <div class="card-body">
                 <div class="row">
 
-                    <div>
-                        <label class="col-form-label required fw-bold fs-6">Role</label>
-                        @foreach ($roles as $role)
-                            <div class="col-12 mb-3">
-                                <span class="form-check form-check-custom form-check-solid">
-                                    <input class="form-check-input" type="radio" name="role_id"
-                                        {{ old('role_id', isset($data) ? (count($data->roles) > 0 ? $data->roles[0]->id : null) : null) == $role->id ? 'checked' : '' }}
-                                        value="{{ $role->id }}" data-role-name="{{ $role->name }}"
-                                        id="role_{{ $role->id }}" />
-                                    <label class="form-check-label"
-                                        for="role_{{ $role->id }}">{{ ucfirst($role->name) }}</label>
-                                </span>
-                            </div>
-                        @endforeach
-                    </div>
-
-                    <x-form.input-text :input-title="'Name'" inputName="name" className="col-12" inputType="text"
-                        :input-value="isset($data) ? $data->name : null" />
-
-                    <x-form.input-text :input-title="'Email'" inputName="email" className="col-12" inputType="text"
-                        :input-value="isset($data) ? $data->email : null" />
+                    <x-form.input-text :input-title="'Username'" inputName="username" className="col-12" inputType="text"
+                        :input-value="isset($data) ? $data->username : null" />
 
                     <div class="row">
-                        <x-form.input-text :input-title="'Password'" inputName="password" className="col-6"
-                            inputType="password" />
-                        <x-form.input-text :input-title="'Confirm Password'" inputName="password_confirmation" className="col-6"
-                            inputType="password" />
+                        @if($data)
+                            <x-form.input-text :input-title="'Password'" inputName="password" className="col-6"
+                                inputType="password" :is-required="false"/>
+                            <x-form.input-text :input-title="'Confirm Password'" inputName="password_confirmation" className="col-6"
+                                inputType="password" :is-required="false"/>
+                        @else
+                            <x-form.input-text :input-title="'Password'" inputName="password" className="col-6"
+                                inputType="password" />
+                            <x-form.input-text :input-title="'Confirm Password'" inputName="password_confirmation" className="col-6"
+                                inputType="password" />
+                        @endif
                     </div>
+
+                    <x-form.input-switch :input-title="'Account Status'" inputName="is_active" className="col-12"
+                        inputType="is_active" :is-checked="isset($data) ? $data->is_active : null" />
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card mb-3">
+            <div class="card-body">
+                <x-form.image-profile :input-title="'Profile Image'" inputName="profile_img_src" className="col-12" inputType="text"
+                    :input-value="isset($data) ? $data->profile_img_src : null" :is-landscape="true" />
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <div>
+                    <label class="col-form-label required fw-bold fs-6">Role</label>
+                    @foreach ($roles as $role)
+                        <div class="col-12 mb-3">
+                            <span class="form-check form-check-custom form-check-solid">
+                                <input class="form-check-input" type="radio" name="role_id"
+                                    {{ old('role_id', isset($data) ? (count($data->roles) > 0 ? $data->roles[0]->id : null) : null) == $role->id ? 'checked' : '' }}
+                                    value="{{ $role->id }}" data-role-name="{{ $role->name }}"
+                                    id="role_{{ $role->id }}" />
+                                <label class="form-check-label"
+                                    for="role_{{ $role->id }}">{{ ucfirst($role->name) }}</label>
+                            </span>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>

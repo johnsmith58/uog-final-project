@@ -1,14 +1,14 @@
 @extends('layouts.master')
 @section('title', 'Dashboard')
-@section('breadcrumb', 'Admin')
-@section('breadcrumb-info', 'Admin List')
+@section('breadcrumb', 'Staff')
+@section('breadcrumb-info', 'Staff List')
 @section('content')
     <div class="container md-full-container">
         <x-table-list
             :list="$lists"
             :list-headers="$tbHeaders"
             route-name="admin.admins"
-            title="Admin List"
+            title="Staff List"
             :model-name="'Admin'"
             :permission="'admin'"
             :statuses="['1' => 'Unlock', '0' => 'Lock']"
@@ -21,6 +21,9 @@
                                 <input class="form-check-input list-check-input list-check-{{ $item->id }}" name=""
                                     type="checkbox" value="{{ $item->id }}" />
                             </div>
+                        </td>
+                        <td>
+                            <a href="{{ route('admin.admins.show', $item->id) }}" class="underline">{{ $item->staff_id }}</a>
                         </td>
                         <td>
                             <a href="{{ route('admin.admins.show', $item->id) }}" class="underline">{{ $item->name }}</a>
@@ -36,7 +39,7 @@
                         @can('activate_admin')
                             <td>
                                 <x-form.input-switch-with-ajax :id="$item->id" :url="route('admin.common.switch-active', [
-                                    'modelName' => 'Admin',
+                                    'modelName' => 'User',
                                     'modelId' => $item->id,
                                     'colName' => 'is_active',
                                 ])" :checked="$item->is_active"

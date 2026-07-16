@@ -14,10 +14,11 @@ class InputSelect extends Component
     public ?string $inputValue;
     public ?bool $isPlainText;
     public ?string $optionKey;
+    public ?bool $isRequired;
     /**
      * Create a new component instance.
      */
-    public function __construct(string $inputTitle, $inputName, ?string $className = null, array $options, ?string $inputValue = null, ?bool $isPlainText = false, ?string $optionKey = 'name')
+    public function __construct(string $inputTitle, $inputName, ?string $className = null, array $options, ?string $inputValue = null, ?bool $isPlainText = false, ?string $optionKey = 'name', ?bool $isRequired = true)
     {
         $this->inputTitle = $inputTitle;
         $this->inputName = $inputName;
@@ -26,6 +27,7 @@ class InputSelect extends Component
         $this->inputValue = $inputValue;
         $this->isPlainText = $isPlainText;
         $this->optionKey = $optionKey;
+        $this->isRequired = $isRequired;
     }
 
     /**

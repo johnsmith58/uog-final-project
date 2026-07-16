@@ -20,7 +20,7 @@ Route::group(['middleware' => 'auth', 'as' => 'admin.'], function () {
     Route::get('/barchar-data-by-filter/{filter}/{type}', [DashboardController::class, 'getBarChartDataByFilter'])->name('barchar-data-by-filter');
 
     //users
-    Route::resource('users', UserController::class);
+    // Route::resource('users', UserController::class);
 
     //common
     Route::post('common/switch/{modelName}/{modelId}/{colName}', [CommonController::class, 'switchActive'])->name('common.switch-active');
@@ -41,9 +41,9 @@ Route::group(['middleware' => 'auth', 'as' => 'admin.'], function () {
     Route::get('auth/user/edit/{authId}', [UserProfileController::class, 'editLoginUser'])->name('auth.user.edit');
     Route::patch('auth/user/update/{authId}', [UserProfileController::class, 'updateLoginUser'])->name('auth.user.update');
 
-    Route::post('get-user-attachment-datas', [UserController::class, 'getUserAttachmentData'])->name('get-user-attachment-data');
+    // Route::post('get-user-attachment-datas', [UserController::class, 'getUserAttachmentData'])->name('get-user-attachment-data');
 
-    Route::post('get-user-invoice-datas', [UserController::class, 'getUserInvoiceData'])->name('get-user-invoice-data');
+    // Route::post('get-user-invoice-datas', [UserController::class, 'getUserInvoiceData'])->name('get-user-invoice-data');
 
     Route::group(['prefix' => 'laravel-filemanager'], function () {
         \UniSharp\LaravelFilemanager\Lfm::routes();

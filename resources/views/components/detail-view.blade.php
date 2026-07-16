@@ -30,13 +30,25 @@
             <div class="row mb-7">
                 <label class="col-lg-4 fw-semibold text-muted">Created By</label>
                 <div class="col-lg-8 fv-row">
-                    <span class="fw-bold text-gray-800 fs-6">{{ $model?->createdByUser?->username ?? '---' }}</span>
+                    <span class="fw-bold text-gray-800 fs-6">
+                        @if ($model?->createdByUser)
+                            <a class="underline" href="{{ route('admin.admins.show', $model->createdByUser) }}">{{ $model->createdByUser->username }}</a>
+                        @else
+                            {{ '---' }}
+                        @endif
+                    </span>
                 </div>
             </div>
             <div class="row mb-7">
                 <label class="col-lg-4 fw-semibold text-muted">Updated By</label>
                 <div class="col-lg-8 fv-row">
-                    <span class="fw-bold text-gray-800 fs-6">{{ $model?->updatedByUser?->username ?? '---' }}</span>
+                    <span class="fw-bold text-gray-800 fs-6">
+                        @if ($model?->updatedByUser)
+                            <a class="underline" href="{{ route('admin.admins.show', $model->updatedByUser) }}">{{ $model->createdByUser->username }}</a>
+                        @else
+                            {{ '---' }}
+                        @endif
+                    </span>
                 </div>
             </div>
             <div class="row mb-7">

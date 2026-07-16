@@ -14,11 +14,12 @@ class InputText extends Component
     public ?string $className;
     public ?string $inputValue;
     public ?bool $inputActive;
+    public ?bool $isRequired;
 
     /**
      * Create a new component instance.
      */
-    public function __construct(string $inputTitle, string $inputName, string $inputType, ?string $className = null, ?string $inputValue = null , ?bool $inputActive = true)
+    public function __construct(string $inputTitle, string $inputName, string $inputType, ?string $className = null, ?string $inputValue = null , ?bool $inputActive = true, ?bool $isRequired = true)
     {
         $this->inputTitle = $inputTitle;
         $this->inputName = $inputName;
@@ -26,6 +27,7 @@ class InputText extends Component
         $this->inputType = $inputType;
         $this->inputValue = $inputValue;
         $this->inputActive = $inputActive;
+        $this->isRequired = $isRequired;
 
     }
 

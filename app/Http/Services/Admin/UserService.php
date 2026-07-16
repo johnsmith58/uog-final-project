@@ -54,9 +54,15 @@ class UserService implements UserServiceInterface
         try {
             $data = $this->isUpdateEmailAndPhoneNumber($model, $data);
 
-            if (isset($data['profile_img_src'])) {
+            if (!empty($data['avatar_remove'])) {
+                $data['profile_img_src'] = null;
+            } elseif (isset($data['profile_img_src']) && $data['profile_img_src'] instanceof UploadedFile) {
                 $data['profile_img_src'] = $this->storeAttachmentService->storeImage($data['profile_img_src'], 'profiles-imgs/');
+            } elseif (!isset($data['profile_img_src']) && isset($data['profile_img_src_current'])) {
+                $data['profile_img_src'] = $data['profile_img_src_current'];
             }
+
+            unset($data['profile_img_src_current'], $data['avatar_remove']);
 
             // $this->platoService->updatePatient($model->plato_id, $data);
 

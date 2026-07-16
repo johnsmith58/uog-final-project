@@ -4,10 +4,10 @@
         <div class="fv-row fv-plugins-icon-container">
 
             <!--begin::Image input-->
-            <div class="image-input @if($isLandscape) image-input-triangle @else image-input-circle @endif  @if(isset($inputValue)) image-input-outline @else image-input-empty @endif" data-kt-image-input="true"
+            <div class="image-input w-full h-200px @if($isLandscape) image-input-triangle @else image-input-circle @endif  @if(isset($inputValue)) image-input-outline @else image-input-empty @endif" data-kt-image-input="true"
             style="background-image: url({{ asset($isLandscape ? '/backend/media/svg/avatars/placeholder.webp' : 'backend/media/svg/avatars/blank.svg') }})">
                 <!--begin::Image preview wrapper-->
-                <div class="image-input-wrapper w-125px h-125px" @if(isset($inputValue)) style="background-image: url({{ asset($inputValue) }})" @endif></div>
+                <div class="image-input-wrapper !w-full h-200px" @if(isset($inputValue)) style="background-image: url({{ asset($inputValue) }}) !important" @endif></div>
                 <!--end::Image preview wrapper-->
 
                 <!--begin::Edit button-->
@@ -19,6 +19,9 @@
 
                     <!--begin::Inputs-->
                     <input type="file" name="{{ $inputName }}" value="{{ old($inputName) }}" accept="image/*" />
+                    @if(isset($inputValue))
+                        <input type="hidden" name="{{ $inputName }}_current" value="{{ $inputValue }}" />
+                    @endif
                     <input type="hidden" name="avatar_remove" />
                     <!--end::Inputs-->
                 </label>

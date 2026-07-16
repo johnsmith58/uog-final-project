@@ -6,7 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
 use App\Actions\Fortify\UpdateUserProfileInformation;
-use App\Models\Admin;
+// use App\Models\Admin;
 use App\Models\User;
 use Exception;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -54,26 +54,29 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::authenticateUsing(function (Request $request) {
             if ($request->is('api/*')) {
-                $user = User::where('email', $request->email)->first();
+                $user = User::where('username', $request->username)->first();
 
                 if ($user && Hash::check($request->password, $user->password)) {
                     return $user;
                 }
             } else {
 
-                $guard = $request->guard ?? 'web';
+                // $guard = $request->guard ?? 'web';
+                $guard = 'web';
                 $credentials = $request->only(Fortify::username(), 'password');
-                $authUser = Admin::where("email", $credentials['email'])->first();
+                $authUser = User::where("username", $credentials['username'])->first();
+
+                
 
                 if ($authUser && Hash::check($request->password, $authUser->password)) {
                     if (!$authUser->is_active) {
-                        $this->logger("Login", "[$authUser->email] logged in, unactivate", "access", ["reason" => "inactive"], false, null, null);
-                        throw ValidationException::withMessages(['email' => 'Currrently your status inactive. Contact site administrator to make it active']);
+                        $this->logger("Login", "[$authUser->username] logged in, unactivate", "access", ["reason" => "inactive"], false, null, null);
+                        throw ValidationException::withMessages(['username' => 'Currrently your status inactive. Contact site administrator to make it active']);
                     }
                 }
                 if (Auth::guard($guard)->attempt($credentials, $request->filled('remember'))) {
                     $user = Auth::guard($guard)->user();
-                    $this->logger("Login", "[$user->email] logged in", "access", [], true, $user, null);
+                    $this->logger("Login", "[$user->username] logged in", "access", [], true, $user, null);
                     return $user;
                 }
             }

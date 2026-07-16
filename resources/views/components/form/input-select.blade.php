@@ -1,10 +1,15 @@
 <div class="{{ $className }}">
     <div class="form-group">
-        <label class="col-form-label fw-bold fs-6">{{ $inputTitle }}</label>
+        <label class="col-form-label fw-bold fs-6 @if($isRequired) required @endif">{{ $inputTitle }}</label>
         <div class="fv-row fv-plugins-icon-container">
-            <select name="{{ $inputName }}" class="form-select form-select-solid form-control-lg">
-
-                <option value="" disabled selected>Open this select menu</option>
+            <select 
+                name="{{ $inputName }}"
+                class="form-select form-select-solid form-control-lg"
+                data-control="select2"
+                data-placeholder="Select an option"
+                @if($isRequired) required @endif
+            >
+                <option></option>
                 @foreach ($options as $item)
                     <option
                         @if(old($inputName) == ($isPlainText ? $item : $item['id']))
@@ -14,7 +19,8 @@
                         @endif
                         value="{{ $isPlainText ? $item : $item['id'] }}"
                     >
-                        {{ ucfirst($isPlainText ? $item : $item[$optionKey]) }}
+                        {{-- {{ ucfirst($isPlainText ? $item : $item[$optionKey]) }} --}}
+                        {{ ucwords(str_replace('_', ' ', $isPlainText ? $item : $item[$optionKey])) }}
                     </option>
                 @endforeach
             </select>

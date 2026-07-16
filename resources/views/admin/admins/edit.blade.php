@@ -4,7 +4,7 @@
 @section('breadcrumb-info', 'Edit Admin')
 @section('content')
     <div class="container">
-        <form action="{{ route('admin.admins.update', $admin->id) }}" method="POST">
+        <form action="{{ route('admin.admins.update', $admin->id) }}" method="POST" enctype="multipart/form-data">
             @method("PATCH")
             <x-form.form-wrapper form-mode="edit" back-route="{{ route('admin.admins.show', $admin->id) }}" form-title="Admin"
                 :id="$admin->id">

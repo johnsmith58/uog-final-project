@@ -5,8 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use App\Models\NewsCategory;
-use App\Models\News;
+// use App\Models\NewsCategory;
+// use App\Models\News;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,8 +16,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            PositionSeeder::class,
+            DepartmentSeeder::class,
+            
             RoleSeeder::class,
-            AdminSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }

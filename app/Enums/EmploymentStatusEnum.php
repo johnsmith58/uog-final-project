@@ -2,10 +2,12 @@
 
 namespace App\Enums;
 
-enum EmployeeStatusEnum: string
+enum EmploymentStatusEnum: string
 {
-    case PROBATION = 'probation';
-    case PERMANENT = 'permanent';
+    case ACTIVE = 'active';
+    case ON_LEAVE = 'on_leave';
+    case SUSPENDED = 'suspended';
+    case RESIGNED = 'resigned';
     case TERMINATED = 'terminated';
 
     public static function values(): array

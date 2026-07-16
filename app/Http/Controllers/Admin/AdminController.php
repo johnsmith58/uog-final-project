@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\EmploymentStatusEnum;
+use App\Enums\EmploymentTypeEnum;
+use App\Enums\GenderEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\SessionFlashTrait;
 use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
@@ -9,7 +12,10 @@ use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
 use App\Http\Requests\Admin\AdminRequest;
 use App\Http\Requests\Admin\ListParamRequest;
 use App\Models\Admin;
+use App\Models\Department;
+use App\Models\Position;
 use App\Models\Role;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -17,7 +23,7 @@ class AdminController extends Controller
 {
     private $repository, $service;
 
-    protected $model = Admin::class;
+    protected $model = User::class;
     use SessionFlashTrait;
 
     public function __construct(AdminRepositoryInterface $repository, AdminServiceInterface $service)
@@ -41,6 +47,11 @@ class AdminController extends Controller
     private function getListHeaders(): array
     {
         return [
+            [
+                "title" => "Staff ID",
+                "is_sort" => true,
+                "column" => "staff_id"
+            ],
             [
                 "title" => "Name",
                 "is_sort" => true,
@@ -75,8 +86,21 @@ class AdminController extends Controller
     public function create()
     {
         $roles = $this->getAllRoles();
+        $genders = GenderEnum::values();
 
-        return view('admin.admins.create', compact('roles'));
+        $positions = Position::all()->toArray();
+        $departments = Department::all()->toArray();
+        $employeeStatus = EmploymentStatusEnum::values();
+        $employeeTypes = EmploymentTypeEnum::values();
+
+        return view('admin.admins.create', compact([
+            'roles',
+            'genders',
+            'positions',
+            'departments',
+            'employeeStatus',
+            'employeeTypes'
+        ]));
     }
 
     private function getAllRoles()
@@ -93,18 +117,33 @@ class AdminController extends Controller
         return redirect()->route("admin.admins.show", $role->id);
     }
 
-    public function show(Admin $admin)
+    public function show(User $admin)
     {
         return view('admin.admins.show', compact(['admin']));
     }
 
-    public function edit(Admin $admin)
+    public function edit(User $admin)
     {
         $roles = $this->getAllRoles();
-        return view('admin.admins.edit', compact(['roles', 'admin']));
+        $genders = GenderEnum::values();
+
+        $positions = Position::all()->toArray();
+        $departments = Department::all()->toArray();
+        $employeeStatus = EmploymentStatusEnum::values();
+        $employeeTypes = EmploymentTypeEnum::values();
+
+        return view('admin.admins.edit', compact([
+            'admin',
+            'roles',
+            'genders',
+            'positions',
+            'departments',
+            'employeeStatus',
+            'employeeTypes'
+        ]));
     }
 
-    public function update(AdminRequest $request, Admin $admin)
+    public function update(AdminRequest $request, User $admin)
     {
         $admin = $this->service->update($admin, $request->validated());
 
@@ -113,7 +152,7 @@ class AdminController extends Controller
         return redirect()->route("admin.admins.show", $admin->id);
     }
 
-    public function destroy(Admin $admin)
+    public function destroy(User $admin)
     {
         $this->service->destroy($admin);
 

@@ -4,7 +4,10 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
+use App\Enums\EmploymentStatusEnum;
+use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
+use App\Models\Traits\AuditableByUser;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Support\Facades\DB;
@@ -12,11 +15,14 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Http\Controllers\Traits\ModelLogsActivityTrait;
+use Exception;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Spatie\Permission\Traits\HasPermissions;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, HasApiTokens, SoftDeletes, ModelLogsActivityTrait;
+    use HasFactory, Notifiable, SoftDeletes, ModelLogsActivityTrait, HasRoles, AuditableByUser;
 
     protected $keyType = 'string';
     public $incrementing = false;
@@ -37,7 +43,7 @@ class User extends Authenticatable
      */
     public function getLogDescriptionAttribute(): string
     {
-        return "name '{$this->name}'";
+        return "username '{$this->username}'";
     }
 
     /**
@@ -46,21 +52,38 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        //basic info,
+        'staff_id',
         'name',
-        'email',
-        'password',
-        'phone_number',
-        'phone_number_verified_at',
         'dob',
         'gender',
         'identification_number',
-        'reset_code',
-        'email_verified_at',
-        'profile_img_src',
         'lang',
+        'profile_img_src',
+
+        //contact info
+        'phone_number',
+        'phone_number_verified_at',
+        'email',
+        'email_verified_at',
+        'emergency_contact_name',
+        'emergency_contact_phone',
+        'residential_address',
+
+        //employment info
+        'position_id',
+        'department_id',
+        'employment_type',
+        'employment_status',
+        'joined_date',
+        'end_date',
+
+        'username',
+        'password',
         'is_active',
+
+        'reset_code',
         'del_options',
-        'plato_id',
         'fcm_token',
         'device_type',
         'app_version',
@@ -89,16 +112,71 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'gender' => GenderEnum::class,
+            'employment_type' => EmploymentTypeEnum::class,
+            'employment_status' => EmploymentStatusEnum::class,
             'dob' => 'datetime',
+            'joined_date' => 'datetime',
+            'end_date' => 'datetime',
             'is_active' => 'bool',
             'del_options' => 'json'
         ];
     }
 
-    public function permissions()
+    public function position()
     {
-        return $this->belongsToMany(Permission::class);
+        return $this->belongsTo(Position::class);
     }
+
+    public function department()
+    {
+        return $this->belongsTo(Department::class);
+    }
+
+    public static function nextPrefix($prefix)
+    {
+        // Convert letters to array
+        $chars = str_split($prefix);
+
+        $i = count($chars) - 1;
+
+        while ($i >= 0) {
+            if ($chars[$i] != 'Z') {
+                $chars[$i] = chr(ord($chars[$i]) + 1);
+                return implode('', $chars);
+            }
+
+            $chars[$i] = 'A';
+            $i--;
+        }
+
+        // All Z's -> prepend Z
+        return 'Z' . implode('', $chars);
+    }
+
+    public static function generateNextId()
+    {
+        $lastId = self::orderBy('staff_id', 'desc')->value('staff_id') ?? "USERA0000000";
+        
+        if (!preg_match('/^USER([A-Z]+)(\d{7})$/', $lastId, $matches)) {
+            throw new Exception("Invalid ID format.");
+        }
+
+        $prefix = $matches[1];
+        $number = (int) $matches[2];
+
+        if ($number < 9999999) {
+            $number++;
+        } else {
+            $number = 0;
+            $prefix = self::nextPrefix($prefix);
+        }
+
+        return 'USER' . $prefix . str_pad($number, 7, '0', STR_PAD_LEFT);
+    }
+    // public function permissions()
+    // {
+    //     return $this->belongsToMany(Permission::class);
+    // }
 
     // public function bookings()
     // {

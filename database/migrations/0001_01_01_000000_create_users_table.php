@@ -14,20 +14,42 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->uuid('id')->primary();
+
+            //basic info,
+            $table->string("staff_id")->nullable()->default(null);
             $table->string('name')->nullable();
-            $table->string('email');
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
-            $table->string('profile_img_src')->nullable();
-            $table->string('lang')->nullable()->default(null);
-            $table->enum('gender', GenderEnum::values())->nullable()->default(null)->change();
-            $table->string('phone_number')->nullable();
-            $table->timestamp('phone_number_verified_at')->nullable();
             $table->timestamp('dob')->nullable();
-            $table->enum('gender', GenderEnum::values())->default('male');
+            $table->enum('gender', GenderEnum::values())->nullable()->default(null);
             $table->string('identification_number')->nullable();
+            $table->string('profile_img_src')->nullable()->default(null);
+            $table->string('lang')->nullable()->default(null);
+
+
+            //contact info
+            $table->string('phone_number')->nullable()->default(null);
+            $table->timestamp('phone_number_verified_at')->nullable()->default(null);
+
+            $table->string('email')->nullable()->default(null);
+            $table->timestamp('email_verified_at')->nullable()->default(null);
+
+            $table->string("emergency_contact_name")->nullable()->default(null);
+            $table->string("emergency_contact_phone")->nullable()->default(null);
+            $table->string("residential_address")->nullable()->default(null);
+
+
+            $table->string("employment_type")->nullable()->default(null);
+            $table->string("employment_status")->nullable()->default(null);
+            $table->string("joined_date")->nullable()->default(null);
+            $table->string("end_date")->nullable()->default(null);
+
+            //account info
+            $table->string("username");
+            $table->string('password');
             $table->boolean('is_active')->default(true);
-            
+
+            $table->uuid('created_by')->nullable()->default(null);
+            $table->uuid('updated_by')->nullable()->default(null);
+
             $table->rememberToken();
             $table->softDeletes();
             $table->timestamps();

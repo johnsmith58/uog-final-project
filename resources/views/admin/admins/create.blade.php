@@ -1,13 +1,13 @@
 @extends('layouts.master')
-@section('title', 'Admin')
-@section('breadcrumb', 'Admin')
-@section('breadcrumb-info', 'Create Admin')
+@section('title', 'Staff')
+@section('breadcrumb', 'Staff')
+@section('breadcrumb-info', 'Create Staff')
 @section('content')
     <div class="container">
-        <form action="{{ route('admin.admins.store') }}" method="POST">
+        <form action="{{ route('admin.admins.store') }}" method="POST" enctype="multipart/form-data">
             <x-form.form-wrapper form-mode="create"
                 back-route="{{ route('admin.admins.index', ['page' => 1, 'per_page' => 10, 'order_by' => 'desc']) }}"
-                form-title="Admin">
+                form-title="Staff">
                 @include('admin.admins.form', [
                     'formMode' => 'create',
                 ])

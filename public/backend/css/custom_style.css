@@ -252,8 +252,8 @@ input[disabled] {
 }
 
 .form-select-solid {
-    background-color: unset !important;
-    border: 1px solid #e4e6ef !important;
+    /* background-color: unset !important;
+    border: 1px solid #e4e6ef !important; */
     /* border-color: unset !important;
     color: unset !important; */
 }

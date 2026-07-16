@@ -29,32 +29,31 @@
                                         @foreach ($permissions as $key => $permission)
                                             <div class="col-3 form-check form-check-custom form-check-solid mb-3">
                                                 <input class="form-check-input permission-checkbox"
-                                                    @if (old("permissions.$type$key") == $permission) checked @endif
-                                                    @if (isset($role)) @foreach ($role->permissions as $item)
+                                                @if (old("permissions.$type$key") == $permission) checked @endif
+                                                @if (isset($role)) 
+                                                    @foreach ($role->permissions as $item)
                                                         @if ($item->name == $permission) checked @endif
                                                     @endforeach
-                                        @endif
+                                                @endif
+                                                type="checkbox"
+                                                value="{{ $permission }}"
+                                                name="permissions[{{ $type . $key }}]"
+                                                id="permissions[{{ $type . $key }}]" />
 
-                                        type="checkbox"
-                                        value="{{ $permission }}"
-                                        name="permissions[{{ $type . $key }}]"
-                                        id="permissions[{{ $type . $key }}]"
-                                        />
-
-                                        <label class="form-check-label" for="permissions[{{ $type . $key }}]">
-                                            {{ $permission }}
-                                        </label>
+                                                <label class="form-check-label" for="permissions[{{ $type . $key }}]">
+                                                    {{ $permission }}
+                                                </label>
+                                            </div>
+                                        @endforeach
                                     </div>
+                                </div>
+                            </div>
                         @endforeach
                     </div>
                 </div>
             </div>
-            @endforeach
         </div>
     </div>
-</div>
-</div>
-</div>
 </div>
 
 

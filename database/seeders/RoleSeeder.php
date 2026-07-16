@@ -24,7 +24,10 @@ class RoleSeeder extends Seeder
 
         //create roles with permissions
         $roles = [
-            'Staff' => [
+            //office
+            'System Admin' => [],
+            'Property Manager' => [],
+            'Assistant Property Manager' => [
                 'view_user',
                 'create_user',
                 'update_user',
@@ -32,7 +35,17 @@ class RoleSeeder extends Seeder
                 'lock_user',
                 'activate_user'
             ],
-            'System Admin' => [],
+            'Receptionist' => [],
+            'Accountant' => [],
+            'Maintenance Staff' => [],
+            'Security Officer' => [],
+            'Cleaner' => [],
+            'Customer Service Officer' => [],
+            'Technician' => [],
+
+            //customer
+            'Property Owner' => [],
+            'Tenant' => []
         ];
 
         foreach ($roles as $roleName => $permissions) {

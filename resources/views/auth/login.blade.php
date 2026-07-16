@@ -67,12 +67,12 @@
 								<!--begin::Input group-->
 								<div class="fv-row mb-10">
 									<!--begin::Label-->
-									<label class="form-label fs-6 fw-bolder text-dark">Email</label>
+									<label class="form-label fs-6 fw-bolder text-dark">Username</label>
 									<!--end::Label-->
 									<!--begin::Input-->
-                                    <input id="email" type="email" style="background-color: #fff;" class="form-control form-control-lg form-control-solid @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}"  autocomplete="email" autofocus>
+                                    <input id="username" type="text" style="background-color: #fff;" class="form-control form-control-lg form-control-solid @error('username') is-invalid @enderror" name="username" value="{{ old('username') }}"  autocomplete="username" autofocus>
 
-                                    @error('email')
+                                    @error('username')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
                                         </span>
