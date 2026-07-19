@@ -32,6 +32,8 @@ Route::group([
     Route::get('common/get-ids/{modelName}', [CommonController::class, 'getIds'])->name('common.get-ids');
     Route::post('common/bulk-actions', [CommonController::class, 'bulkActions'])->name('common.bulk-actions');
     Route::post('common/import-excel/{modelName}', [CommonController::class, 'importExcel'])->name('common.import-excel');
+    Route::get('common/export-excel/{modelName}', [CommonController::class, 'exportExcel'])->name('common.export-excel');
+    Route::get('common/download-import-sample-excel/{modelName}', [CommonController::class, 'downloadImportSampleExcel'])->name('common.download-import-sample-excel');
 
     Route::resource('roles', RoleController::class);
 

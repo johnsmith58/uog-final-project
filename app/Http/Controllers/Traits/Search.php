@@ -20,12 +20,36 @@ trait Search
         elseif (is_array($this->search) && count($this->search) == 0)
             throw new \LogicException(sprintf('Property $search must not be empty in model %s when using Search trait, or else change it to `false` to disable text search', static::class));
 
-        $qb->where(function ($q) use ($keyword) {
+        $qb->where(function (Builder $q) use ($keyword) {
             foreach ($this->search as $col) {
-                $q->orWhere($col, 'LIKE', '%' . $keyword . '%');
+                if (is_callable($col)) {
+                    $col($q, $keyword);
+                    continue;
+                }
+
+                $this->addSearchCondition($q, $col, 'LIKE', '%' . $keyword . '%');
             }
         });
         return $qb;
+    }
+
+    protected function addSearchCondition(Builder $query, string $columnPath, string $operator, mixed $value): void
+    {
+        if (str_contains($columnPath, '.')) {
+            $segments = explode('.', $columnPath);
+            $column = array_pop($segments);
+            $relationPath = implode('.', $segments);
+
+            if (!empty($relationPath)) {
+                $query->orWhereHas($relationPath, function (Builder $relationQuery) use ($column, $operator, $value): void {
+                    $relationQuery->where($column, $operator, $value);
+                });
+
+                return;
+            }
+        }
+
+        $query->orWhere($columnPath, $operator, $value);
     }
 
     public function applyStatusFilter($qb, $status): builder

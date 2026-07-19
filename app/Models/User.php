@@ -34,6 +34,7 @@ class User extends Authenticatable
         static::creating(function ($model) {
             if (empty($model->{$model->getKeyName()})) {
                 $model->{$model->getKeyName()} = (string) Str::uuid();
+                $model->staff_id = $model->generateNextId();
             }
         });
     }

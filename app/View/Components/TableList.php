@@ -32,7 +32,7 @@ class TableList extends Component
     public ?array $createParam;
     public ?string $trStyle;
 
-    public function __construct(LengthAwarePaginator $list, array $listHeaders, string $routeName, string $title, ?string $permission = null, ?bool $disableAction = true, ?bool $disableSearch = true, ?bool $disableAddNew = true, ?string $modelName = 'NULL', ?bool $isDisableBulkActions = false, ?array $relations = [], ?array $statuses = [] , ?bool $disableFilterStatus = true , ?bool $disableDateFilter =true, ?array $searchableColumns = [], ?bool $disableImportExcel = false, ?bool $disableExportExcel = false, ?string $exportExcelTitle = null, ?string $importExcelTitle = null, ?array $createParam = [], ?string $trStyle = null)
+    public function __construct(LengthAwarePaginator $list, array $listHeaders, string $routeName, string $title, ?string $permission = null, ?bool $disableAction = true, ?bool $disableSearch = true, ?bool $disableAddNew = true, ?string $modelName = 'NULL', ?bool $isDisableBulkActions = false, ?array $relations = [], ?array $statuses = [], ?bool $disableFilterStatus = true, ?bool $disableDateFilter = true, ?array $searchableColumns = [], ?bool $disableImportExcel = false, ?bool $disableExportExcel = false, ?string $exportExcelTitle = null, ?string $importExcelTitle = null, ?array $createParam = [], ?string $trStyle = null)
     {
         $this->list = $list;
         $this->listHeaders = $listHeaders;
@@ -52,8 +52,8 @@ class TableList extends Component
         $this->disableImportExcel = $disableImportExcel;
         $this->disableExportExcel = $disableExportExcel;
 
-        $this->exportExcelTitle = $exportExcelTitle == null ? "Export Excel" : $exportExcelTitle;
-        $this->importExcelTitle = $importExcelTitle == null ? "Import Excel" : $importExcelTitle;
+        $this->exportExcelTitle = $exportExcelTitle == null ? __('default.export_excel') : $exportExcelTitle;
+        $this->importExcelTitle = $importExcelTitle == null ? __('default.import_excel') : $importExcelTitle;
 
         $this->createParam = $createParam;
         $this->trStyle = $trStyle;
@@ -62,6 +62,6 @@ class TableList extends Component
     public function render(): View|Closure|string
     {
 
-        return view('components.table-list' );
+        return view('components.table-list');
     }
 }

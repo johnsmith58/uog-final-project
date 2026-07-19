@@ -4,15 +4,9 @@
 @section('breadcrumb-info', 'Staff List')
 @section('content')
     <div class="container md-full-container">
-        <x-table-list
-            :list="$lists"
-            :list-headers="$tbHeaders"
-            route-name="admin.admins"
-            :title="__('default.staff_list')"
-            :model-name="'Admin'"
-            :permission="'admin'"
-            :statuses="['1' => 'Unlock', '0' => 'Lock']"
-        >
+        <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.admins" :title="__('default.staff_list')"
+            :model-name="'User'" :permission="'admin'" :statuses="['1' => 'Unlock', '0' => 'Lock']"
+            :disable-export-excel="true" :disable-import-excel="true">
             <x-slot name="tbody">
                 @foreach ($lists as $item)
                     <tr>
@@ -37,15 +31,15 @@
                             </div>
                         </td>
                         @can('activate_admin')
-                            <td>
-                                <x-form.input-switch-with-ajax :id="$item->id" :url="route('admin.common.switch-active', [
-                                    'modelName' => 'User',
-                                    'modelId' => $item->id,
-                                    'colName' => 'is_active',
-                                ])" :checked="$item->is_active"
-                                    :permission="'admin'" />
-                            </td>
+                                <td>
+                                    <x-form.input-switch-with-ajax :id="$item->id" :url="route('admin.common.switch-active', [
+                                'modelName' => 'User',
+                                'modelId' => $item->id,
+                                'colName' => 'is_active',
+                            ])" :checked="$item->is_active" :permission="'admin'" />
+                                </td>
                         @endcan
+
                         <x-table-action :id="$item->id" route-name="admin.admins" :permission="'admin'" />
                     </tr>
                 @endforeach

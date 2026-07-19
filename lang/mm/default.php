@@ -86,4 +86,19 @@ return [
     'user' => 'အသုံးပြုသူ',
     'setting' => 'ဆက်တင်များ',
     'audit_log' => 'အော်ဒစ်မှတ်တမ်း',
+
+    'import_excel' => 'Excel တင်သွင်းမည်',
+    'export_excel' => 'Excel ထုတ်ယူမည်',
+    'import' => 'တင်သွင်းမည်',
+    'choose_a_csv_file_from_your_computer' => 'သင့်ကွန်ပျူတာမှ CSV ဖိုင်ကို ရွေးချယ်ပါ',
+    'maxinum_file' => 'ဖိုင်အရွယ်အစား အများဆုံး',
+    'if_you_dont_have_a_template_please_download_it_from_here' => 'Template မရှိပါက ',
+    'here' => 'ဤနေရာ',
+    'close' => 'ပိတ်မည်',
+
+    'processing_export' => 'Export ပြုလုပ်နေသည်',
+    'please_wait_while_we_prepare_your_file' => 'Excel ဖိုင်ကို ပြင်ဆင်နေပါသည်။ ခဏစောင့်ပေးပါ။',
+    'export_successfully' => 'Export အောင်မြင်ပါသည်!',
+    'export_failed' => 'Export မအောင်မြင်ပါ!',
+    'you_excel_file_has_been_exported_successfully' => 'သင့် Excel ဖိုင်ကို အောင်မြင်စွာ Export ပြုလုပ်ပြီးပါပြီ။',
 ];

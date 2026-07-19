@@ -27,13 +27,13 @@
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-semibold text-muted">{{ __('default.date_of_birth') }}</label>
                         <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->dob }}</span>
+                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->dob?->format(config('system.date_format')) }}</span>
                         </div>
                     </div>
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-semibold text-muted">{{ __('default.gender') }}</label>
                         <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->gender->name }}</span>
+                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->gender->label() }}</span>
                         </div>
                     </div>
                     <div class="row mb-10">
@@ -95,13 +95,13 @@
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-semibold text-muted">{{ __('default.employment_type') }}</label>
                         <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ ucwords(str_replace('_', ' ', $admin->employment_type->name)) }}</span>
+                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->employment_type->label() }}</span>
                         </div>
                     </div>
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-semibold text-muted">{{ __('default.employment_status') }}</label>
                         <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ ucwords(str_replace('_', ' ', $admin->employment_status->name)) }}</span>
+                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->employment_status->label() }}</span>
                         </div>
                     </div>
                     <div class="row mb-7">

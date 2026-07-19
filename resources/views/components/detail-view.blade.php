@@ -54,13 +54,13 @@
             <div class="row mb-7">
                 <label class="col-lg-4 fw-semibold text-muted">{{ __('default.created_at') }}</label>
                 <div class="col-lg-8 fv-row">
-                    <span class="fw-bold text-gray-800 fs-6">{{ $model->created_at?->format('d M Y,h:m:s a') ?? '---' }}</span>
+                    <span class="fw-bold text-gray-800 fs-6">{{ $model->created_at?->format(config('system.datetime_format')) ?? '---' }}</span>
                 </div>
             </div>
             <div class="row mb-7">
                 <label class="col-lg-4 fw-semibold text-muted">{{ __('default.updated_at') }}</label>
                 <div class="col-lg-8 fv-row">
-                    <span class="fw-bold text-gray-800 fs-6">{{ $model->updated_at?->format('d M Y,h:m:s a') ?? '---' }}</span>
+                    <span class="fw-bold text-gray-800 fs-6">{{ $model->updated_at?->format(config('system.datetime_format')) ?? '---' }}</span>
                 </div>
             </div>
         </div>

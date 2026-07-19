@@ -78,6 +78,7 @@ return [
     'japanese' => 'Japanese',
     'myanmar' => 'Myanmar',
     'remember_me' => 'Remember Me',
+    'identification_number' => 'Identification Number',
 
     //menus
     'main' => 'Main',
@@ -86,4 +87,19 @@ return [
     'user' => 'User',
     'setting' => 'Settings',
     'audit_log' => 'Audit Log',
+
+    'import_excel' => 'Import Excel',
+    'export_excel' => 'Export Excel',
+    'import' => 'Import',
+    'choose_a_csv_file_from_your_computer' => 'Choose a CSV file from your computer',
+    'maxinum_file' => 'Maximum file size',
+    'if_you_dont_have_a_template_please_download_it_from_here' => 'If you don\'t have a template, please download it from ',
+    'here' => 'here',
+    'close' => 'Close',
+
+    'processing_export' => 'Processing Export',
+    'please_wait_while_we_prepare_your_file' => 'Please wait while we prepare your file.',
+    'export_successfully' => 'Export Successful!',
+    'export_failed' => 'Export Failed!',
+    'you_excel_file_has_been_exported_successfully' => 'Your Excel file has been successfully exported.',
 ];

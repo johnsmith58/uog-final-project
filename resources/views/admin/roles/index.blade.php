@@ -18,6 +18,7 @@
             :permission="'role'"
             :disable-filter-status="false"
             :disable-date-filter="false"
+            :disable-export-excel="false"
         >
             <x-slot name="tbody">
                 @foreach ($lists as $item)

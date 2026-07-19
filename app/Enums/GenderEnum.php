@@ -2,14 +2,13 @@
 
 namespace App\Enums;
 
+use App\Enums\Traits\EnumLabelTrait;
+
 enum GenderEnum: string
 {
-    case Male = 'male';
-    case Female = 'female';
-    case Unspecified = 'unspecified';
+    use EnumLabelTrait;
 
-    public static function values(): array
-    {
-        return array_column(self::cases(), 'value');
-    }
+    case MALE = 'male';
+    case FEMALE = 'female';
+    case UNSPECIFIED = 'unspecified';
 }

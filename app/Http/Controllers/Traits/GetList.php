@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder as QueryBuilder;
+use Illuminate\Database\Query\Builder;
 
 trait GetList
 {
@@ -28,7 +29,7 @@ trait GetList
         return $qb;
     }
 
-    public function getAllByRequest(Request $request, ?array $eagerLoads = null, ?array $scopes = null): LengthAwarePaginator|Collection
+    public function getAllByRequest(Request $request, ?array $eagerLoads = null, ?array $scopes = null): LengthAwarePaginator|Collection|QueryBuilder
     {
         $qb = $this->queryByRequest($request);
 
@@ -37,15 +38,20 @@ trait GetList
         $perPage = $request->query('per_page', null);
         $order = $request->query('order_by', "desc");
         $sortBy = $request->query('sort_by', 'created_at');
+        $isExport = $request->query('is_export', false);
 
         $customFilters = $request->except('page', 'per_page', 'order_by', 'sort_by', 'search');
-        if(count($customFilters))
-        {
-            $this->applyCustomFilters($qb, $customFilters);
-        }
+        // if(count($customFilters))
+        // {
+        //     $this->applyCustomFilters($qb, $customFilters);
+        // }
 
         if ($eagerLoads) {
             $qb->with($eagerLoads);
+        }
+
+        if($isExport) {
+            return $qb;
         }
 
         if ($page > 0 && $perPage > 0) {

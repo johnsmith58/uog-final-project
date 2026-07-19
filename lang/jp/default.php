@@ -86,4 +86,19 @@ return [
     'user' => 'ユーザー',
     'setting' => '設定',
     'audit_log' => '監査ログ',
+    
+    'import_excel' => 'Excelをインポート',
+    'export_excel' => 'Excelをエクスポート',
+    'import' => 'インポート',
+    'choose_a_csv_file_from_your_computer' => 'お使いのコンピューターからCSVファイルを選択してください',
+    'maxinum_file' => '最大ファイルサイズ',
+    'if_you_dont_have_a_template_please_download_it_from_here' => 'テンプレートをお持ちでない場合は、こちらからダウンロードしてください：',
+    'here' => 'こちら',
+    'close' => '閉じる',
+
+    'processing_export' => 'エクスポート中',
+    'please_wait_while_we_prepare_your_file' => 'ファイルを準備しています。しばらくお待ちください。',
+    'export_successfully' => 'エクスポートが完了しました！',
+    'export_failed' => 'エクスポートに失敗しました！',
+    'you_excel_file_has_been_exported_successfully' => 'Excelファイルのエクスポートが正常に完了しました。',
 ];
