@@ -3,10 +3,8 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
-use App\Enums\ModelStatusEnum;
-use Illuminate\Validation\Rules\Enum;
 
-class PatientDefaultFolderRequest extends FormRequest
+class PropertyRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,9 +22,17 @@ class PatientDefaultFolderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["required", "string", "max:50"],
-            "zh_name" => ["nullable", "string", "max:50"],
-            "model_status" => ["required", new Enum(ModelStatusEnum::class)]
+            "code" => ["required", "string", "max:255"],
+            "name" => ["required", "string", "max:255"],
+            "address" => ["required", "string"],
+            'is_active' => ['boolean'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_active' => $this->has('is_active'),
+        ]);
     }
 }

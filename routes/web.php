@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\PropertyController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AdminController;
@@ -35,9 +36,10 @@ Route::group([
     Route::get('common/export-excel/{modelName}', [CommonController::class, 'exportExcel'])->name('common.export-excel');
     Route::get('common/download-import-sample-excel/{modelName}', [CommonController::class, 'downloadImportSampleExcel'])->name('common.download-import-sample-excel');
 
+    Route::resource('admins', AdminController::class);
     Route::resource('roles', RoleController::class);
 
-    Route::resource('admins', AdminController::class);
+    Route::resource('properties', PropertyController::class);
 
     //setting
     Route::group(['as' => 'settings.', 'prefix' => 'settings'], function () {

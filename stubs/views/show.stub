@@ -4,8 +4,6 @@
 @section('breadcrumb-info', '{{NAME}} Details')
 @section('content')
     <div class="container">
-        <x-flash-common-errors />
-        <x-flash-message />
 
         <x-detail-view :model="${{LOWER_NAME}}" form-title="{{NAME}} Details" edit-route="admin.{{LOWER_PLURAL_NAME}}.edit" :id="${{LOWER_NAME}}->id">
             {{-- This is sample code --}}

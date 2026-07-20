@@ -37,8 +37,8 @@ class GenerateServiceComponent extends Command
         Artisan::call("make:repository $name " . $path);
         Artisan::call("make:interface " . 'Services/' . $name . 'Service');
         Artisan::call("make:service $name");
-        Artisan::call("make:service-provider " . $name . 'Repository Repositories ' . $path);
-        Artisan::call("make:service-provider " . $name . 'Service Services ' . $path);
+        // Artisan::call("make:service-provider " . $name . 'Repository Repositories ' . $path);
+        // Artisan::call("make:service-provider " . $name . 'Service Services ' . $path);
         Artisan::call("make:web-controller " . $model . "Controller " . $model);
         Artisan::call("make:crud-view " . $name);
     }

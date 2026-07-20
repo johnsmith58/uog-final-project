@@ -4,8 +4,6 @@
 @section('breadcrumb-info', '{{NAME}} List')
 @section('content')
     <div class="container">
-        <x-flash-common-errors />
-        <x-flash-message />
         <div class="row">
             <div class="col-md-12">
                 <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.{{LOWER_PLURAL_NAME}}" title="{{NAME}} List">

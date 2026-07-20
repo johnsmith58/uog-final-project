@@ -245,6 +245,50 @@ return [
             ]
         ],
         [
+            "title" => "default.buildings_units",
+            "menus" => [
+                [
+                    "title" => "default.property",
+                    "route" => "admin.properties.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["roles", "roles/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.building",
+                    "route" => "admin.roles.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["roles", "roles/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.unit",
+                    "route" => "admin.roles.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["roles", "roles/*"],
+                    "menus" => []
+                ]
+            ]
+        ],
+        [
             "title" => "default.setting",
             "menus" => [
                 [

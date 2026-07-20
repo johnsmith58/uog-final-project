@@ -9,14 +9,14 @@ use App\Http\Requests\Admin\{{MODEL_NAME}}Request;
 use App\Models\{{MODEL_NAME}};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use App\Http\Controllers\Traits\SessionFlashTrait;
 
 class {{CLASS_NAME}} extends Controller
 {
-    /**
-     * This is sample format
-     */
-
     private $repository, $service;
+
+    protected $model = User::class;
+    use SessionFlashTrait;
 
     public function __construct({{MODEL_NAME}}RepositoryInterface $repository, {{MODEL_NAME}}ServiceInterface $service)
     {
@@ -55,8 +55,8 @@ class {{CLASS_NAME}} extends Controller
     public function store({{MODEL_NAME}}Request $request)
     {
         ${{MODEL_NAME_CAMEL_CASE}} = $this->service->store($request->validated());
-
-        Session::flash('alert-success', __('dashboard.create_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+        
+        $this->createFlash();
 
         return redirect()->route("admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.show", ${{MODEL_NAME_CAMEL_CASE}}->id);
     }
@@ -74,8 +74,8 @@ class {{CLASS_NAME}} extends Controller
     public function update({{MODEL_NAME}}Request $request, {{MODEL_NAME}} ${{MODEL_NAME_CAMEL_CASE}})
     {
         ${{MODEL_NAME_CAMEL_CASE}} = $this->service->update(${{MODEL_NAME_CAMEL_CASE}}, $request->validated());
-
-        Session::flash('alert-success', __('dashboard.update_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+        
+        $this->updateFlash();
 
         return redirect()->route("admin.{{MODEL_NAME_PLURAL_LOWER_CASE}}.show", ${{MODEL_NAME_CAMEL_CASE}}->id);
     }
@@ -84,7 +84,7 @@ class {{CLASS_NAME}} extends Controller
     {
         $this->service->destroy(${{MODEL_NAME_CAMEL_CASE}});
 
-        Session::flash('alert-success', __('dashboard.destroy_' . getModelClassName(${{MODEL_NAME_CAMEL_CASE}}) . '_success'));
+        $this->destroyFlash();
 
         return redirect()->back();
     }

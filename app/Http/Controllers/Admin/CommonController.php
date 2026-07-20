@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use Carbon\Carbon;
+use App\Exports\Property\PropertyImportSampleExport;
+use App\Exports\Property\PropertyExport;
 use App\Models\Booking;
 use App\Models\Setting;
 use Illuminate\Http\Request;
@@ -14,6 +16,7 @@ use App\Exports\User\UserImportSampleExport;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ListParamRequest;
+use App\Imports\Property\PropertyImport;
 use App\Imports\User\UserImport;
 use Illuminate\Support\Facades\Session;
 use Exception;
@@ -120,13 +123,23 @@ class CommonController extends Controller
         $filePath = 'null';
         $directory = 'exports';
 
+        $timestamp = Carbon::now()->format('Ymd_His');
+
         $request->query->add(['is_export' => true]);
 
         if ($modelName == 'User') {
-            $fileName = 'users_' . Carbon::now()->format('Ymd_His') . '.xlsx';
+            $fileName = 'users_' . $timestamp . '.xlsx';
             $filePath = $directory . '/' . $fileName;
 
             (new UserExport(
+                ids: $request['ids'] ?? [],
+                url: $request
+            ))->store($filePath, 'public');
+        } else if ($modelName == 'Property') {
+            $fileName = 'properties_' . $timestamp . '.xlsx';
+            $filePath = $directory . '/' . $fileName;
+
+            (new PropertyExport(
                 ids: $request['ids'] ?? [],
                 url: $request
             ))->store($filePath, 'public');
@@ -145,7 +158,12 @@ class CommonController extends Controller
         if ($modelName == 'User') {
             return Excel::download(
                 new UserImportSampleExport(),
-                'user_import_sample.xlsx'
+                $modelName . '_import_sample.xlsx'
+            );
+        } else if ($modelName == 'Property') {
+            return Excel::download(
+                new PropertyImportSampleExport(),
+                $modelName . '_import_sample.xlsx'
             );
         }
     }
@@ -157,21 +175,23 @@ class CommonController extends Controller
         ]);
 
         try {
-            if ($modelName == 'User') {
+            $path = $request->file('file')->store('tmp_import', 'public');
 
-                $path = $request->file('file')->store('tmp_import', 'public');
+            if ($modelName == 'User') {
                 Excel::import(
                     new UserImport(),
                     storage_path('app/public/' . $path)
                 );
-
-                // Excel::import(new UserImport(), storage_path('app/public/' . $path));
-
-                return response()->json([
-                    'status' => true,
-                    'message' => "Your Excel file has been successfully imported.",
-                ]);
+            } else if ($modelName == 'Property') {
+                Excel::import(
+                    new PropertyImport(),
+                    storage_path('app/public/' . $path)
+                );
             }
+            return response()->json([
+                'status' => true,
+                'message' => "Your Excel file has been successfully imported.",
+            ]);
         } catch (Exception $e) {
             sleep(2);
             throw new Exception($e->getMessage());

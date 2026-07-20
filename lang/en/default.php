@@ -102,4 +102,12 @@ return [
     'export_successfully' => 'Export Successful!',
     'export_failed' => 'Export Failed!',
     'you_excel_file_has_been_exported_successfully' => 'Your Excel file has been successfully exported.',
+
+    'property' => 'Property',
+    'building' => 'Building',
+    'unit' => 'Unit',
+    'code' => 'Code',
+    'buildings_units' => 'Buildings & Units',
+    'information' => 'Information',
+    'property_list' => 'Property List',
 ];
