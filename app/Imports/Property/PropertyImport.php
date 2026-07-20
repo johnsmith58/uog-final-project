@@ -2,15 +2,7 @@
 
 namespace App\Imports\Property;
 
-use App\Enums\EmploymentStatusEnum;
-use App\Enums\EmploymentTypeEnum;
-use App\Enums\GenderEnum;
-use App\Models\Department;
-use App\Models\Position;
 use App\Models\Property;
-use App\Models\User;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Maatwebsite\Excel\Concerns\Importable;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Concerns\ToModel;

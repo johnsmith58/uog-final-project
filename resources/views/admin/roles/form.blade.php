@@ -2,7 +2,7 @@
     <div class="col-md-12">
         <div class="card mb-3">
             <div class="card-header">
-                <h3 class="card-title">Role Information</h3>
+                <h3 class="card-title">{{ __('default.role') . ' ' . __('default.information') }}</h3>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -12,10 +12,10 @@
 
                 <div class="mt-5">
                     <div class="flex justify-between">
-                        <label class="col-form-label required fw-bold fs-6">Choose Permissions</label>
+                        <label class="col-form-label required fw-bold fs-6">{{ __('default.choose_permission') }}</label>
                         <div class="form-check form-check-custom form-check-solid mb-2">
                             <input class="form-check-input" type="checkbox" id="select_all_permissions">
-                            <label class="form-check-label" for="select_all_permissions">Select All</label>
+                            <label class="form-check-label" for="select_all_permissions">{{ __('default.select_all') }}</label>
                         </div>
                     </div>
                     <div style="grid-template-columns: 1fr 1fr 1fr;" class="d-grid gap-3 column-gap-3">

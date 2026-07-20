@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('title', 'Dashboard')
+@section('title', __('default.role'))
 @section('breadcrumb', 'Role')
 @section('breadcrumb-info', 'Role List')
 @section('content')
@@ -12,7 +12,7 @@
             :list="$lists"
             :list-headers="$tbHeaders"
             route-name="admin.roles"
-            title="Role List"
+            :title="__('default.role_list')"
             :model-name="'Role'"
             :relations="['users']"
             :permission="'role'"

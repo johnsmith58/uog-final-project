@@ -7,7 +7,9 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\BuildingController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\Admin\UserProfileController;
 
 require __DIR__ . '/auth.php';
@@ -40,6 +42,8 @@ Route::group([
     Route::resource('roles', RoleController::class);
 
     Route::resource('properties', PropertyController::class);
+    Route::resource('buildings', BuildingController::class);
+    Route::resource('units', UnitController::class);
 
     //setting
     Route::group(['as' => 'settings.', 'prefix' => 'settings'], function () {

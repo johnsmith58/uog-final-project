@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('title', 'Dashboard')
+@section('title', __('default.property'))
 @section('breadcrumb', 'Property')
 @section('breadcrumb-info', 'Property List')
 @section('content')

@@ -110,4 +110,17 @@ return [
     'buildings_units' => 'Buildings & Units',
     'information' => 'Information',
     'property_list' => 'Property List',
+    'property_name' => 'Property Name',
+    'total_floor' => 'Total Floor',
+    'units_per_floor' => 'Units Per Floor',
+    'building_list' => 'Building List',
+    'details' => 'Details',
+    'floor' => 'Floor',
+    'unit_type' => 'Unit Type',
+    'area' => 'Area',
+    'unit_status' => 'Unit Status',
+    'unit_list' => 'Unit List',
+    'choose_permission' => 'Choose Permissions',
+    'role_list' => 'Role List',
+    'permissions' => 'Permissions'
 ];

@@ -1,11 +1,14 @@
 @extends('layouts.master')
-@section('title', 'Property')
+@section('title', __('default.property'))
 @section('breadcrumb', 'Property')
 @section('breadcrumb-info', 'Property Details')
 @section('content')
     <div class="container">
-        
-        <x-detail-view :model="$property" form-title="Property Details" edit-route="admin.properties.edit"
+
+        <x-detail-view 
+            :model="$property"
+            :form-title="__('default.property') . ' ' . __('default.details')"
+            edit-route="admin.properties.edit"
             :id="$property->id">
 
             <x-label-text :title="__('default.code')" :value="$property->code" />

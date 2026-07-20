@@ -49,6 +49,12 @@ CMD: php artisan make:service-component {FileName} {path}
 Eg: php artisan make:service-component Admin/Member Web
 Eg: php artisan make:service-component API/Member API
 
+//php artisan make:export Unit/UnitExport
+//php artisan make:export Unit/UnitImportSampleExport
+//php artisan make:import Unit/UnitImport
+//php artisan make:request Admin/UnitRequest
+//php artisan make:seeder UnitSeeder
+
 Generate: (15) Files
 - app/Models/Member.php
 - database/migrations/0001_01_01_000000_create_members_table.php

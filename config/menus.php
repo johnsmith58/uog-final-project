@@ -255,33 +255,33 @@ return [
                         "per_page" => 10,
                         "order_by" => "desc"
                     ],
-                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "svg_icon" => '<i class="bi bi-house-door"></i>',
                     "permissions" => ["view_role"],
                     "tags" => ["roles", "roles/*"],
                     "menus" => []
                 ],
                 [
                     "title" => "default.building",
-                    "route" => "admin.roles.index",
+                    "route" => "admin.buildings.index",
                     "default_params" => [
                         "page" => 1,
                         "per_page" => 10,
                         "order_by" => "desc"
                     ],
-                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "svg_icon" => '<i class="bi bi-buildings"></i>',
                     "permissions" => ["view_role"],
                     "tags" => ["roles", "roles/*"],
                     "menus" => []
                 ],
                 [
                     "title" => "default.unit",
-                    "route" => "admin.roles.index",
+                    "route" => "admin.units.index",
                     "default_params" => [
                         "page" => 1,
                         "per_page" => 10,
                         "order_by" => "desc"
                     ],
-                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
+                    "svg_icon" => '<i class="bi bi-door-open"></i>',
                     "permissions" => ["view_role"],
                     "tags" => ["roles", "roles/*"],
                     "menus" => []

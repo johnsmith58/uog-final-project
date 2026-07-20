@@ -3,6 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use Carbon\Carbon;
+use App\Imports\Unit\UnitImport;
+use App\Exports\Unit\UnitImportSampleExport;
+use App\Exports\Unit\UnitExport;
+use App\Imports\Building\BuildingImport;
+use App\Exports\Building\BuildingImportSampleExport;
+use App\Exports\Building\BuildingExport;
 use App\Exports\Property\PropertyImportSampleExport;
 use App\Exports\Property\PropertyExport;
 use App\Models\Booking;
@@ -126,23 +132,37 @@ class CommonController extends Controller
         $timestamp = Carbon::now()->format('Ymd_His');
 
         $request->query->add(['is_export' => true]);
+        $fileName = $modelName . '_' . $timestamp . '.xlsx';
+        $filePath = $directory . '/' . $fileName;
 
         if ($modelName == 'User') {
-            $fileName = 'users_' . $timestamp . '.xlsx';
-            $filePath = $directory . '/' . $fileName;
 
             (new UserExport(
                 ids: $request['ids'] ?? [],
                 url: $request
             ))->store($filePath, 'public');
+
         } else if ($modelName == 'Property') {
-            $fileName = 'properties_' . $timestamp . '.xlsx';
-            $filePath = $directory . '/' . $fileName;
 
             (new PropertyExport(
                 ids: $request['ids'] ?? [],
                 url: $request
             ))->store($filePath, 'public');
+
+        } else if ($modelName == 'Building') {
+
+            (new BuildingExport(
+                ids: $request['ids'] ?? [],
+                url: $request
+            ))->store($filePath, 'public');
+
+        } else if ($modelName == 'Unit') {
+
+            (new UnitExport(
+                ids: $request['ids'] ?? [],
+                url: $request
+            ))->store($filePath, 'public');
+
         }
 
         return response()->json([
@@ -165,6 +185,16 @@ class CommonController extends Controller
                 new PropertyImportSampleExport(),
                 $modelName . '_import_sample.xlsx'
             );
+        } else if ($modelName == 'Building') {
+            return Excel::download(
+                new BuildingImportSampleExport(),
+                $modelName . '_import_sample.xlsx'
+            );
+        } else if ($modelName == 'Unit') {
+            return Excel::download(
+                new UnitImportSampleExport(),
+                $modelName . '_import_sample.xlsx'
+            );
         }
     }
 
@@ -185,6 +215,16 @@ class CommonController extends Controller
             } else if ($modelName == 'Property') {
                 Excel::import(
                     new PropertyImport(),
+                    storage_path('app/public/' . $path)
+                );
+            } else if ($modelName == 'Building') {
+                Excel::import(
+                    new BuildingImport(),
+                    storage_path('app/public/' . $path)
+                );
+            } else if ($modelName == 'Unit') {
+                Excel::import(
+                    new UnitImport(),
                     storage_path('app/public/' . $path)
                 );
             }

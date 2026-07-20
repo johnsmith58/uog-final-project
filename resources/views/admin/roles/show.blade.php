@@ -1,16 +1,13 @@
 @extends('layouts.master')
-@section('title', 'Role')
+@section('title', __('default.role'))
 @section('breadcrumb', 'Role')
 @section('breadcrumb-info', 'Role Details')
 @section('content')
     <div class="container">
-        <x-flash-common-errors />
-        <x-flash-message />
-
         <x-detail-view :model="$role" form-title="Role Details" edit-route="admin.roles.edit" :id="$role->id"
             :permission="'role'">
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Role Name</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.role') }}</label>
                 <div class="col-lg-8">
                     <span class="fw-bold fs-6 text-gray-800">{{ $role->name }}</span>
                 </div>
@@ -18,7 +15,7 @@
         </x-detail-view>
 
         <div class="row mb-7">
-            <label class="col-lg-4 fw-semibold text-lg mb-3">Permissions</label>
+            <label class="col-lg-4 fw-semibold text-lg mb-3">{{ __('default.permissions') }}</label>
             <div style="grid-template-columns: 1fr 1fr 1fr;" class="d-grid gap-3 column-gap-3">
                 @foreach ($groupedPermissions as $type => $permissions)
                     <div class="p-2 card mt-1  shadow-md">

@@ -6,7 +6,16 @@
     <div class="container">
         <div class="row">
             <div class="col-md-12">
-                <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.{{LOWER_PLURAL_NAME}}" title="{{NAME}} List">
+                <x-table-list 
+                    :list="$lists"
+                    :list-headers="$tbHeaders"
+                    route-name="admin.{{LOWER_PLURAL_NAME}}"
+                    title="{{NAME}} List"
+                    :model-name="'Property'"
+                    :permission="'admin'"
+                    :disable-export-excel="true"
+                    :disable-import-excel="true"
+                >
                     <x-slot name="tbody">
                         @foreach ($lists as $item)
                             <tr>
@@ -17,7 +26,7 @@
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
                                 {{-- This is sample code --}}
 
-                                <x-table-action :id="$item->id" route-name="admin.{{LOWER_PLURAL_NAME}}" />
+                                <x-table-action :id="$item->id" route-name="admin.{{LOWER_PLURAL_NAME}}" :permission="'admin'" />
                             </tr>
                         @endforeach
                     </x-slot>

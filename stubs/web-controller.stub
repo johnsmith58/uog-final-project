@@ -10,6 +10,7 @@ use App\Models\{{MODEL_NAME}};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use App\Http\Controllers\Traits\SessionFlashTrait;
+use App\Http\Requests\Admin\ListParamRequest;
 
 class {{CLASS_NAME}} extends Controller
 {
@@ -24,7 +25,7 @@ class {{CLASS_NAME}} extends Controller
         $this->service = $service;
     }
 
-    public function index({{MODEL_NAME}}Request $request)
+    public function index(ListParamRequest $request)
     {
         $lists = $this->repository->getAllByRequest($request);
         $tbHeaders = $this->getListHeaders();

@@ -3,6 +3,14 @@
 namespace App\Providers;
 
 use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
+use App\Http\Repositories\Admin\UnitRepository;
+use App\Http\Interfaces\Repositories\Admin\UnitRepositoryInterface;
+use App\Http\Services\Admin\UnitService;
+use App\Http\Interfaces\Services\Admin\UnitServiceInterface;
+use App\Http\Repositories\Admin\BuildingRepository;
+use App\Http\Interfaces\Repositories\Admin\BuildingRepositoryInterface;
+use App\Http\Services\Admin\BuildingService;
+use App\Http\Interfaces\Services\Admin\BuildingServiceInterface;
 use App\Http\Repositories\Admin\PropertyRepository;
 use App\Http\Interfaces\Repositories\Admin\PropertyRepositoryInterface;
 use App\Http\Services\Admin\PropertyService;
@@ -32,6 +40,12 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(PropertyServiceInterface::class, PropertyService::class);
         $this->app->bind(PropertyRepositoryInterface::class, PropertyRepository::class);
+
+        $this->app->bind(BuildingServiceInterface::class, BuildingService::class);
+        $this->app->bind(BuildingRepositoryInterface::class, BuildingRepository::class);
+
+        $this->app->bind(UnitServiceInterface::class, UnitService::class);
+        $this->app->bind(UnitRepositoryInterface::class, UnitRepository::class);
     }
 
     /**
