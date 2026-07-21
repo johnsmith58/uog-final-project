@@ -3,6 +3,7 @@
 namespace App\Exports\User;
 
 use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Maatwebsite\Excel\Concerns\Exportable;

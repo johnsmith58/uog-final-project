@@ -9,6 +9,7 @@ use App\Http\Interfaces\Repositories\Admin\PropertyRepositoryInterface;
 use App\Http\Interfaces\Services\Admin\PropertyServiceInterface;
 use App\Http\Requests\Admin\PropertyRequest;
 use App\Models\Property;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 

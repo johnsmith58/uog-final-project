@@ -1,5 +1,5 @@
 @extends('layouts.master')
-@section('title', 'Staff')
+@section('title', __('default.staff'))
 @section('breadcrumb', 'Staff')
 @section('breadcrumb-info', 'Staff Details')
 @section('content')
@@ -12,122 +12,36 @@
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
                     </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.username') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->username }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.name') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->name }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.date_of_birth') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->dob?->format(config('system.date_format')) }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.gender') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->gender->label() }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-10">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.identification_number') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->identification_number }}</span>
-                        </div>
-                    </div>
+
+                    <x-label-text :title="__('default.username')" :value="$admin->username" />
+                    <x-label-text :title="__('default.name')" :value="$admin->name" />
+                    <x-label-text :title="__('default.date_of_birth')" :value="$admin->dob?->format(config('system.date_format'))" />
+                    <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
+                    <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
 
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.contact_information') }}</label>
                     </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.phone_number') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->phone_number }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.email') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->email }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.emergency_contact_name') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->emergency_contact_name }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.emergency_contact_phone') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->emergency_contact_phone }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-10">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.residential_address') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->residential_address }}</span>
-                        </div>
-                    </div>
+
+                    <x-label-text :title="__('default.phone_number')" :value="$admin->phone_number" />
+                    <x-label-text :title="__('default.email')" :value="$admin->email" />
+                    <x-label-text :title="__('default.emergency_contact_name')" :value="$admin->emergency_contact_name" />
+                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
+                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
+                    <x-label-text :title="__('default.residential_address')" :value="$admin->residential_address" />
 
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.employment_information') }}</label>
                     </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.position') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->position->name }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.department') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->department->name }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.employment_type') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->employment_type->label() }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.employment_status') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->employment_status->label() }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.joined_date') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->joined_date }}</span>
-                        </div>
-                    </div>
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.end_date') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">{{ $admin->end_date ?? "---" }}</span>
-                        </div>
-                    </div>
 
+                    <x-label-text :title="__('default.position')" :value="$admin->position?->name" />
+                    <x-label-text :title="__('default.department')" :value="$admin->department?->name" />
+                    <x-label-text :title="__('default.employment_type')" :value="$admin->employment_type?->label()" />
+                    <x-label-text :title="__('default.employment_status')" :value="$admin->employment_status?->label()" />
+                    <x-label-text :title="__('default.joined_date')" :value="$admin->joined_date?->format(config('system.date_format'))" />
+                    <x-label-text :title="__('default.end_date')" :value="$admin->end_date?->format(config('system.date_format'))" />
+                    <x-label-text :title="__('default.role')" :value="count($admin->roles) > 0 ? $admin->roles[0]->name : null" />
 
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">{{ __('default.role') }}</label>
-                        <div class="col-lg-8">
-                            <span class="fw-bold fs-6 text-gray-800">
-                                @foreach ($admin->roles as $item)
-                                    <a class="underline" href="{{ route('admin.roles.show', $item->id) }}">{{ $item->name }}</a>
-                                @endforeach
-                            </span>
-                        </div>
-                    </div>
                 </x-detail-view>
             </div>
             <div class="col-3">

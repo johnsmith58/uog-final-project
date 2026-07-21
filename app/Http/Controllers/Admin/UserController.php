@@ -13,6 +13,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Exception;
 use GuzzleHttp\Exception\RequestException;
+use Illuminate\Support\Facades\Session;
 
 class UserController extends Controller
 {
@@ -94,7 +95,7 @@ class UserController extends Controller
     {
         $user = $this->service->store($request->validated());
 
-        $this->createFlash();
+        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'staff']));
 
         return redirect()->route("admin.users.show", $user->id);
     }
@@ -115,7 +116,7 @@ class UserController extends Controller
     {
         $user = $this->service->update($user, $request->validated());
 
-        $this->updateFlash();
+        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'staff']));
 
         return redirect()->route("admin.users.show", $user->id);
     }

@@ -1,0 +1,45 @@
+@extends('layouts.master')
+@section('title', __('default.tenant'))
+@section('breadcrumb', 'Tenant')
+@section('breadcrumb-info', 'Tenant Details')
+@section('content')
+    <div class="container">
+
+        <div class="row">
+            <div class="col-9">
+                <x-detail-view :model="$admin" :form-title="__('default.tenant_detail')" edit-route="admin.property-owners.edit" :id="$admin->id"
+                    :permission="'admin'">
+                    <div class="row mb-7">
+                        <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
+                    </div>
+
+                    <x-label-text :title="__('default.username')" :value="$admin->username" />
+                    <x-label-text :title="__('default.name')" :value="$admin->name" />
+                    <x-label-text :title="__('default.date_of_birth')" :value="$admin->dob?->format(config('system.date_format'))" />
+                    <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
+                    <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
+
+                    <div class="row mb-7">
+                        <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.contact_information') }}</label>
+                    </div>
+
+                    <x-label-text :title="__('default.phone_number')" :value="$admin->phone_number" />
+                    <x-label-text :title="__('default.email')" :value="$admin->email" />
+                    <x-label-text :title="__('default.emergency_contact_name')" :value="$admin->emergency_contact_name" />
+                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
+                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
+                    <x-label-text :title="__('default.residential_address')" :value="$admin->residential_address" />
+
+                </x-detail-view>
+            </div>
+            <div class="col-3">
+                <div class="card card-flush">
+                    <div class="card-body text-center">
+                        <img class="rounded-2 h-200px" src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+@endsection

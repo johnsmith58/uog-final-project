@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\EmploymentStatusEnum;
+use App\Models\User;
+use App\Models\Role;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
 use Illuminate\Foundation\Http\FormRequest;
@@ -26,6 +28,8 @@ class AdminRequest extends FormRequest
      */
     public function rules(): array
     {
+        $user = $this->currentUser();
+
         $rules = [
             'name' => ['required', 'string', 'min:3', 'max:50'],
             'dob' => ['nullable', 'date', 'before:today'],
@@ -36,7 +40,7 @@ class AdminRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($this->admin?->id)->whereNull('deleted_at')
+                Rule::unique('users', 'username')->ignore($user?->id),
             ],
             'emergency_contact_name' => ['nullable', 'string', 'min:3', 'max:50'],
             'emergency_contact_phone' => ['nullable', 'string', 'regex:/^[0-9\-\+\(\)\s]{7,20}$/'],
@@ -51,10 +55,20 @@ class AdminRequest extends FormRequest
             'profile_img_src_current' => ['nullable', 'string', 'max:255'],
             'avatar_remove' => ['nullable', 'boolean'],
 
-            'username' => ['nullable', 'string', 'min:3', 'max:50', 'unique:users,username,' . $this->admin?->id],
+            'username' => [
+                'nullable',
+                'string',
+                'min:3',
+                'max:50',
+                Rule::unique('users', 'username')->ignore($user?->id),
+            ],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'is_active' => ['nullable'],
-            'role_id' => ['required', 'string', 'exists:roles,id'],
+            'role_id' => [
+                $this->is('property-owners*') ? 'nullable' : 'required',
+                'string',
+                'exists:roles,id'
+            ],
         ];
 
         if ($this->isMethod('POST')) {
@@ -63,5 +77,59 @@ class AdminRequest extends FormRequest
         }
 
         return $rules;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->isPropertyOwnerRoute()) {
+            $this->merge([
+                'role_id' => Role::where(
+                    'name',
+                    Role::$propertyOwner
+                )->value('id'),
+            ]);
+        }
+        if ($this->isPropertyTenantRoute()) {
+            $this->merge([
+                'role_id' => Role::where(
+                    'name',
+                    Role::$tenant
+                )->value('id'),
+            ]);
+        }
+    }
+
+    private function currentUser(): ?User
+    {
+        foreach ([
+            'admin',
+            'property_owner',
+            'propertyOwner',
+            'tenant',
+        ] as $parameter) {
+            $user = $this->route($parameter);
+
+            if ($user instanceof User) {
+                return $user;
+            }
+
+            if ($user) {
+                return User::find($user);
+            }
+        }
+
+        return null;
+    }
+    
+    private function isPropertyOwnerRoute(): bool
+    {
+        return $this->is('property-owners*')
+            || $this->is('*/property-owners*');
+    }
+
+    private function isPropertyTenantRoute(): bool
+    {
+        return $this->is('tenants*')
+            || $this->is('*/tenants*');
     }
 }

@@ -105,14 +105,16 @@ class AdminController extends Controller
 
     private function getAllRoles()
     {
-        return Role::all();
+        return Role::whereNotIn('name', [
+            Role::$tenant, Role::$propertyOwner
+        ])->get();
     }
 
     public function store(AdminRequest $request)
     {
         $role = $this->service->store($request->validated());
 
-        $this->createFlash();
+        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'staff']));
 
         return redirect()->route("admin.admins.show", $role->id);
     }
@@ -147,7 +149,7 @@ class AdminController extends Controller
     {
         $admin = $this->service->update($admin, $request->validated());
 
-        $this->updateFlash();
+        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'staff']));
 
         return redirect()->route("admin.admins.show", $admin->id);
     }
@@ -156,7 +158,7 @@ class AdminController extends Controller
     {
         $this->service->destroy($admin);
 
-        $this->destroyFlash();
+        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'staff']));
 
         return redirect()->back();
     }

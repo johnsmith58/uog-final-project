@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use Carbon\Carbon;
+use App\Exports\PropertyOwner\PropertyOwnerImportSampleExport;
 use App\Imports\Unit\UnitImport;
 use App\Exports\Unit\UnitImportSampleExport;
 use App\Exports\Unit\UnitExport;
@@ -17,6 +18,8 @@ use Illuminate\Http\Request;
 use App\Enums\ModelStatusEnum;
 use App\Enums\BookingStatusEnum;
 use App\Enums\ServiceStatusEnum;
+use App\Exports\PropertyOwner\PropertyOwnerExport;
+use App\Exports\Tenant\TenantExport;
 use App\Exports\User\UserExport;
 use App\Exports\User\UserImportSampleExport;
 use Illuminate\Support\Facades\Log;
@@ -135,35 +138,26 @@ class CommonController extends Controller
         $fileName = $modelName . '_' . $timestamp . '.xlsx';
         $filePath = $directory . '/' . $fileName;
 
-        if ($modelName == 'User') {
+        $path = parse_url(Request()->header('referer'), PHP_URL_PATH);
 
-            (new UserExport(
-                ids: $request['ids'] ?? [],
-                url: $request
-            ))->store($filePath, 'public');
+        $exportClass = match ($modelName) {
+            'User' => match ($path) {
+                '/property-owners' => PropertyOwnerExport::class,
+                '/tenants' => TenantExport::class,
+                default => UserExport::class,
+            },
 
-        } else if ($modelName == 'Property') {
+            'Property' => PropertyExport::class,
+            'Building' => BuildingExport::class,
+            'Unit' => UnitExport::class,
 
-            (new PropertyExport(
-                ids: $request['ids'] ?? [],
-                url: $request
-            ))->store($filePath, 'public');
+            default => throw new \InvalidArgumentException("Invalid model: {$modelName}"),
+        };
 
-        } else if ($modelName == 'Building') {
-
-            (new BuildingExport(
-                ids: $request['ids'] ?? [],
-                url: $request
-            ))->store($filePath, 'public');
-
-        } else if ($modelName == 'Unit') {
-
-            (new UnitExport(
-                ids: $request['ids'] ?? [],
-                url: $request
-            ))->store($filePath, 'public');
-
-        }
+        (new $exportClass(
+            ids: $request->input('ids', []),
+            url: $request,
+        ))->store($filePath, 'public');
 
         return response()->json([
             'status' => true,
@@ -175,11 +169,19 @@ class CommonController extends Controller
 
     public function downloadImportSampleExcel(string $modelName)
     {
+        $path = parse_url(Request()->header('referer'), PHP_URL_PATH);
         if ($modelName == 'User') {
-            return Excel::download(
-                new UserImportSampleExport(),
-                $modelName . '_import_sample.xlsx'
-            );
+            if ($path == '/property-owners') {
+                return Excel::download(
+                    new PropertyOwnerImportSampleExport(),
+                    $modelName . '_import_sample.xlsx'
+                );
+            } else {
+                return Excel::download(
+                    new UserImportSampleExport(),
+                    $modelName . '_import_sample.xlsx'
+                );
+            }
         } else if ($modelName == 'Property') {
             return Excel::download(
                 new PropertyImportSampleExport(),

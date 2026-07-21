@@ -32,8 +32,12 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
 
     public function store(array $data): Model
     {
-        $storeAttachmentService = new StoreAttachmentService();
-        $profileImage = $storeAttachmentService->storeFile($data['profile_img_src'], 'profiles-imgs');
+        if(isset($data['profile_img_src']))
+        {
+            $storeAttachmentService = new StoreAttachmentService();
+            $profileImage = $storeAttachmentService->storeFile($data['profile_img_src'], 'profiles-imgs');
+            $data['profile_img_src'] = $profileImage;
+        }
 
         if(!isset($data['is_active'])) {
             $data['is_active'] = 0;
@@ -42,7 +46,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         }
 
         $newStaffID = $this->model->generateNextId();
-        $this->model->fill([...$data, 'profile_img_src' => $profileImage, 'staff_id' => $newStaffID])->save();
+        $this->model->fill([...$data, 'staff_id' => $newStaffID])->save();
 
         $this->model->assignRole($data['role_id']);
 

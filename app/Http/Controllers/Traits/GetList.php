@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Traits;
 
 use Illuminate\Support\Str;
+use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -29,7 +30,12 @@ trait GetList
         return $qb;
     }
 
-    public function getAllByRequest(Request $request, ?array $eagerLoads = null, ?array $scopes = null): LengthAwarePaginator|Collection|QueryBuilder
+    public function getAllByRequest(
+        Request $request,
+        ?array $eagerLoads = null,
+        ?array $scopes = null,
+        ?string $roleType = null
+    ): LengthAwarePaginator|Collection|QueryBuilder
     {
         $qb = $this->queryByRequest($request);
 
@@ -45,6 +51,26 @@ trait GetList
         // {
         //     $this->applyCustomFilters($qb, $customFilters);
         // }
+
+        if(class_basename($qb->getModel()) == 'User')
+        {
+            $path = parse_url($request->header('referer'), PHP_URL_PATH);
+            if ($request->getPathInfo() == '/property-owners' || $roleType == Role::$propertyOwner)
+            {
+                $qb->whereHas('roles', function($q){
+                    return $q->where('name', Role::$propertyOwner);
+                });
+            } else if ($request->getPathInfo() == '/tenants' || $roleType == Role::$tenant)
+            {
+                $qb->whereHas('roles', function($q){
+                    return $q->where('name', Role::$tenant);
+                });
+            } else {
+                $qb->whereHas('roles', function($q){
+                    return $q->whereNotIn('name', [Role::$tenant, Role::$propertyOwner]);
+                });
+            }
+        }
 
         if ($eagerLoads) {
             $qb->with($eagerLoads);

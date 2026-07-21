@@ -40,4 +40,26 @@ class Role extends SpatieRole
     {
         return "name '{$this->name}'";
     }
+
+    public static $propertyOwner = 'Property Owner';
+    public static $tenant = 'Tenant';
+    public static function defaultRoles()
+    {
+        return [
+            'System Admin',
+            'Property Manager',
+            'Assistant Property Manager',
+            'Receptionist',
+            'Accountant',
+            'Maintenance Staff',
+            'Security Officer',
+            'Cleaner',
+            'Customer Service Officer',
+            'Technician',
+            
+            //customer
+            'Property Owner',
+            'Tenant'
+        ];
+    }
 }

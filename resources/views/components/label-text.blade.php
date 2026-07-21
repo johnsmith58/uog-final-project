@@ -4,7 +4,7 @@
         @if ($showStatus)
             <x-badge :status="$status" :value="[__('default.active'), __('default.inactive')]" />
         @else
-            <span class="fw-bold fs-6 text-gray-800">{{ $value }}</span>
+            <span class="fw-bold fs-6 text-gray-800">{{ $value ?? '---' }}</span>
         @endif
     </div>
 </div>

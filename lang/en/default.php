@@ -122,5 +122,14 @@ return [
     'unit_list' => 'Unit List',
     'choose_permission' => 'Choose Permissions',
     'role_list' => 'Role List',
-    'permissions' => 'Permissions'
+    'permissions' => 'Permissions',
+    'property_owner' => 'Property Owner',
+    'tenant' => 'Tenant',
+    'property_owner_list' => 'Property Owner List',
+    'id' => 'Id',
+    'property_owner_detail' => 'Property Owner Details',
+    'edit_property_owner' => 'Edit Property Owner',
+    'tenant_list' => 'Tenant List',
+    'edit_tenant' => 'Edit Tenant',
+    'tenant_detail' => 'Tenant Details'
 ];

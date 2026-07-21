@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BuildingController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PropertyOwnerController;
+use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\Admin\UnitController;
 use App\Http\Controllers\Admin\UserProfileController;
 
@@ -44,6 +46,8 @@ Route::group([
     Route::resource('properties', PropertyController::class);
     Route::resource('buildings', BuildingController::class);
     Route::resource('units', UnitController::class);
+    Route::resource('property-owners', PropertyOwnerController::class);
+    Route::resource('tenants', TenantController::class);
 
     //setting
     Route::group(['as' => 'settings.', 'prefix' => 'settings'], function () {

@@ -217,8 +217,34 @@ return [
             "title" => "default.user_management",
             "menus" => [
                 [
-                    "title" => "default.user",
+                    "title" => "default.staff",
                     "route" => "admin.admins.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
+                    "permissions" => ["view_admin"],
+                    "tags" => ["admins", "admins/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.property_owner",
+                    "route" => "admin.property-owners.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
+                    "permissions" => ["view_admin"],
+                    "tags" => ["admins", "admins/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.tenant",
+                    "route" => "admin.tenants.index",
                     "default_params" => [
                         "page" => 1,
                         "per_page" => 10,
