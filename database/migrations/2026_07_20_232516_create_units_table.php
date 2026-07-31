@@ -27,6 +27,7 @@ return new class extends Migration
             $table->string('area')->nullable()->default(null);
 
             $table->enum('unit_status', UnitStatusEnum::values())->nullable()->default(null);
+            $table->bigInteger('monthly_price')->nullable()->default(null);
 
             $table->uuid('created_by')->nullable()->default(null);
             $table->uuid('updated_by')->nullable()->default(null);

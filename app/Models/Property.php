@@ -16,4 +16,9 @@ class Property extends BaseModel
         'address',
         'is_active'
     ];
+
+    public function unitOwners()
+    {
+        return $this->hasMany(UnitOwner::class);
+    }
 }

@@ -13,6 +13,13 @@ class PropertySeeder extends Seeder
      */
     public function run(): void
     {
-        Property::factory()->count(10)->create();
+        // Property::factory()->count(10)->create();
+
+        Property::create([
+            'code' => 'SC',
+            'name' => 'Star City Condo',
+            'address' => 'Thanlyin, Yangon',
+            'is_active' => true,
+        ]);
     }
 }

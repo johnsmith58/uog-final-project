@@ -241,9 +241,9 @@ ul {
 }
 
 /* @media (min-width: 992px) { */
-    .header-fixed.toolbar-fixed .wrapper {
-        padding-top: calc(35px + var(--kt-toolbar-height));
-    }
+.header-fixed.toolbar-fixed .wrapper {
+    padding-top: calc(35px + var(--kt-toolbar-height));
+}
 /* } */
 
 input[disabled] {
@@ -331,4 +331,20 @@ input[disabled] {
 }
 .assessor-item {
     margin-bottom: 0.75rem;
+}
+/* //available */
+.custom-sky-blue-card {
+    background: #f0f9ff;
+    border: 1px solid #b8e5ff;
+    color: #0068a8;
+}
+.custom-green-card {
+    background: #f0f9ff;
+    border: 1px solid #a4f4d0;
+    color: #007a56;
+}
+.custom-orange-card {
+    background: #fffbea;
+    border: 1px solid #ffe894;
+    color: #ba4c00;
 }

@@ -2,6 +2,10 @@
 
 namespace Database\Factories;
 
+use App\Enums\EmploymentStatusEnum;
+use App\Enums\EmploymentTypeEnum;
+use App\Models\Department;
+use App\Models\Position;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -25,6 +29,9 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        $startDate = fake()->dateTimeBetween('-2 years', 'now');
+        $endDate = fake()->dateTimeBetween($startDate, '+2 years');
+
         return [
             'staff_id' => User::generateNextId(),
             'name' => fake()->name(),
@@ -35,7 +42,18 @@ class UserFactory extends Factory
             'phone_number' => fake()->phoneNumber(),
             'dob' => fake()->date(),
             'gender' => 'male',
-            'identification_number' => fake()->randomNumber(5)
+            'identification_number' => fake()->randomNumber(5),
+            
+            'emergency_contact_name' => fake()->name(),
+            'emergency_contact_phone' => fake()->phoneNumber(),
+            'residential_address' => fake()->address(),
+            
+            'position_id' => Position::all()->random()->id,
+            'department_id' => Department::all()->random()->id,
+            'employment_type' => fake()->randomElement(EmploymentTypeEnum::cases()),
+            'employment_status' => fake()->randomElement(EmploymentStatusEnum::cases()),
+            'joined_date' => $startDate,
+            'end_date' => $endDate,
         ];
     }
 

@@ -10,6 +10,7 @@ use App\Http\Interfaces\Services\Admin\PropertyServiceInterface;
 use App\Http\Requests\Admin\PropertyRequest;
 use App\Models\Property;
 use App\Models\Role;
+use App\Models\UnitOwner;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 

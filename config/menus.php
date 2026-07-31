@@ -239,7 +239,7 @@ return [
                     ],
                     "svg_icon" => '<i class="bi bi-people-fill"></i>',
                     "permissions" => ["view_admin"],
-                    "tags" => ["admins", "admins/*"],
+                    "tags" => ["property-owners", "property-owners/*"],
                     "menus" => []
                 ],
                 [
@@ -252,7 +252,7 @@ return [
                     ],
                     "svg_icon" => '<i class="bi bi-people-fill"></i>',
                     "permissions" => ["view_admin"],
-                    "tags" => ["admins", "admins/*"],
+                    "tags" => ["tenants", "tenants/*"],
                     "menus" => []
                 ],
                 [

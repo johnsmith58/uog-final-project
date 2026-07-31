@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\UnitOwner;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -21,6 +22,12 @@ class DatabaseSeeder extends Seeder
             
             RoleSeeder::class,
             UserSeeder::class,
+
+            PropertySeeder::class,
+            BuildingSeeder::class,
+            UnitSeeder::class,
+            UnitOwnerSeeder::class,
+            LeaseSeeder::class
         ]);
     }
 }

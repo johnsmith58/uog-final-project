@@ -157,7 +157,7 @@ class User extends Authenticatable
     public static function generateNextId()
     {
         $lastId = self::orderBy('staff_id', 'desc')->value('staff_id') ?? "USERA0000000";
-        
+
         if (!preg_match('/^USER([A-Z]+)(\d{7})$/', $lastId, $matches)) {
             throw new Exception("Invalid ID format.");
         }
@@ -173,6 +173,49 @@ class User extends Authenticatable
         }
 
         return 'USER' . $prefix . str_pad($number, 7, '0', STR_PAD_LEFT);
+    }
+
+    public function unitOwners()
+    {
+        return $this->hasMany(UnitOwner::class);
+    }
+
+    public function ownedUnits()
+    {
+        return $this->belongsToMany(
+            Unit::class,
+            'unit_owners',
+            'user_id',
+            'unit_id'
+        )->withPivot([
+                    'property_id',
+                    'building_id',
+                    'ownership_document',
+                    'ownership_date',
+                    'remark',
+                ]);
+    }
+
+    public function leases()
+    {
+        return $this->hasMany(Lease::class, 'user_id');
+    }
+
+    public function rentedUnits()
+    {
+        return $this->belongsToMany(
+            Unit::class,
+            'leases',
+            'user_id',
+            'unit_id'
+        )->withPivot([
+                    'lease_status',
+                    'start_date',
+                    'end_date',
+                    'montly_rent_fee',
+                    'security_deposit_fee',
+                    'remark',
+                ]);
     }
     // public function permissions()
     // {

@@ -22,7 +22,8 @@
     <link href="{{ asset('backend/css/custom_style.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('backend/plugins/custom/vis-timeline/vis-timeline.bundle.css') }}" rel="stylesheet"
         type="text/css" />
-    {{-- <link rel="stylesheet" href="{{ asset('backend/css/dataTables.bootstrap5.min.css') }}"> --}}
+    {{--
+    <link rel="stylesheet" href="{{ asset('backend/css/dataTables.bootstrap5.min.css') }}"> --}}
     <link href="{{ asset('backend/css/quill.snow.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('backend/css/github.min.css') }}" />
 
@@ -32,54 +33,74 @@
     <!--end::Global Stylesheets Bundle-->
     @stack('style')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="{{ asset('backend/plugins/custom/datatables/datatables.bundle.css') }}" rel="stylesheet" type="text/css"/>
+    <link href="{{ asset('backend/plugins/custom/datatables/datatables.bundle.css') }}" rel="stylesheet"
+        type="text/css" />
     <script src="{{ asset('backend/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <style>
-    .nav-line-tabs .nav-item .nav-link {
-        padding: 0.75rem 2.25rem;
-        margin: 0;
-        font-size: 14px;
+    .nav-tabs {
+        background: white;
+        padding: 10px;
+        border-radius: 10px;
     }
+
+    .nav-tabs .nav-item {
+        margin: 3px;
+        /* border: 1px solid black; */
+    }
+
+    .nav-line-tabs .nav-item .nav-link {
+        padding: 10px 22px;
+        margin: 0;
+        font-size: 12px;
+    }
+
     .nav-line-tabs .nav-item .nav-link.active,
     .nav-line-tabs .nav-item .nav-link:hover {
         color: white !important;
+        border-radius: 10px;
+        background-color: #049df4 !important;
+        /* color: white !important;
         border-top-left-radius: 1rem;
         border-top-right-radius: 1rem;
-        background-color: #049df4 !important;
+        background-color: #049df4 !important; */
     }
+
     .sticky-sidebar {
         background: white;
     }
 
     /* file list Styles */
     .custom-upload-container label {
-    font-weight: 500;
-    padding: 12px;
-    font-size: 1rem;
-    border-radius: 8px;
-    cursor: pointer;
+        font-weight: 500;
+        padding: 12px;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
     }
+
     .files-list li {
-    background: #eff5ff;
-    color: #025bee;
-    border: none;
-    border-radius: 4px;
-    padding: 10px 14px;
-    margin-bottom: 8px;
+        background: #eff5ff;
+        color: #025bee;
+        border: none;
+        border-radius: 4px;
+        padding: 10px 14px;
+        margin-bottom: 8px;
     }
 
     /* Hide number input spinners for all browsers */
-input[type=number].no-spinner::-webkit-inner-spin-button,
-input[type=number].no-spinner::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-input[type=number].no-spinner {
-    -moz-appearance: textfield; /* Firefox */
-}
+    input[type=number].no-spinner::-webkit-inner-spin-button,
+    input[type=number].no-spinner::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    input[type=number].no-spinner {
+        -moz-appearance: textfield;
+        /* Firefox */
+    }
 </style>
 <!--end::Head-->
 <!--begin::Body-->
@@ -145,8 +166,8 @@ input[type=number].no-spinner {
         <!--begin::Svg Icon | path: icons/duotune/arrows/arr066.svg-->
         <span class="svg-icon">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect opacity="0.5" x="13" y="6" width="13" height="2" rx="1"
-                    transform="rotate(90 13 6)" fill="currentColor" />
+                <rect opacity="0.5" x="13" y="6" width="13" height="2" rx="1" transform="rotate(90 13 6)"
+                    fill="currentColor" />
                 <path
                     d="M12.5657 8.56569L16.75 12.75C17.1642 13.1642 17.8358 13.1642 18.25 12.75C18.6642 12.3358 18.6642 11.6642 18.25 11.25L12.7071 5.70711C12.3166 5.31658 11.6834 5.31658 11.2929 5.70711L5.75 11.25C5.33579 11.6642 5.33579 12.3358 5.75 12.75C6.16421 13.1642 6.83579 13.1642 7.25 12.75L11.4343 8.56569C11.7467 8.25327 12.2533 8.25327 12.5657 8.56569Z"
                     fill="currentColor" />
@@ -156,7 +177,8 @@ input[type=number].no-spinner {
     </div>
     <!--end::Scrolltop-->
     <!--begin::Javascript-->
-    {{-- <script src="{{ asset('backend/js/table/scripts.bundle.js') }}"></script>
+    {{--
+    <script src="{{ asset('backend/js/table/scripts.bundle.js') }}"></script>
     <script src="{{ asset('backend/js/table/table.js') }}"></script>
     <script src="{{ asset('backend/js/table/datatables.bundle.js') }}"></script> --}}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"
@@ -183,14 +205,16 @@ input[type=number].no-spinner {
 
     <script src="{{ asset('backend/js/quill@1.3.7/quill.js') }}"></script>
     <script src="{{ asset('backend/js/quill-html-edit-button@2.2.7/quill.htmlEditButton.min.js') }}"></script>
-    {{-- <script src="{{ asset('backend/js/highlight.min.js') }}"></script> --}}
+    {{--
+    <script src="{{ asset('backend/js/highlight.min.js') }}"></script> --}}
     <script src="{{ asset('backend/js/2.0.0-dev.4-quill.min.js') }}"></script>
-    {{-- <script src="{{ asset('backend/js/quilleditor.js') }}"></script> --}}
+    {{--
+    <script src="{{ asset('backend/js/quilleditor.js') }}"></script> --}}
     <script src="{{ asset('backend/plugins/custom/tinymce/tinymce.bundle.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.js"></script>
     <script>
-        $('.show_confirm_delete').click(function(e) {
+        $('.show_confirm_delete').click(function (e) {
             e.preventDefault();
             let form = $(this).parent();
             Swal.fire({
@@ -215,17 +239,17 @@ input[type=number].no-spinner {
         function statusChange(id, url, status) {
             console.log(status, 'status')
             Swal.fire({
-                    html: `Want to ${status == '1' ? 'disable' : 'enable'}?`,
-                    icon: "question",
-                    buttonsStyling: false,
-                    showCancelButton: true,
-                    confirmButtonText: "Yes",
-                    cancelButtonText: 'Cancel',
-                    customClass: {
-                        confirmButton: "btn btn-primary",
-                        cancelButton: 'btn btn-danger'
-                    }
-                })
+                html: `Want to ${status == '1' ? 'disable' : 'enable'}?`,
+                icon: "question",
+                buttonsStyling: false,
+                showCancelButton: true,
+                confirmButtonText: "Yes",
+                cancelButtonText: 'Cancel',
+                customClass: {
+                    confirmButton: "btn btn-primary",
+                    cancelButton: 'btn btn-danger'
+                }
+            })
                 .then((result) => {
                     if (result.isConfirmed) {
                         $.ajax({
@@ -237,7 +261,7 @@ input[type=number].no-spinner {
                             data: {
                                 id: id
                             },
-                            success: function(response) {
+                            success: function (response) {
                                 console.log(response, 'response')
                                 if (response.status == true) {
 
@@ -246,7 +270,7 @@ input[type=number].no-spinner {
                                     if (id) {
                                         let message = response.model_status == undefined ? (response
                                             .is_active ? 'UNLOCK' : 'LOCK') : (response.model_status ==
-                                            'publish' ? 'PUBLISH' : 'UNPUBLISH');
+                                                'publish' ? 'PUBLISH' : 'UNPUBLISH');
                                         if (response.model_status == 'publish' || response.is_active) {
                                             $('#status-' + id).html(
                                                 `<span class="badge badge-success" style="padding:5px 8px;">${message}</span>`

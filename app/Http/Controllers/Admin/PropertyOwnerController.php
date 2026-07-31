@@ -13,8 +13,11 @@ use App\Http\Requests\Admin\AdminRequest;
 use App\Http\Requests\Admin\ListParamRequest;
 use App\Models\Admin;
 use App\Models\Department;
+use App\Models\Lease;
 use App\Models\Position;
+use App\Models\Property;
 use App\Models\Role;
+use App\Models\UnitOwner;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -32,9 +35,9 @@ class PropertyOwnerController extends Controller
         $this->service = $service;
 
         $this->middleware('can:create_admin')->only(['store', 'create']);
-        $this->middleware('can:update_admin')->only(['edit','update']);
+        $this->middleware('can:update_admin')->only(['edit', 'update']);
         $this->middleware('can:del_admin', ['only' => 'destroy']);
-        $this->middleware('can:view_admin')->only(['index','show']);
+        $this->middleware('can:view_admin')->only(['index', 'show']);
     }
 
     public function index(ListParamRequest $request)
@@ -106,7 +109,8 @@ class PropertyOwnerController extends Controller
     private function getAllRoles()
     {
         return Role::whereNotIn('name', [
-            Role::$tenant, Role::$propertyOwner
+            Role::$tenant,
+            Role::$propertyOwner
         ])->get();
     }
 
@@ -122,7 +126,37 @@ class PropertyOwnerController extends Controller
     public function show(string $id)
     {
         $admin = User::find($id);
-        return view('admin.property-owners.show', compact(['admin']));
+        $unitOwners = UnitOwner::with([
+            'property',
+            'building',
+            'unit',
+            'propertyOwner',
+        ])
+            ->where('user_id', $id)
+            ->get()
+            ->sortBy(fn($item) => $item->property->code)
+            ->groupBy('property_id')
+            ->map(function ($propertyGroup) {
+                return $propertyGroup
+                    ->sortBy(fn($item) => $item->building->code)
+                    ->groupBy('building_id')
+                    ->map(function ($buildingGroup) {
+                        return $buildingGroup->sortBy(fn($item) => $item->unit->floor);
+                    });
+            });
+
+        $tenantLeases = Lease::query()
+            ->whereHas('unit.unitOwners', function ($query) use ($id) {
+                $query->where('user_id', $id);
+            })
+            ->with(['tenant', 'unit'])
+            ->get();
+
+        return view('admin.property-owners.show', compact([
+            'admin',
+            'unitOwners',
+            'tenantLeases'
+        ]));
     }
 
     public function edit(string $id)
