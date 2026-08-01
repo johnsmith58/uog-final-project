@@ -3,6 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\EmploymentStatusEnum;
+use Exception;
+use App\Enums\MaintenanceRequestPriorityEnum;
+use App\Models\MaintenanceRequestCategory;
+use App\Models\Unit;
+use App\Models\MaintenanceRequest;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
 use App\Http\Controllers\Controller;
@@ -11,6 +16,7 @@ use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
 use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
 use App\Http\Requests\Admin\AdminRequest;
 use App\Http\Requests\Admin\ListParamRequest;
+use App\Http\Requests\Admin\MaintenanceRequestRequest;
 use App\Models\Admin;
 use App\Models\Department;
 use App\Models\Lease;
@@ -126,6 +132,7 @@ class PropertyOwnerController extends Controller
     public function show(string $id)
     {
         $admin = User::find($id);
+
         $unitOwners = UnitOwner::with([
             'property',
             'building',
@@ -152,10 +159,26 @@ class PropertyOwnerController extends Controller
             ->with(['tenant', 'unit'])
             ->get();
 
+        $maintenanceRequests = MaintenanceRequest::where('request_user_id', $id)
+            ->with(['unit', 'assignedUser'])
+            ->orderByDesc('created_at')
+            ->get();
+
+        $units = Unit::whereHas('unitOwners', function ($query) use ($id) {
+            $query->where('user_id', $id);
+        })->get()->toArray();
+
+        $maintenanceRequestCategories = MaintenanceRequestCategory::all()->toArray();
+        $priorities = MaintenanceRequestPriorityEnum::values();
+
         return view('admin.property-owners.show', compact([
             'admin',
             'unitOwners',
-            'tenantLeases'
+            'tenantLeases',
+            'maintenanceRequests',
+            'units',
+            'maintenanceRequestCategories',
+            'priorities'
         ]));
     }
 
@@ -199,5 +222,26 @@ class PropertyOwnerController extends Controller
         Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Property Owner']));
 
         return redirect()->back();
+    }
+
+    public function storeMaintenanceRequest(MaintenanceRequestRequest $request, string $propertyOwnerId)
+    {
+        try {
+            $validatedData = $request->validated();
+            $validatedData['request_user_id'] = $propertyOwnerId;
+            $validatedData['request_date'] = now();
+
+            MaintenanceRequest::create($validatedData);
+
+            return response()->json([
+                'status' => true,
+                'message' => __('dashboard.create_success', ['attribute' => 'Maintenance Request'])
+            ]);
+        }catch(Exception $e){
+            return response()->json([
+                'status' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
     }
 }

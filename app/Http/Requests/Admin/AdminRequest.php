@@ -36,6 +36,7 @@ class AdminRequest extends FormRequest
             'gender' => ['nullable', 'string', new Enum(GenderEnum::class)],
             'identification_number' => ['nullable', 'string', 'min:5', 'max:20'],
             'phone_number' => ['nullable', 'string', 'regex:/^[0-9\-\+\(\)\s]{7,20}$/'],
+            'nationality' => ['nullable', 'string', 'min:3', 'max:50'],
             'email' => [
                 'required',
                 'email',

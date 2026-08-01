@@ -5,6 +5,7 @@
 @section('content')
     <div class="container">
 
+
         <div class="card mb-5">
             <div class="card-body">
                 <!--begin::Details-->
@@ -42,6 +43,10 @@
                                 <div class="d-flex align-items-center text-gray-800 text-hover-primary me-5 mb-2">
                                     <i class="bi bi-geo-alt fs-4 me-1"></i>
                                     <span>{{ $admin->residential_address ?? '---' }}</span>
+                                </div>
+                                <div class="d-flex align-items-center text-gray-800 text-hover-primary me-5 mb-2">
+                                    <i class="bi bi-globe fs-4 me-1"></i>
+                                    <span>{{ $admin->nationality ?? '---' }}</span>
                                 </div>
                             </div>
                             <!--end::Info-->
@@ -85,7 +90,7 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#tenant_info_tab_pane">Tenant Info</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#maintenance_tab_pane">Maintenance Fees</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#maintenance_fee_tab_pane">Maintenance Fees</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#payment_evidence_tab_pane">Payment Evidence</a>
@@ -105,7 +110,7 @@
             </ul>
 
 
-            <div class="tab-content rounded-[10px]" id="myTabContent">
+            <div class="tab-content rounded-[10px]" style="margin-bottom: 24rem;" id="myTabContent">
                 <div class="tab-pane fade show" id="profile_tab_pane" role="tabpanel">
                     <div class="card bg-white">
                         <div class="card-body">
@@ -118,6 +123,7 @@
                             <x-label-text :title="__('default.date_of_birth')"
                                 :value="$admin->dob?->format(config('system.date_format'))" />
                             <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
+                            <x-label-text :title="__('default.nationality')" :value="$admin->nationality" />
                             <x-label-text :title="__('default.identification_number')"
                                 :value="$admin->identification_number" />
 
@@ -135,6 +141,38 @@
                             <x-label-text :title="__('default.emergency_contact_phone')"
                                 :value="$admin->emergency_contact_phone" />
                             <x-label-text :title="__('default.residential_address')" :value="$admin->residential_address" />
+
+
+                            <div class="row mb-7">
+                                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.created_by') }}</label>
+                                <div class="col-lg-8 fv-row">
+                                    <span class="fw-bold text-gray-800 fs-6">
+                                        @if ($admin?->createdByUser)
+                                            <a class="underline"
+                                                href="{{ route('admin.admins.show', $admin->createdByUser) }}">{{ $admin->createdByUser->username }}</a>
+                                        @else
+                                            {{ '---' }}
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row mb-7">
+                                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.updated_by') }}</label>
+                                <div class="col-lg-8 fv-row">
+                                    <span class="fw-bold text-gray-800 fs-6">
+                                        @if ($admin?->updatedByUser)
+                                            <a class="underline"
+                                                href="{{ route('admin.admins.show', $admin->updatedByUser) }}">{{ $admin->updatedByUser->username }}</a>
+                                        @else
+                                            {{ '---' }}
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                            <x-label-text :title="__('default.created_at')"
+                                :value="$admin->created_at?->format(config('system.datetime_format'))" />
+                            <x-label-text :title="__('default.updated_at')"
+                                :value="$admin->updated_at?->format(config('system.datetime_format'))" />
                         </div>
                     </div>
                 </div>
@@ -198,7 +236,7 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="tab-pane fade show active" id="tenant_info_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="tenant_info_tab_pane" role="tabpanel">
                     @foreach ($tenantLeases as $tenantLease)
                         <div class="card bg-white mb-5">
                             <div class="card-body">
@@ -210,12 +248,18 @@
                                         </div>
                                         <div class="flex flex-col">
                                             <span class="text-[14px] font-semibold">{{ $tenantLease->tenant->name }}</span>
+                                            <div>
+                                                <span>
+                                                    <i class="bi bi-globe mr-1"></i>
+                                                    <span class="text-gray-600">{{ $tenantLease->tenant->nationality }}</span>
+                                                </span>
+                                            </div>
                                             <div class="flex items-center">
                                                 <span class="mr-3">
                                                     <i class="bi bi-envelope mr-1"></i>
                                                     <span class="text-gray-600">{{ $tenantLease->tenant->email }}</span>
                                                 </span>
-                                                <span>
+                                                <span class="mr-3">
                                                     <i class="bi bi-telephone mr-1"></i>
                                                     <span class="text-gray-600">{{ $tenantLease->tenant->phone_number }}</span>
                                                 </span>
@@ -237,69 +281,134 @@
                         </div>
                     @endforeach
                 </div>
-                <div class="tab-pane fade show p-10" id="maintenance_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="maintenance_request_tab_pane" role="tabpanel">
+                    <div class="card bg-white">
+                        <div class="card-header">
+                            <h3 class="card-title">Existing Requests for This Owner's Units</h3>
+                            <div class="card-toolbar">
+
+                                <x-form.submit-modal btnTxt="Create Request" title="Submit Maintenance Request">
+                                    <div class="row">
+                                        <x-form.input-select :is-plain-text="false" :input-title="__('default.unit')"
+                                            inputName="unit_id" className="col-6" optionKey="code" :options="$units"
+                                            :input-value="null" />
+
+                                        <x-form.input-select :is-plain-text="false" :input-title="__('default.category')"
+                                            inputName="maintenance_request_category_id" className="col-6"
+                                            :options="$maintenanceRequestCategories" :input-value="null" />
+                                    </div>
+
+                                    <x-form.input-select :is-plain-text="true" :input-title="__('default.priority')"
+                                        inputName="priority" className="col-12" :options="$priorities"
+                                        :input-value="null" />
+
+                                    <x-form.input-text :input-title="__('default.title')" inputName="title"
+                                        className="col-12" inputType="text" :input-value="null" />
+
+                                    <x-form.input-textarea :input-title="__('default.description')" inputName="description"
+                                        className="col-12" inputType="text" :input-value="null" />
+                                    </x-submit-modal>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-striped gy-7 gs-7">
+                                    <thead>
+                                        <tr class="fw-semibold fs-6 text-gray-800 border-bottom-2 border-gray-200">
+                                            <th>Unit</th>
+                                            <th class="w-200px">Title</th>
+                                            <th class="w-300px">Description</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($maintenanceRequests as $maintenanceRequest)
+                                            <tr>
+                                                <td>{{ $maintenanceRequest->unit->code }}</td>
+                                                <td>{{ $maintenanceRequest->title }}</td>
+                                                <td>{{ $maintenanceRequest->description }}</td>
+                                                <td>{{ $maintenanceRequest->category }}</td>
+                                                <td>
+                                                    @php
+                                                        switch ($maintenanceRequest->priority?->value) {
+                                                            case App\Enums\MaintenanceRequestPriorityEnum::LOW->value:
+                                                                $bg = "custom-sky-blue-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestPriorityEnum::MEDIUM->value:
+                                                                $bg = "custom-green-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestPriorityEnum::HIGH->value:
+                                                                $bg = "custom-orange-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestPriorityEnum::URGENT->value:
+                                                                $bg = "custom-red-card";
+                                                                break;
+                                                            default:
+                                                                $bg = "custom-sky-blue-card";
+                                                        }
+                                                    @endphp
+                                                    <span
+                                                        class="unit-status-card {{ $bg }}">{{ $maintenanceRequest->priority?->label() }}</span>
+                                                </td>
+                                                <td>
+                                                    @php
+                                                        switch ($maintenanceRequest->status?->value) {
+                                                            case App\Enums\MaintenanceRequestStatusEnum::PENDING->value:
+                                                                $bg = "custom-orange-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestStatusEnum::IN_PROGRESS->value:
+                                                                $bg = "custom-sky-blue-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestStatusEnum::COMPLETED->value:
+                                                                $bg = "custom-green-card";
+                                                                break;
+                                                            case App\Enums\MaintenanceRequestStatusEnum::CANCELLED->value:
+                                                                $bg = "custom-red-card";
+                                                                break;
+                                                            default:
+                                                                $bg = "custom-sky-blue-card";
+                                                        }
+                                                    @endphp
+                                                    <span
+                                                        class="unit-status-card {{ $bg }}">{{ $maintenanceRequest->status?->label() }}</span>
+                                                </td>
+                                                <td>{{ $maintenanceRequest->request_date?->format('d M Y') }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- @foreach ($maintenanceRequests as $maintenanceRequest)
+                    maintenanceRequests
+                    @endforeach --}}
+                </div>
+                <div class="tab-pane fade show active" id="maintenance_fee_tab_pane" role="tabpanel">
                     Link 3
                 </div>
-                <div class="tab-pane fade show p-10" id="payment_evidence_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="payment_evidence_tab_pane" role="tabpanel">
                     Link 3
                 </div>
-                <div class="tab-pane fade show p-10" id="payment_history_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="payment_history_tab_pane" role="tabpanel">
                     Link 3
                 </div>
-                <div class="tab-pane fade show p-10" id="maintenance_request_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="lease_info_tab_pane" role="tabpanel">
                     Link 3
                 </div>
-                <div class="tab-pane fade show p-10" id="lease_info_tab_pane" role="tabpanel">
-                    Link 3
-                </div>
-                <div class="tab-pane fade show p-10" id="rent_invoices_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show" id="rent_invoices_tab_pane" role="tabpanel">
                     Link 3
                 </div>
             </div>
         </div>
 
-        {{-- <div class="row">
-            <div class="col-9">
-                <x-detail-view :model="$admin" :form-title="__('default.property_owner_detail')"
-                    edit-route="admin.property-owners.edit" :id="$admin->id" :permission="'admin'">
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
-                    </div>
-
-                    <x-label-text :title="__('default.username')" :value="$admin->username" />
-                    <x-label-text :title="__('default.name')" :value="$admin->name" />
-                    <x-label-text :title="__('default.date_of_birth')"
-                        :value="$admin->dob?->format(config('system.date_format'))" />
-                    <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
-                    <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
-
-                    <div class="row mb-7">
-                        <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.contact_information') }}</label>
-                    </div>
-
-                    <x-label-text :title="__('default.phone_number')" :value="$admin->phone_number" />
-                    <x-label-text :title="__('default.email')" :value="$admin->email" />
-                    <x-label-text :title="__('default.emergency_contact_name')" :value="$admin->emergency_contact_name" />
-                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
-                    <x-label-text :title="__('default.emergency_contact_phone')" :value="$admin->emergency_contact_phone" />
-                    <x-label-text :title="__('default.residential_address')" :value="$admin->residential_address" />
-
-                </x-detail-view>
-            </div>
-            <div class="col-3">
-                <div class="card card-flush">
-                    <div class="card-body text-center">
-                        <img class="rounded-2 h-200px"
-                            src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
-                    </div>
-                </div>
-            </div>
-        </div> --}}
-
     </div>
 @endsection
-@push("style")
 
+@push("style")
     <style>
         .unit-status-card {
             font-size: 11px;

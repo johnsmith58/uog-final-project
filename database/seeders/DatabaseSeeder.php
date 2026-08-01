@@ -27,7 +27,9 @@ class DatabaseSeeder extends Seeder
             BuildingSeeder::class,
             UnitSeeder::class,
             UnitOwnerSeeder::class,
-            LeaseSeeder::class
+            LeaseSeeder::class,
+            MaintenanceRequestCategorySeeder::class,
+            MaintenanceRequestSeeder::class,
         ]);
     }
 }

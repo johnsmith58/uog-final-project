@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LeaseStatusEnum;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -20,7 +21,7 @@ return new class extends Migration
             $table->uuid('unit_id')->nullable();
             $table->foreign('unit_id')->references('id')->on('units')->onDelete('cascade');
             
-            $table->string('lease_status')->nullable()->default(null);
+            $table->enum('lease_status', LeaseStatusEnum::values())->nullable()->default(null);
             $table->date('start_date')->nullable()->default(null);
             $table->date('end_date')->nullable()->default(null);
             $table->bigInteger('montly_rent_fee')->nullable()->default(null);

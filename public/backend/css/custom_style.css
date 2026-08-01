@@ -348,3 +348,8 @@ input[disabled] {
     border: 1px solid #ffe894;
     color: #ba4c00;
 }
+.custom-red-card {
+    background: #fff4ea;
+    border: 1px solid #ff9b94;
+    color: #ba1900;
+}

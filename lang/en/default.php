@@ -131,5 +131,11 @@ return [
     'edit_property_owner' => 'Edit Property Owner',
     'tenant_list' => 'Tenant List',
     'edit_tenant' => 'Edit Tenant',
-    'tenant_detail' => 'Tenant Details'
+    'tenant_detail' => 'Tenant Details',
+    'nationality' => 'Nationality',
+    'assigned_property' => 'Assigned Property',
+    'category' => 'Category',
+    'priority' => 'Priority',
+    'description' => 'Description',
+    'title' => 'Title',
 ];

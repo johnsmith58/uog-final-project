@@ -21,6 +21,9 @@
                     <x-form.input-select :is-plain-text="true" :input-title="__('default.gender')" inputName="gender" className="col-6"
                         :options="$genders" :input-value="isset($data) ? $data->gender->value : null" />
                     
+                    <x-form.input-text :input-title="__('default.nationality')" inputName="nationality" className="col-6"
+                        inputType="text" :input-value="isset($data) ? $data->nationality : null" />
+                    
                     <x-form.input-text :input-title="__('default.identity_card_number')" inputName="identification_number" className="col-6"
                         inputType="text" :input-value="isset($data) ? $data->identification_number : null" />
 

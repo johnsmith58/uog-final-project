@@ -58,9 +58,11 @@ class User extends Authenticatable
         'name',
         'dob',
         'gender',
+        'nationality',
         'identification_number',
         'lang',
         'profile_img_src',
+        'assigned_property_id',
 
         //contact info
         'phone_number',
@@ -217,6 +219,22 @@ class User extends Authenticatable
                     'remark',
                 ]);
     }
+
+    public function assignedProperty()
+    {
+        return $this->belongsTo(Property::class, 'assigned_property_id');
+    }
+
+    public function maintenanceRequests()
+    {
+        return $this->hasMany(MaintenanceRequest::class, 'request_user_id');
+    }
+
+    public function assignedMaintenanceRequests()
+    {
+        return $this->hasMany(MaintenanceRequest::class, 'assigned_user_id');
+    }
+
     // public function permissions()
     // {
     //     return $this->belongsToMany(Permission::class);

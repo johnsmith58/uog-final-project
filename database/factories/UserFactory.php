@@ -41,6 +41,7 @@ class UserFactory extends Factory
             'remember_token' => Str::random(10),
             'phone_number' => fake()->phoneNumber(),
             'dob' => fake()->date(),
+            'nationality' => fake()->country(),
             'gender' => 'male',
             'identification_number' => fake()->randomNumber(5),
             

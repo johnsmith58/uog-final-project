@@ -20,10 +20,12 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->timestamp('dob')->nullable();
             $table->enum('gender', GenderEnum::values())->nullable()->default(null);
+            $table->string('nationality')->nullable()->default(null);
             $table->string('identification_number')->nullable();
             $table->string('profile_img_src')->nullable()->default(null);
             $table->string('lang')->nullable()->default(null);
 
+            $table->string('assigned_property_id')->nullable()->default(null);
 
             //contact info
             $table->string('phone_number')->nullable()->default(null);

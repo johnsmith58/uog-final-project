@@ -17,6 +17,7 @@
                     <x-label-text :title="__('default.name')" :value="$admin->name" />
                     <x-label-text :title="__('default.date_of_birth')" :value="$admin->dob?->format(config('system.date_format'))" />
                     <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
+                    <x-label-text :title="__('default.nationality')" :value="$admin->nationality" />
                     <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
 
                     <div class="row mb-7">
