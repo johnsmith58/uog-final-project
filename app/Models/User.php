@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Enums\EmploymentStatusEnum;
+use App\Enums\LeaseStatusEnum;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
 use App\Models\Traits\AuditableByUser;
@@ -220,6 +221,23 @@ class User extends Authenticatable
                 ]);
     }
 
+    public function activeRentedUnits()
+    {
+        return $this->belongsToMany(
+            Unit::class,
+            'leases',
+            'user_id',
+            'unit_id'
+        )->wherePivot('lease_status', LeaseStatusEnum::ACTIVE)->withPivot([
+            'lease_status',
+            'start_date',
+            'end_date',
+            'montly_rent_fee',
+            'security_deposit_fee',
+            'remark',
+        ]);
+    }
+
     public function assignedProperty()
     {
         return $this->belongsTo(Property::class, 'assigned_property_id');
@@ -233,6 +251,23 @@ class User extends Authenticatable
     public function assignedMaintenanceRequests()
     {
         return $this->hasMany(MaintenanceRequest::class, 'assigned_user_id');
+    }
+
+    public function charges()
+    {
+        return $this->hasManyThrough(
+            Charge::class,
+            UnitOwner::class,
+            'user_id',   // Foreign key on unit_owners
+            'unit_id',   // Foreign key on charges
+            'id',        // Local key on users
+            'unit_id'    // Local key on unit_owners
+        );
+    }
+
+    public function invoices()
+    {
+        return $this->hasMany(Invoice::class);
     }
 
     // public function permissions()

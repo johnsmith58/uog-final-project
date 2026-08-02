@@ -25,13 +25,24 @@
                             </div>
                         </td>
                         <td>
-                            <a href="{{ route('admin.tenants.show', $item->id) }}" class="underline">{{ $item->staff_id }}</a>
+                            <div class="flex items-center">
+                                <img class="rounded-full h-12 w-12 object-cover mr-2" src="{{ asset($item->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                                <a href="{{ route('admin.tenants.show', $item->id) }}" class="underline">{{ $item->staff_id }}</a>
+                            </div>
                         </td>
                         <td>
                             <a href="{{ route('admin.tenants.show', $item->id) }}" class="underline">{{ $item->name }}</a>
                         </td>
+                        <td>
+                            @foreach($item->activeRentedUnits as $unit)
+                                <div class="flex flex-col mb-2" style="align-items: end;">
+                                    <span class="text-gray-500">{{ $unit->code }}</span>
+                                    <span class="text-muted">Unit {{ $unit->pivot->end_date }}</span>
+                                </div>
+                            @endforeach
+                        </td>
+                        <td>{{ $item->phone_number }}</td>
                         <td>{{ $item->email }}</td>
-                        <td>{{ count($item->roles) > 0 ? $item->roles[0]->name : null }}</td>
                         <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
                         <td>
                             <div id="status-{{ $item->id }}">

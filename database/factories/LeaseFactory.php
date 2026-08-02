@@ -25,11 +25,9 @@ class LeaseFactory extends Factory
 
         return [
             'unit_id' => Unit::all()->random()->id,
-
             'user_id' => User::whereHas('roles', function ($q) {
                 $q->where('name', Role::$tenant);
             })->inRandomOrder()->value('id'),
-            
             'lease_status' => fake()->randomElement(LeaseStatusEnum::cases()),
             'start_date' => $startDate,
             'end_date' => $endDate,

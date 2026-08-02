@@ -1,7 +1,8 @@
 <div>
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#custom-submit-modal">
+    <button type="button" class="btn btn-sm btn-light-primary align-self-center flex flex-row" data-bs-toggle="modal"
+        data-bs-target="#custom-submit-modal">
         <i class="bi bi-plus fs-4 me-1"></i>
-        {{ $btnTxt }}
+        <span>{{ $btnTxt }}</span>
     </button>
 
     <div class="modal fade" tabindex="-1" id="custom-submit-modal">

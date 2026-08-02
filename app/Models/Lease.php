@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\LeaseStatusEnum;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -18,7 +19,7 @@ class Lease extends BaseModel
     protected $fillable = [
         'user_id',
         'unit_id',
-        'rental_contract_status',
+        'lease_status',
         'start_date',
         'end_date',
         'montly_rent_fee',
@@ -33,8 +34,7 @@ class Lease extends BaseModel
     protected function casts(): array
     {
         return [
-            'unit_type' => UnitTypeEnum::class,
-            'unit_status' => UnitStatusEnum::class,
+            'lease_status' => LeaseStatusEnum::class,
             'start_date' => 'datetime',
             'end_date' => 'datetime',
         ];

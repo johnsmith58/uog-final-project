@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ChargeStatusEnum;
+use Illuminate\Support\Facades\DB;
+use App\Models\Invoice;
+use Illuminate\Support\Facades\Auth;
+use App\Enums\PaymentStatusEnum;
+use App\Models\Payment;
 use App\Enums\EmploymentStatusEnum;
 use Exception;
 use App\Enums\MaintenanceRequestPriorityEnum;
@@ -10,6 +16,7 @@ use App\Models\Unit;
 use App\Models\MaintenanceRequest;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
+use App\Enums\MaintenanceFeeStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\SessionFlashTrait;
 use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
@@ -131,7 +138,7 @@ class PropertyOwnerController extends Controller
 
     public function show(string $id)
     {
-        $admin = User::find($id);
+        $admin = User::with(['charges'])->findOrFail($id);
 
         $unitOwners = UnitOwner::with([
             'property',
@@ -168,8 +175,17 @@ class PropertyOwnerController extends Controller
             $query->where('user_id', $id);
         })->get()->toArray();
 
+        $charges = $admin->charges()
+            ->with(['unit', 'payments'])
+            ->orderByDesc('billing_month')
+            ->get();
+
         $maintenanceRequestCategories = MaintenanceRequestCategory::all()->toArray();
         $priorities = MaintenanceRequestPriorityEnum::values();
+
+        $totalPendingAmount = $admin->charges()
+            ->whereNot('status', ChargeStatusEnum::PAID)
+            ->sum('balance_amount');
 
         return view('admin.property-owners.show', compact([
             'admin',
@@ -177,6 +193,8 @@ class PropertyOwnerController extends Controller
             'tenantLeases',
             'maintenanceRequests',
             'units',
+            'charges',
+            'totalPendingAmount',
             'maintenanceRequestCategories',
             'priorities'
         ]));
@@ -237,11 +255,70 @@ class PropertyOwnerController extends Controller
                 'status' => true,
                 'message' => __('dashboard.create_success', ['attribute' => 'Maintenance Request'])
             ]);
-        }catch(Exception $e){
+        } catch (Exception $e) {
             return response()->json([
                 'status' => false,
                 'message' => $e->getMessage()
             ], 500);
         }
+    }
+
+    public function updatePayment(Request $request, string $propertyOwnerId)
+    {
+        DB::transaction(function () use ($request) {
+
+            $payment = Payment::with('charge')->findOrFail($request->payment_id);
+
+            $status = $request->status == 'verify'
+                ? PaymentStatusEnum::VERIFIED
+                : PaymentStatusEnum::REJECTED;
+
+            $payment->update([
+                'status' => $status,
+                'verified_by' => Auth::id(),
+                'verified_at' => now(),
+            ]);
+
+            // Only create invoice when payment is verified
+            if ($status == PaymentStatusEnum::VERIFIED) {
+
+                Invoice::firstOrCreate(
+                    [
+                        'payment_id' => $payment->id,
+                    ],
+                    [
+                        'invoice_no' => Invoice::generateNextInvoiceNo(),
+                        'user_id' => $payment->user_id,
+                        'unit_id' => $payment->charge->unit_id,
+                        'amount' => $payment->amount,
+                        'issued_at' => now(),
+                        'invoice_file_path' => null,
+                        'remark' => 'Invoice generated after payment verification.',
+                    ]
+                );
+
+                // Update charge
+                $charge = $payment->charge;
+
+                $paidAmount = $charge->payments()
+                    ->where('status', PaymentStatusEnum::VERIFIED)
+                    ->sum('amount');
+
+                $balance = max($charge->amount - $paidAmount, 0);
+
+                $charge->update([
+                    'paid_amount' => $paidAmount,
+                    'balance_amount' => $balance,
+                    'status' => $balance <= 0
+                        ? 'paid'
+                        : 'partially_paid',
+                ]);
+            }
+        });
+
+        return response()->json([
+            'status' => true,
+            'message' => 'The operation was completed successfully.',
+        ]);
     }
 }

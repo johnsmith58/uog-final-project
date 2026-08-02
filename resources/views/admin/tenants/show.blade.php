@@ -36,7 +36,7 @@
             <div class="col-3">
                 <div class="card card-flush">
                     <div class="card-body text-center">
-                        <img class="rounded-2 h-200px" src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                        <img class="rounded-2 h-200px w-full object-cover" src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
                     </div>
                 </div>
             </div>

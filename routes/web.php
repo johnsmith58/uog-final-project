@@ -49,6 +49,7 @@ Route::group([
     
     Route::resource('property-owners', PropertyOwnerController::class);
     Route::post('property-owners/{propertyOwner}/maintenance-requests', [PropertyOwnerController::class, 'storeMaintenanceRequest'])->name('property-owners.maintenance-requests.store');
+    Route::post('property-owners/{propertyOwner}/payments-update', [PropertyOwnerController::class, 'updatePayment'])->name('property-owners.payments-update');
 
     Route::resource('tenants', TenantController::class);
 

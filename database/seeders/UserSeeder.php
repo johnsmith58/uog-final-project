@@ -33,11 +33,12 @@ class UserSeeder extends Seeder
             'Tenant'
         ];
 
-        foreach($users as $user)
+        foreach($users as $index => $user)
         {
             User::factory()->create([
                 "username" => strtolower(str_replace(' ', '_', $user)),
-                "password" => Hash::make("password")
+                "password" => Hash::make("password"),
+                "profile_img_src" => "storage/profiles-imgs/profile-" . ($index + 1) . ".jpg"
             ])->assignRole($user);
         }
 

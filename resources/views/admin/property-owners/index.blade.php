@@ -25,7 +25,10 @@
                             </div>
                         </td>
                         <td>
-                            <a href="{{ route('admin.property-owners.show', $item->id) }}" class="underline">{{ $item->staff_id }}</a>
+                            <div class="flex items-center">
+                                <img class="rounded-full h-12 w-12 object-cover mr-2" src="{{ asset($item->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                                <a href="{{ route('admin.property-owners.show', $item->id) }}" class="underline">{{ $item->staff_id }}</a>
+                            </div>
                         </td>
                         <td>
                             <a href="{{ route('admin.property-owners.show', $item->id) }}" class="underline">{{ $item->name }}</a>

@@ -58,13 +58,19 @@ class TenantController extends Controller
                 "column" => "name"
             ],
             [
+                "title" => __('default.unit'),
+                "is_sort" => true,
+                "column" => "name"
+            ],
+            [
+                "title" => __('default.phone_number'),
+                "is_sort" => true,
+                "column" => "name"
+            ],
+            [
                 "title" => __('default.email'),
                 "is_sort" => true,
                 "column" => "email"
-            ],
-            [
-                "title" => __('default.role'),
-                "is_sort" => false
             ],
             [
                 "title" => __('default.created_at'),

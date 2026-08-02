@@ -14,7 +14,7 @@
                     <div class="mr-4" style="width: 115px;">
                         <div class="symbol symbol-100px symbol-circle">
                             <img src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}"
-                                alt="image">
+                                alt="image" class="object-cover">
                         </div>
                     </div>
                     <!--end::Pic-->
@@ -90,7 +90,7 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#tenant_info_tab_pane">Tenant Info</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#maintenance_fee_tab_pane">Maintenance Fees</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#charges_fees_tab_pane">Charges & Fees</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#payment_evidence_tab_pane">Payment Evidence</a>
@@ -216,17 +216,16 @@
                                                     @php
                                                         switch ($owner->unit->unit_status->value) {
                                                             case App\Enums\UnitStatusEnum::Occupied->value:
-                                                                $bg = "custom-green-card";
+                                                                $bg = "custom-occupied-card";
                                                                 break;
                                                             case App\Enums\UnitStatusEnum::Maintenance->value:
-                                                                $bg = "custom-orange-card";
+                                                                $bg = "custom-maintenance-card";
                                                                 break;
                                                             default:
-                                                                $bg = "custom-sky-blue-card";
+                                                                $bg = "custom-available-card";
                                                         }
                                                     @endphp
-                                                    <span
-                                                        class="unit-status-card {{ $bg }}">{{ $owner->unit->unit_status->label() }}</span>
+                                                    <span class="custom-card {{ $bg }}">{{ $owner->unit->unit_status->label() }}</span>
                                                 </div>
                                             </div>
                                         </div>
@@ -321,7 +320,7 @@
                                             <th>Category</th>
                                             <th>Priority</th>
                                             <th>Status</th>
-                                            <th>Date</th>
+                                            <th>Request Date</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -330,7 +329,7 @@
                                                 <td>{{ $maintenanceRequest->unit->code }}</td>
                                                 <td>{{ $maintenanceRequest->title }}</td>
                                                 <td>{{ $maintenanceRequest->description }}</td>
-                                                <td>{{ $maintenanceRequest->category }}</td>
+                                                <td>{{ $maintenanceRequest->maintenanceRequestCategory?->name }}</td>
                                                 <td>
                                                     @php
                                                         switch ($maintenanceRequest->priority?->value) {
@@ -351,7 +350,7 @@
                                                         }
                                                     @endphp
                                                     <span
-                                                        class="unit-status-card {{ $bg }}">{{ $maintenanceRequest->priority?->label() }}</span>
+                                                        class="custom-card {{ $bg }}">{{ $maintenanceRequest->priority?->label() }}</span>
                                                 </td>
                                                 <td>
                                                     @php
@@ -373,7 +372,7 @@
                                                         }
                                                     @endphp
                                                     <span
-                                                        class="unit-status-card {{ $bg }}">{{ $maintenanceRequest->status?->label() }}</span>
+                                                        class="custom-card {{ $bg }}">{{ $maintenanceRequest->status?->label() }}</span>
                                                 </td>
                                                 <td>{{ $maintenanceRequest->request_date?->format('d M Y') }}</td>
                                             </tr>
@@ -383,12 +382,150 @@
                             </div>
                         </div>
                     </div>
-                    {{-- @foreach ($maintenanceRequests as $maintenanceRequest)
-                    maintenanceRequests
-                    @endforeach --}}
                 </div>
-                <div class="tab-pane fade show active" id="maintenance_fee_tab_pane" role="tabpanel">
-                    Link 3
+                <div class="tab-pane fade show active" id="charges_fees_tab_pane" role="tabpanel">
+                    <div class="card bg-white">
+                        <div class="card-header">
+                            <h3 class="card-title">All Charges — {{ now()->format('M Y') }}</h3>
+
+                            <div class="card-toolbar">
+                                <span class="text-gray-600 mr-1">Total: </span>
+                                <span class="text-gray-800 font-semibold">{{ $totalPendingAmount }}
+                                    {{ config('system.currency') }}</span>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-striped gy-7 gs-7">
+                                    <thead>
+                                        <tr class="fw-semibold fs-6 text-gray-800 border-bottom-2 border-gray-200">
+                                            <th style="min-width: 190px;">No.</th>
+                                            <th style="min-width: 150px;">Charge Type</th>
+                                            <th style="min-width: 100px;">Unit</th>
+                                            <th style="min-width: 100px;">Period</th>
+                                            <th style="min-width: 190px;">Amount</th>
+                                            <th style="min-width: 100px;">Due Date</th>
+                                            <th style="min-width: 110px;">Status</th>
+                                            <th style="min-width: 100px;">Payment</th>
+                                            <th style="min-width: 170px;">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($charges as $charge)
+                                            <tr>
+                                                <td>{{ $charge->charge_no }}</td>
+                                                <td>
+                                                    <div class="flex flex-col justify-start">
+                                                        <span class="text-gray-800 font-medium">{{ $charge->title }}</span>
+                                                        <span class="text-gray-600 text-sm">{{ $charge->charge_type?->label() }}</span>
+                                                    </div>
+                                                </td>
+                                                <td>{{ $charge->unit?->code }}</td>
+                                                <td>{{ $charge->billing_month?->format("d, M Y") }}</td>
+                                                <td>
+                                                    <div class="flex flex-col justify-start">
+                                                        @if($charge->amount > 0)
+                                                            <span class="text-gray-800">Amount: {{ $charge->amount }} {{ config('system.currency') }}</span>
+                                                        @else
+                                                            <span class="text-gray-600">Amount: 0 {{ config('system.currency') }}</span>
+                                                        @endif
+
+                                                        @if($charge->paid_amount > 0)
+                                                            <span class="text-success">Paid: {{ $charge->paid_amount }} {{ config('system.currency') }}</span>
+                                                        @else
+                                                            <span class="text-gray-600">Paid: 0 {{ config('system.currency') }}</span>
+                                                        @endif
+                                                        
+                                                        @if($charge->balance_amount > 0)
+                                                            <span class="text-danger">Balance: {{ $charge->balance_amount }} {{ config('system.currency') }}</span>
+                                                        @else
+                                                            <span class="text-success">Balance: 0 {{ config('system.currency') }}</span>
+                                                        @endif
+                                                    </div>
+                                                </td>
+                                                <td>{{ $charge->due_date?->format("d, M Y") }}</td>
+                                                <td>
+                                                    @php
+                                                        switch ($charge->status?->value) {
+                                                            case App\Enums\ChargeStatusEnum::PENDING->value:
+                                                                $bg = "custom-pending-card";
+                                                                break;
+                                                            case App\Enums\ChargeStatusEnum::PAID->value:
+                                                                $bg = "custom-paid-card";
+                                                                break;
+                                                            case App\Enums\ChargeStatusEnum::OVERDUE->value:
+                                                                $bg = "custom-overdue-card";
+                                                                break;
+                                                            case App\Enums\ChargeStatusEnum::CANCELLED->value:
+                                                                $bg = "custom-cancelled-card";
+                                                                break;
+                                                            case App\Enums\ChargeStatusEnum::DRAFT->value:
+                                                                $bg = "custom-draft-card";
+                                                                break;
+                                                            default:
+                                                                $bg = "custom-pending-card";
+                                                        }
+                                                    @endphp
+                                                    <span class="custom-card {{ $bg }}">{{ $charge->status?->label() }}</span>
+                                                </td>
+                                                <td>
+                                                    @if(count($charge->payments))
+                                                        <div class="flex flex-col justify-start">
+                                                            <span class="text-gray-800 font-medium">{{ $charge->payments[0]?->payment_method_type?->label() }}</span>
+                                                            <span class="text-gray-600 text-sm">{{ $charge->payments[0]?->paid_at?->format(config('system.date_format')) }}</span>
+                                                        </div>
+                                                    @else
+                                                        <span class="text-gray-600">—</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    @if(count($charge->payments))
+                                                        @if($charge->payments[0]?->status->value == App\Enums\PaymentStatusEnum::VERIFIED->value)
+                                                            <span class="text-success font-medium">{{ $charge->payments[0]?->invoice->invoice_no }}</span>
+                                                        @elseif($charge->payments[0]?->status->value == App\Enums\PaymentStatusEnum::PENDING->value)
+                                                            @if(count($charge->payments[0]?->evidences))
+                                                                <button 
+                                                                    data-file-path="{{ asset($charge->payments[0]?->evidences[0]?->file_path) }}"
+                                                                    data-remark="{{ $charge->payments[0]?->evidences[0]?->remark }}"
+                                                                    data-paid-at="{{ $charge->payments[0]?->paid_at?->format('d, M Y') }}"
+                                                                    data-payment-no="{{ $charge->payments[0]?->payment_no }}"
+                                                                    data-payment-method="{{ $charge->payments[0]?->payment_method_type?->label() }}"
+                                                                    data-reference-no="{{ $charge->payments[0]?->reference_no }}"
+                                                                    data-amount="{{ $charge->payments[0]?->amount }} {{ config('system.currency') }}"
+                                                                    type="button"
+                                                                    class="custom-card custom-view-card btn-evidence-modal mb-3"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#payment-evidence-modal"
+                                                                >
+                                                                    <div class="flex items-center">
+                                                                        <i class="bi bi-eye fs-4 me-1 text-blue-500"></i>
+                                                                        <span>View Evidence</span>
+                                                                    </div>
+                                                                </button>
+                                                            @endif
+                                                            <div>
+                                                                <button class="payment-status-update-btn custom-card custom-verify-card inline-flex items-center" data-status="verify" data-id="{{ $charge->payments[0]?->id }}">
+                                                                    <i class="bi bi-check2-circle fs-4 me-1" style="color: #389e0d;"></i>
+                                                                    <span>Verify</span>
+                                                                </button>
+                                                                <button class="payment-status-update-btn custom-card custom-reject-card inline-flex items-center" data-status="reject" data-id="{{ $charge->payments[0]?->id }}">
+                                                                    <i class="bi bi-x-circle fs-4 me-1 text-red-500"></i>
+                                                                    <span>Reject</span>
+                                                                </button>
+                                                            </div>
+                                                        @else
+                                                            <i class="bi bi-x-circle fs-4 me-1 text-red-500"></i>
+                                                            <span class="text-red-500">Rejected</span>
+                                                        @endif
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="tab-pane fade show" id="payment_evidence_tab_pane" role="tabpanel">
                     Link 3
@@ -405,6 +542,37 @@
             </div>
         </div>
 
+        {{-- payment evidence modal --}}
+        <div class="modal fade" tabindex="-1" id="payment-evidence-modal">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 class="modal-title text-xl font-medium">Payment Evidence</h3>
+                    </div>
+
+                    <div class="modal-body">
+                        <img class="img-fluid payment_img_src" alt="Payment Evidence" style="width: 40%; margin: 0 auto;">
+                        <p class="mt-3 mb-3 text-ml font-medium payment_remark"></p>
+
+                        <div class="flex flex-col">
+                            <span class="text-md font-weight-bold">Payment Info</span>
+                            <span class="text-gray-600">Payment No: <span class="payment_no font-medium">Card</span></span>
+                            <span class="text-gray-600">Payment Method: <span class="payment_method font-medium">Card</span></span>
+                            <span class="text-gray-600">Reference No: <span class="payment_reference_no font-medium">Card</span></span>
+                            <span class="text-gray-600">Amount: <span class="payment_amount font-medium">Card</span></span>
+                            <span class="text-gray-600">Paid At: <span class="payment_paid_at font-medium">Card</span></span>
+                        </div>
+                
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{-- payment evidence modal --}}
+
     </div>
 @endsection
 
@@ -416,4 +584,104 @@
             border-radius: 25px;
         }
     </style>
+@endpush
+@push("scripts")
+    <script>
+        $(document).ready(function() {
+            $(".btn-evidence-modal").click(function() {
+                var filePath = $(this).data("file-path");
+                var remark = $(this).data("remark");
+                var paidAt = $(this).data("paid-at");
+                var paymentNo = $(this).data("payment-no");
+                var paymentMethod = $(this).data("payment-method");
+                var referenceNo = $(this).data("reference-no");
+                var amount = $(this).data("amount");
+
+                $("#payment-evidence-modal .payment_img_src").attr("src", filePath);
+                $("#payment-evidence-modal .payment_remark").text(`Remark: ${remark}`);
+                $("#payment-evidence-modal .payment_paid_at").text(paidAt);
+                $("#payment-evidence-modal .payment_no").text(paymentNo);
+                $("#payment-evidence-modal .payment_method").text(paymentMethod);
+                $("#payment-evidence-modal .payment_reference_no").text(referenceNo);
+                $("#payment-evidence-modal .payment_amount").text(amount);
+            });
+
+            $(".payment-status-update-btn").on('click', function(){
+                var status = $(this).data("status");
+                var id = $(this).data("id");
+
+                Swal.fire({
+                    html: status == "verify" ? "Are you sure you want to verify this payment?" : "Are you sure you want to reject this payment?",
+                    icon: "question",
+                    buttonsStyling: false,
+                    showCancelButton: true,
+                    confirmButtonText: "Yes",
+                    cancelButtonText: 'Cancel',
+                    customClass: {
+                        confirmButton: "btn btn-primary",
+                        cancelButton: 'btn btn-danger'
+                    }
+                })
+                .then((result) => {
+                    if (result.isConfirmed) {
+                        
+                        var formData = new FormData();
+                        formData.append('payment_id', id);
+                        formData.append('status', status);
+
+                        Swal.fire({
+                            title: "Processing...",
+                            html: "Please wait while we process your request.",
+                            didOpen: () => {
+
+                                Swal.showLoading();
+
+                                $.ajax({
+                                    url: "{{ route('admin.property-owners.payments-update', $admin->id) }}",
+                                    type: 'post',
+                                    data: formData,
+                                    processData: false,
+                                    contentType: false,
+                                    headers: {
+                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                    },
+                                    success: function (response) {
+                                        Swal.hideLoading();
+                                        Swal.fire({
+                                            title: "Success",
+                                            text: response.message,
+                                            icon: "success",
+                                            buttonsStyling: false,
+                                            showCancelButton: false,
+                                            customClass: {
+                                                confirmButton: "btn btn-primary",
+                                                cancelButton: 'btn btn-danger'
+                                            }
+                                        }).then(() => {
+                                            location.reload()
+                                        })
+                                    },
+                                    error: function (xhr) {
+                                        Swal.hideLoading();
+                                        Swal.fire({
+                                            title: "Something Went Wrong",
+                                            text: xhr.responseJSON?.message ?? "An unexpected error occurred.",
+                                            icon: "error",
+                                            buttonsStyling: false,
+                                            showCancelButton: false,
+                                            customClass: {
+                                                confirmButton: "btn btn-primary",
+                                                cancelButton: 'btn btn-danger'
+                                            }
+                                        })
+                                    }
+                                });
+                            },
+                        })
+
+                    }
+                })
+            })
+        });
+    </script>
 @endpush

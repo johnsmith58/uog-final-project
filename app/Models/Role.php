@@ -44,6 +44,7 @@ class Role extends SpatieRole
     public static $propertyOwner = 'Property Owner';
     public static $tenant = 'Tenant';
     public static $systemAdmin = 'System Admin';
+    public static $propertyManager = 'Property Manager';
     public static function defaultRoles()
     {
         return [

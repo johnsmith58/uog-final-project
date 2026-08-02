@@ -332,6 +332,11 @@ input[disabled] {
 .assessor-item {
     margin-bottom: 0.75rem;
 }
+.custom-card {
+    font-size: 11px;
+    padding: 4px 5px;
+    border-radius: 25px;
+}
 /* //available */
 .custom-sky-blue-card {
     background: #f0f9ff;
@@ -352,4 +357,133 @@ input[disabled] {
     background: #fff4ea;
     border: 1px solid #ff9b94;
     color: #ba1900;
+}
+
+/* Draft */
+.custom-draft-card {
+    background: #f5f5f5;
+    border: 1px solid #d9d9d9;
+    color: #595959;
+}
+
+/* Pending */
+.custom-pending-card {
+    background: #fff7e6;
+    border: 1px solid #ffd591;
+    color: #d48806;
+}
+
+/* Paid */
+.custom-paid-card {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    color: #389e0d;
+}
+
+/* Partially Paid */
+.custom-partially-paid-card {
+    background: #e6f7ff;
+    border: 1px solid #91d5ff;
+    color: #096dd9;
+}
+
+/* Overdue */
+.custom-overdue-card {
+    background: #fff1f0;
+    border: 1px solid #ffa39e;
+    color: #cf1322;
+}
+
+/* Cancelled */
+.custom-cancelled-card {
+    background: #fafafa;
+    border: 1px solid #bfbfbf;
+    color: #8c8c8c;
+}
+
+/* Available */
+.custom-available-card {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    color: #389e0d;
+}
+
+/* Occupied */
+.custom-occupied-card {
+    background: #fff1f0;
+    border: 1px solid #ffa39e;
+    color: #cf1322;
+}
+
+/* Maintenance */
+.custom-maintenance-card {
+    background: #fff7e6;
+    border: 1px solid #ffd591;
+    color: #d48806;
+}
+.custom-view-card {
+    background: #e6f4ff;
+    border: 1px solid #91caff;
+    color: #1677ff;
+    transition: all 0.2s ease;
+}
+
+.custom-view-card:hover {
+    background: #1677ff;
+    border-color: #1677ff;
+    color: #ffffff;
+}
+
+/* View */
+.custom-view-card {
+    background: #e6f4ff;
+    border: 1px solid #91caff;
+    color: #1677ff;
+}
+
+.custom-view-card:hover {
+    background: #1677ff;
+    border-color: #1677ff;
+    color: #ffffff;
+}
+.custom-view-card:hover i{
+    color: #ffffff;
+}
+
+/* Verify */
+.custom-verify-card {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    color: #389e0d;
+    font-size: 11px;
+    padding: 4px 5px;
+    border-radius: 25px;
+}
+
+.custom-verify-card:hover {
+    background: #389e0d;
+    border-color: #389e0d;
+    color: #ffffff;
+}
+.custom-verify-card:hover i{
+    color: #ffffff !important;
+}
+
+/* Reject */
+.custom-reject-card {
+    background: #fff1f0;
+    border: 1px solid #ffa39e;
+    color: #cf1322;
+    font-size: 11px;
+    padding: 4px 5px;
+    border-radius: 25px;
+}
+
+.custom-reject-card:hover {
+    background: #cf1322;
+    border-color: #cf1322;
+    color: #ffffff;
+}
+.custom-reject-card:hover i{
+    color: #ffffff;
 }

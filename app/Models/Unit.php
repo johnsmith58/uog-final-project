@@ -50,7 +50,7 @@ class Unit extends BaseModel
     {
         return $this->hasMany(UnitOwner::class);
     }
-    
+
     public function leases()
     {
         return $this->hasMany(Lease::class);
@@ -63,5 +63,10 @@ class Unit extends BaseModel
                 'lease_status',
                 LeaseStatusEnum::ACTIVE
             );
+    }
+    
+    public function maintenanceFees()
+    {
+        return $this->hasMany(MaintenanceFee::class);
     }
 }
