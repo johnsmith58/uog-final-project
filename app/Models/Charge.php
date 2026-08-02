@@ -2,13 +2,9 @@
 
 namespace App\Models;
 
-use App\Enums\ChargeTypeEnum;
 use App\Enums\ChargeStatusEnum;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Enums\MaintenanceFeeStatusEnum;
-use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Charge extends BaseModel
 {
@@ -18,7 +14,7 @@ class Charge extends BaseModel
         'user_id',
         'unit_id',
         'charge_no',
-        'charge_type',
+        'charge_type_id',
         'title',
         'description',
         'billing_month',
@@ -26,8 +22,9 @@ class Charge extends BaseModel
         'amount',
         'paid_amount',
         'balance_amount',
-        'status'
+        'status',
     ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -36,7 +33,6 @@ class Charge extends BaseModel
     protected function casts(): array
     {
         return [
-            'charge_type' => ChargeTypeEnum::class,
             'billing_month' => 'datetime',
             'due_date' => 'datetime',
             'status' => ChargeStatusEnum::class,
@@ -47,7 +43,17 @@ class Charge extends BaseModel
     {
         return $this->belongsTo(Unit::class);
     }
-    
+
+    public function chargeType()
+    {
+        return $this->belongsTo(ChargeType::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function payments()
     {
         return $this->hasMany(Payment::class);

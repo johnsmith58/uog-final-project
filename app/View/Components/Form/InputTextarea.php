@@ -10,7 +10,6 @@ class InputTextarea extends Component
 {
     public string $inputTitle;
     public string $inputName;
-    public string $inputType;
     public ?string $className;
     public ?string $inputValue;
     public ?bool $inputActive;
@@ -19,12 +18,11 @@ class InputTextarea extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(string $inputTitle, string $inputName, string $inputType, ?string $className = null, ?string $inputValue = null , ?bool $inputActive = true, ?bool $isRequired = true)
+    public function __construct(string $inputTitle, string $inputName, ?string $className = null, ?string $inputValue = null , ?bool $inputActive = true, ?bool $isRequired = true)
     {
         $this->inputTitle = $inputTitle;
         $this->inputName = $inputName;
         $this->className = $className;
-        $this->inputType = $inputType;
         $this->inputValue = $inputValue;
         $this->inputActive = $inputActive;
         $this->isRequired = $isRequired;

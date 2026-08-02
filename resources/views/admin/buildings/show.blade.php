@@ -16,6 +16,7 @@
             <x-label-text :title="__('default.property_name')" :value="$building->property?->name" />
             <x-label-text :title="__('default.total_floor')" :value="$building->total_floor" />
             <x-label-text :title="__('default.units_per_floor')" :value="$building->units_per_floor" />
+            <x-label-text :title="__('default.total_unit')" :value="count($building->units)" />
 
         </x-detail-view>
 

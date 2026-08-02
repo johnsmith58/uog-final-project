@@ -15,6 +15,12 @@
             <x-label-text :title="__('default.name')" :value="$property->name" />
             <x-label-text :title="__('default.address')" :value="$property->address" />
             <x-label-text :title="__('default.status')" :value="$property->is_active ? __('default.active') : __('default.inactive')" :status="$property->is_active" :showStatus="true" />
+            
+            <x-label-text :title="__('default.building_count')" :value="$property->buildings_count" />
+            <x-label-text :title="__('default.unit_count')" :value="$property->units_count" />
+            <x-label-text :title="__('default.occupied_units_count')" :value="$property->occupied_units_count" />
+            <x-label-text :title="__('default.available_units_count')" :value="$property->available_units_count" />
+            <x-label-text :title="__('default.maintenance_units_count')" :value="$property->maintenance_units_count" />
 
         </x-detail-view>
 

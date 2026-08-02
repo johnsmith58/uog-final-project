@@ -12,15 +12,17 @@ class LabelText extends Component
     public ?string $value;
     public ?bool $status;
     public ?bool $showStatus;
+    public ?string $link;
     /**
      * Create a new component instance.
      */
-    public function __construct(string $title, ?string $value = null, ?bool $status = null, ?bool $showStatus = null)
+    public function __construct(string $title, ?string $value = null, ?bool $status = null, ?bool $showStatus = null, ?string $link = null)
     {
         $this->title = $title;
         $this->value = $value;
         $this->status = $status;
         $this->showStatus = $showStatus;
+        $this->link = $link;
     }
 
     /**

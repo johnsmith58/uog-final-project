@@ -27,7 +27,7 @@
                 autoUpdateInput: false,
                 // minYear: minYear,
                 autoApply: true,
-                maxDate: moment().startOf("hour"),
+                maxDate: @if ($allowFuture) false @else moment().startOf("hour") @endif,
                 maxYear: parseInt(moment().format("YYYY")) + parseInt({!! $maxNextYear !!}),
                 locale: {
                     format: '{!! $format !!}'

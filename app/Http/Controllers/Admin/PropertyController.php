@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\UnitStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\SessionFlashTrait;
 use App\Http\Requests\Admin\ListParamRequest;
@@ -84,6 +85,20 @@ class PropertyController extends Controller
 
     public function show(Property $property)
     {
+        $property = Property::withCount([
+            'buildings',
+            'units',
+            'units as occupied_units_count' => function ($query) {
+                $query->where('unit_status', UnitStatusEnum::Occupied);
+            },
+            'units as available_units_count' => function ($query) {
+                $query->where('unit_status', UnitStatusEnum::Available);
+            },
+            'units as maintenance_units_count' => function ($query) {
+                $query->where('unit_status', UnitStatusEnum::Maintenance);
+            },
+        ])->firstOrFail($property->id);
+
         return view('admin.properties.show', compact(['property']));
     }
 

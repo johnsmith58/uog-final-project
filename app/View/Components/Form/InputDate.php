@@ -2,7 +2,6 @@
 
 namespace App\View\Components\Form;
 
-use Carbon\Carbon;
 use Closure;
 use DateTime;
 use Illuminate\Contracts\View\View;
@@ -11,15 +10,23 @@ use Illuminate\View\Component;
 class InputDate extends Component
 {
     public string $inputTitle;
+
     public string $inputName;
+
     public ?string $className;
 
     public ?string $format;
+
     public ?string $minYear;
+
     public ?string $maxNextYear;
 
+    public bool $allowFuture;
+
     public ?DateTime $inputValue;
+
     public ?bool $isRequired;
+
     /**
      * Create a new component instance.
      */
@@ -31,16 +38,18 @@ class InputDate extends Component
         ?string $maxNextYear = null,
         ?string $format = null,
         ?DateTime $inputValue = null,
-        ?bool $isRequired = true
+        ?bool $isRequired = true,
+        bool $allowFuture = false
     ) {
         $this->inputTitle = $inputTitle;
         $this->inputName = $inputName;
         $this->className = $className;
         $this->minYear = $minYear;
         $this->maxNextYear = $maxNextYear ?? 0;
-        $this->format = $format ?? "YYYY/MM/DD";
+        $this->format = $format ?? 'YYYY/MM/DD';
         $this->inputValue = $inputValue;
         $this->isRequired = $isRequired;
+        $this->allowFuture = $allowFuture;
     }
 
     /**

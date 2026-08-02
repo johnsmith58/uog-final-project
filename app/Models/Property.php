@@ -21,4 +21,14 @@ class Property extends BaseModel
     {
         return $this->hasMany(UnitOwner::class);
     }
+
+    public function buildings()
+    {
+        return $this->hasMany(Building::class);
+    }
+
+    public function units()
+    {
+        return $this->hasMany(Unit::class);
+    }
 }

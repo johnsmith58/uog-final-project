@@ -2,14 +2,14 @@
 
 namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Enums\ChargeStatusEnum;
-use App\Enums\ChargeTypeEnum;
+use App\Models\Charge;
+use App\Models\ChargeType;
 use App\Models\UnitOwner;
-use App\Models\Unit;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Charge>
+ * @extends Factory<Charge>
  */
 class ChargeFactory extends Factory
 {
@@ -38,9 +38,9 @@ class ChargeFactory extends Factory
             'user_id' => $owner->user_id,
             'unit_id' => $owner->unit_id,
 
-            'charge_no' => 'CHG-' . now()->format('Ym') . '-' . fake()->unique()->numerify('######'),
+            'charge_no' => 'CHG-'.now()->format('Ym').'-'.fake()->unique()->numerify('######'),
 
-            'charge_type' => fake()->randomElement(ChargeTypeEnum::cases()),
+            'charge_type_id' => ChargeType::query()->inRandomOrder()->value('id'),
 
             'title' => fake()->randomElement([
                 'Monthly Maintenance Fee',
@@ -55,7 +55,7 @@ class ChargeFactory extends Factory
             'amount' => $amount,
             'paid_amount' => 0,
             'balance_amount' => $amount,
-            'status' => fake()->randomElement(ChargeStatusEnum::cases())
+            'status' => fake()->randomElement(ChargeStatusEnum::cases()),
         ];
     }
 }

@@ -3,10 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ChargeStatusEnum;
-use Illuminate\Support\Facades\DB;
-use App\Models\Invoice;
-use Illuminate\Support\Facades\Auth;
-use App\Enums\PaymentStatusEnum;
 use App\Models\Payment;
 use App\Enums\EmploymentStatusEnum;
 use Exception;
@@ -32,6 +28,7 @@ use App\Models\Property;
 use App\Models\Role;
 use App\Models\UnitOwner;
 use App\Models\User;
+use App\Http\Services\Admin\PaymentVerificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 
@@ -263,58 +260,14 @@ class PropertyOwnerController extends Controller
         }
     }
 
-    public function updatePayment(Request $request, string $propertyOwnerId)
+    public function updatePayment(Request $request, string $propertyOwnerId, PaymentVerificationService $paymentVerificationService)
     {
-        DB::transaction(function () use ($request) {
+        $request->validate([
+            'payment_id' => ['required', 'exists:payments,id'],
+            'status' => ['required', 'in:verify,reject'],
+        ]);
 
-            $payment = Payment::with('charge')->findOrFail($request->payment_id);
-
-            $status = $request->status == 'verify'
-                ? PaymentStatusEnum::VERIFIED
-                : PaymentStatusEnum::REJECTED;
-
-            $payment->update([
-                'status' => $status,
-                'verified_by' => Auth::id(),
-                'verified_at' => now(),
-            ]);
-
-            // Only create invoice when payment is verified
-            if ($status == PaymentStatusEnum::VERIFIED) {
-
-                Invoice::firstOrCreate(
-                    [
-                        'payment_id' => $payment->id,
-                    ],
-                    [
-                        'invoice_no' => Invoice::generateNextInvoiceNo(),
-                        'user_id' => $payment->user_id,
-                        'unit_id' => $payment->charge->unit_id,
-                        'amount' => $payment->amount,
-                        'issued_at' => now(),
-                        'invoice_file_path' => null,
-                        'remark' => 'Invoice generated after payment verification.',
-                    ]
-                );
-
-                // Update charge
-                $charge = $payment->charge;
-
-                $paidAmount = $charge->payments()
-                    ->where('status', PaymentStatusEnum::VERIFIED)
-                    ->sum('amount');
-
-                $balance = max($charge->amount - $paidAmount, 0);
-
-                $charge->update([
-                    'paid_amount' => $paidAmount,
-                    'balance_amount' => $balance,
-                    'status' => $balance <= 0
-                        ? 'paid'
-                        : 'partially_paid',
-                ]);
-            }
-        });
+        $paymentVerificationService->process(Payment::findOrFail($request->payment_id), $request->status);
 
         return response()->json([
             'status' => true,

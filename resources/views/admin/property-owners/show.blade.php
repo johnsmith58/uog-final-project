@@ -306,7 +306,7 @@
 
                                     <x-form.input-textarea :input-title="__('default.description')" inputName="description"
                                         className="col-12" inputType="text" :input-value="null" />
-                                    </x-submit-modal>
+                                </x-submit-modal>
                             </div>
                         </div>
                         <div class="card-body p-0">
@@ -390,7 +390,7 @@
 
                             <div class="card-toolbar">
                                 <span class="text-gray-600 mr-1">Total: </span>
-                                <span class="text-gray-800 font-semibold">{{ $totalPendingAmount }}
+                                <span class="text-gray-800 font-semibold">{{ number_format($totalPendingAmount) }}
                                     {{ config('system.currency') }}</span>
                             </div>
                         </div>
@@ -417,7 +417,7 @@
                                                 <td>
                                                     <div class="flex flex-col justify-start">
                                                         <span class="text-gray-800 font-medium">{{ $charge->title }}</span>
-                                                        <span class="text-gray-600 text-sm">{{ $charge->charge_type?->label() }}</span>
+                                                        <span class="text-gray-600 text-sm">{{ $charge->chargeType?->name }}</span>
                                                     </div>
                                                 </td>
                                                 <td>{{ $charge->unit?->code }}</td>
@@ -425,19 +425,19 @@
                                                 <td>
                                                     <div class="flex flex-col justify-start">
                                                         @if($charge->amount > 0)
-                                                            <span class="text-gray-800">Amount: {{ $charge->amount }} {{ config('system.currency') }}</span>
+                                                            <span class="text-gray-800">Amount: {{ number_format($charge->amount) }} {{ config('system.currency') }}</span>
                                                         @else
                                                             <span class="text-gray-600">Amount: 0 {{ config('system.currency') }}</span>
                                                         @endif
 
                                                         @if($charge->paid_amount > 0)
-                                                            <span class="text-success">Paid: {{ $charge->paid_amount }} {{ config('system.currency') }}</span>
+                                                            <span class="text-success">Paid: {{ number_format($charge->paid_amount) }} {{ config('system.currency') }}</span>
                                                         @else
                                                             <span class="text-gray-600">Paid: 0 {{ config('system.currency') }}</span>
                                                         @endif
                                                         
                                                         @if($charge->balance_amount > 0)
-                                                            <span class="text-danger">Balance: {{ $charge->balance_amount }} {{ config('system.currency') }}</span>
+                                                            <span class="text-danger">Balance: {{ number_format($charge->balance_amount) }} {{ config('system.currency') }}</span>
                                                         @else
                                                             <span class="text-success">Balance: 0 {{ config('system.currency') }}</span>
                                                         @endif

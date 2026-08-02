@@ -311,6 +311,55 @@ return [
                     "permissions" => ["view_role"],
                     "tags" => ["roles", "roles/*"],
                     "menus" => []
+                ],
+                [
+                    "title" => "default.lease",
+                    "route" => "admin.leases.index",
+                    "default_params" => [
+                        "page" => 1,
+                        "per_page" => 10,
+                        "order_by" => "desc"
+                    ],
+                    "svg_icon" => '<i class="bi bi-file-earmark-text"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["roles", "roles/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.maintenance_requests",
+                    "route" => "admin.maintenance-requests.index",
+                    "default_params" => null,
+                    "svg_icon" => '<i class="bi bi-tools"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["maintenance-requests", "maintenance-requests/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.invoices",
+                    "route" => "admin.invoices.index",
+                    "default_params" => null,
+                    "svg_icon" => '<i class="bi bi-receipt"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["invoices", "invoices/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.charge_types",
+                    "route" => "admin.charge-types.index",
+                    "default_params" => null,
+                    "svg_icon" => '<i class="bi bi-cash-stack"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["charge-types", "charge-types/*"],
+                    "menus" => []
+                ],
+                [
+                    "title" => "default.reports",
+                    "route" => "admin.reports.financial.index",
+                    "default_params" => null,
+                    "svg_icon" => '<i class="bi bi-bar-chart-line"></i>',
+                    "permissions" => ["view_role"],
+                    "tags" => ["reports/financial"],
+                    "menus" => []
                 ]
             ]
         ],

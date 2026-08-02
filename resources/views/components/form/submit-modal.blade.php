@@ -1,5 +1,5 @@
 <div>
-    <button type="button" class="btn btn-sm btn-light-primary align-self-center flex flex-row" data-bs-toggle="modal"
+    <button type="button" class="btn btn-sm btn-light-primary align-self-center flex flex-row mr-2" data-bs-toggle="modal"
         data-bs-target="#custom-submit-modal">
         <i class="bi bi-plus fs-4 me-1"></i>
         <span>{{ $btnTxt }}</span>
@@ -39,9 +39,21 @@
             //get all input value from previous modal-body div and append to formData
             $(this).closest('.modal').find('.modal-body').find('input, select, textarea').each(function () {
                 var name = $(this).attr('name');
-                var value = $(this).val();
-                formData.append(name, value);
+                if (!name) {
+                    return;
+                }
+
+                if (this.type === 'file') {
+                    if (this.files.length) {
+                        formData.append(name, this.files[0]);
+                    }
+                    return;
+                }
+
+                formData.append(name, $(this).val());
             });
+
+            var modal = $(this).closest('.modal');
 
             Swal.fire({
                 title: "Submitting...",
@@ -80,11 +92,11 @@
                         },
                         error: function (xhr) {
                             Swal.hideLoading();
-                            $(this).closest('.modal').find('.modal-body').find('input, select, textarea, button').attr('disabled', false);
+                            modal.find('.modal-body').find('input, select, textarea, button').attr('disabled', false);
 
                             Swal.fire({
                                 title: "Submission Failed",
-                                text: xhr.responseJSON.message,
+                                text: xhr.responseJSON?.message || 'Unable to submit the form.',
                                 icon: "error",
                                 buttonsStyling: false,
                                 showCancelButton: false,

@@ -16,6 +16,29 @@
                     :disable-export-excel="true"
                     :disable-import-excel="true"
                 >
+                    <x-slot name="customButton">
+                        <x-form.submit-modal btnTxt="Owner Register" title="Room Owner Registration"
+                            :form-url="route('admin.units.owners.store')">
+                            <div class="row">
+                                <x-form.input-select :is-plain-text="false" :input-title="__('default.unit')"
+                                    inputName="unit_id" className="col-6" optionKey="code" :options="$units"
+                                    :input-value="null" />
+
+                                <x-form.input-select :is-plain-text="false" :input-title="__('default.property_owner')"
+                                    inputName="user_id" className="col-6" optionKey="name" :options="$propertyOwners"
+                                    :input-value="null" />
+                            </div>
+
+                            <x-form.input-date :input-title="__('default.ownership_start_date')" inputName="ownership_date"
+                                className="col-12" inputType="text" :input-value="null" />
+
+                            <x-form.input-file :input-title="__('default.ownership_document')" input-name="ownership_document"
+                                class-name="col-12" accept=".pdf,.jpg,.jpeg,.png" />
+
+                            <x-form.input-textarea :input-title="__('default.remark')" inputName="remark"
+                                className="col-12" inputType="text" :input-value="null" />
+                        </x-submit-modal>
+                    </x-slot>
                     <x-slot name="tbody">
                         @foreach ($lists as $item)
                             <tr>
@@ -25,19 +48,30 @@
                                             type="checkbox" value="{{ $item->id }}" />
                                     </div>
                                 </td>
-                                
                                 <td>
                                     <a href="{{ route('admin.units.show', $item->id) }}" class="underline">{{ $item->code }}</a>
                                 </td>
-
                                 <td>{{ $item->property?->name }}</td>
                                 <td>{{ $item->building?->name }}</td>
                                 <td>{{ $item->floor }}</td>
                                 <td>{{ $item->unit_type->label() }}</td>
                                 <td>{{ $item->area }}</td>
-                                <td>{{ $item->unit_status->label() }}</td>
+                                <td>
+                                    @php
+                                        switch ($item->unit_status->value) {
+                                            case App\Enums\UnitStatusEnum::Occupied->value:
+                                                $bg = "custom-occupied-card";
+                                                break;
+                                            case App\Enums\UnitStatusEnum::Maintenance->value:
+                                                $bg = "custom-maintenance-card";
+                                                break;
+                                            default:
+                                                $bg = "custom-available-card";
+                                        }
+                                    @endphp
+                                    <span class="custom-card {{ $bg }}">{{ $item->unit_status->label() }}</span>
+                                </td>
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
-
                                 <x-table-action :id="$item->id" route-name="admin.units" :permission="'admin'" />
                             </tr>
                         @endforeach

@@ -2,11 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\Charge;
 use App\Enums\ChargeStatusEnum;
-use Illuminate\Support\Str;
+use App\Models\Charge;
+use App\Models\ChargeType;
 use App\Models\UnitOwner;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class ChargeSeeder extends Seeder
@@ -42,15 +41,15 @@ class ChargeSeeder extends Seeder
                         $month->format('Ym'),
                         fake()->unique()->numberBetween(1, 999999)
                     ),
-                    'charge_type' => 'maintenance_fee',
-                    'title' => $month->format('F Y') . ' Maintenance Fee',
+                    'charge_type_id' => ChargeType::query()->where('category', 'Maintenance')->value('id'),
+                    'title' => $month->format('F Y').' Maintenance Fee',
                     'description' => 'Monthly maintenance fee',
                     'billing_month' => $month,
                     'due_date' => $month->copy()->addDays(10),
                     'amount' => $amount,
                     'paid_amount' => 0,
                     'balance_amount' => $amount,
-                    'status' => fake()->randomElement(ChargeStatusEnum::cases())
+                    'status' => fake()->randomElement(ChargeStatusEnum::cases()),
                 ]);
             }
         }

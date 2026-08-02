@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UnitOwner extends BaseModel
 {
@@ -16,8 +16,15 @@ class UnitOwner extends BaseModel
         'user_id',
         'ownership_document',
         'ownership_date',
-        'remark'
+        'remark',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'ownership_date' => 'date',
+        ];
+    }
 
     public function property()
     {
@@ -36,6 +43,6 @@ class UnitOwner extends BaseModel
 
     public function propertyOwner()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
     }
 }

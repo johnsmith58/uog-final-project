@@ -31,7 +31,7 @@ class MaintenanceRequestFactory extends Factory
             })->inRandomOrder()->value('id'),
             
             'assigned_user_id' => User::whereHas('roles', function ($q) {
-                $q->where('name', Role::$tenant);
+                $q->whereNotIn('name', [Role::$tenant, Role::$propertyOwner]);
             })->inRandomOrder()->value('id'),
 
             'unit_id' => Unit::all()->random()->id,

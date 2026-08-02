@@ -2,33 +2,31 @@
 
 namespace App\Http\Controllers\Admin;
 
-use Carbon\Carbon;
-use App\Exports\PropertyOwner\PropertyOwnerImportSampleExport;
-use App\Imports\Unit\UnitImport;
-use App\Exports\Unit\UnitImportSampleExport;
-use App\Exports\Unit\UnitExport;
-use App\Imports\Building\BuildingImport;
-use App\Exports\Building\BuildingImportSampleExport;
-use App\Exports\Building\BuildingExport;
-use App\Exports\Property\PropertyImportSampleExport;
-use App\Exports\Property\PropertyExport;
-use App\Models\Booking;
-use App\Models\Setting;
-use Illuminate\Http\Request;
 use App\Enums\ModelStatusEnum;
-use App\Enums\BookingStatusEnum;
 use App\Enums\ServiceStatusEnum;
+use App\Exports\Building\BuildingExport;
+use App\Exports\Building\BuildingImportSampleExport;
+use App\Exports\Lease\LeaseExport;
+use App\Exports\Lease\LeaseImportSampleExport;
+use App\Exports\Property\PropertyExport;
+use App\Exports\Property\PropertyImportSampleExport;
 use App\Exports\PropertyOwner\PropertyOwnerExport;
+use App\Exports\PropertyOwner\PropertyOwnerImportSampleExport;
 use App\Exports\Tenant\TenantExport;
+use App\Exports\Unit\UnitExport;
+use App\Exports\Unit\UnitImportSampleExport;
 use App\Exports\User\UserExport;
 use App\Exports\User\UserImportSampleExport;
-use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\ListParamRequest;
+use App\Imports\Building\BuildingImport;
+use App\Imports\Lease\LeaseImport;
 use App\Imports\Property\PropertyImport;
+use App\Imports\Unit\UnitImport;
 use App\Imports\User\UserImport;
-use Illuminate\Support\Facades\Session;
+use Carbon\Carbon;
 use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -36,27 +34,27 @@ class CommonController extends Controller
 {
     public function switchActive(string $modelName, string $modelId, string $colName)
     {
-        $modelClass = 'App\\Models\\' . $modelName;
+        $modelClass = 'App\\Models\\'.$modelName;
         $modelClass = new $modelClass;
 
         $model = $modelClass->find($modelId);
 
         $response = [
-            'status' => true
+            'status' => true,
         ];
 
-        //is_active, model_status
+        // is_active, model_status
         if ($colName == 'model_status') {
             // $model_status = $model->model_status != ModelStatusEnum::Publish ? ($model->model_status == ModelStatusEnum::UnPublish ? ModelStatusEnum::Publish : ModelStatusEnum::UnPublish) : ModelStatusEnum::UnPublish;
             $model_status = match ($model->model_status) {
                 ModelStatusEnum::Publish => ModelStatusEnum::UnPublish,
                 ModelStatusEnum::UnPublish => ModelStatusEnum::Publish,
-            // ModelStatusEnum::Pending => ModelStatusEnum::Publish,
+                // ModelStatusEnum::Pending => ModelStatusEnum::Publish,
             };
 
             $model->update(['model_status' => $model_status]);
             $response['model_status'] = $model->model_status->value;
-        } else if ($colName == 'status') {
+        } elseif ($colName == 'status') {
             $status = match ($model->status) {
                 ServiceStatusEnum::ACTIVE => ServiceStatusEnum::INACTIVE,
                 ServiceStatusEnum::INACTIVE => ServiceStatusEnum::ACTIVE,
@@ -64,27 +62,28 @@ class CommonController extends Controller
 
             $model->update(['status' => $status]);
             $response['active_status'] = $model->status->value;
-        } else if ($colName == 'is_active') {
-            $model->update(['is_active' => !$model->is_active]);
+        } elseif ($colName == 'is_active') {
+            $model->update(['is_active' => ! $model->is_active]);
             $response['is_active'] = $model->is_active;
         } else {
             return response()->json([
-                'status' => false
+                'status' => false,
             ]);
         }
+
         return response()->json($response);
     }
 
     public function getIds(string $modelName)
     {
-        $modelClass = 'App\\Models\\' . $modelName;
+        $modelClass = 'App\\Models\\'.$modelName;
         $model = new $modelClass;
 
         $ids = $model->select('id')->get();
 
         return response()->json([
             'status' => true,
-            'data' => $ids
+            'data' => $ids,
         ]);
     }
 
@@ -92,12 +91,12 @@ class CommonController extends Controller
     {
         $modelName = $request->model_name;
 
-        $modelClass = 'App\\Models\\' . $modelName;
+        $modelClass = 'App\\Models\\'.$modelName;
         $model = new $modelClass;
 
         $ids = $request->id;
 
-        //check relation
+        // check relation
         $query = $model->query();
 
         if ($request->relations) {
@@ -114,7 +113,7 @@ class CommonController extends Controller
             $query->whereIn('id', $ids)->delete();
         }
 
-        //return message
+        // return message
         if (count($hasNotRelation)) {
             Session::flash('alert-success', __('dashboard.record_detete_success', ['record' => count($hasNotRelation)]));
         }
@@ -135,8 +134,8 @@ class CommonController extends Controller
         $timestamp = Carbon::now()->format('Ymd_His');
 
         $request->query->add(['is_export' => true]);
-        $fileName = $modelName . '_' . $timestamp . '.xlsx';
-        $filePath = $directory . '/' . $fileName;
+        $fileName = $modelName.'_'.$timestamp.'.xlsx';
+        $filePath = $directory.'/'.$fileName;
 
         $path = parse_url(Request()->header('referer'), PHP_URL_PATH);
 
@@ -150,7 +149,7 @@ class CommonController extends Controller
             'Property' => PropertyExport::class,
             'Building' => BuildingExport::class,
             'Unit' => UnitExport::class,
-
+            'Lease' => LeaseExport::class,
             default => throw new \InvalidArgumentException("Invalid model: {$modelName}"),
         };
 
@@ -173,29 +172,34 @@ class CommonController extends Controller
         if ($modelName == 'User') {
             if ($path == '/property-owners') {
                 return Excel::download(
-                    new PropertyOwnerImportSampleExport(),
-                    $modelName . '_import_sample.xlsx'
+                    new PropertyOwnerImportSampleExport,
+                    $modelName.'_import_sample.xlsx'
                 );
             } else {
                 return Excel::download(
-                    new UserImportSampleExport(),
-                    $modelName . '_import_sample.xlsx'
+                    new UserImportSampleExport,
+                    $modelName.'_import_sample.xlsx'
                 );
             }
-        } else if ($modelName == 'Property') {
+        } elseif ($modelName == 'Property') {
             return Excel::download(
-                new PropertyImportSampleExport(),
-                $modelName . '_import_sample.xlsx'
+                new PropertyImportSampleExport,
+                $modelName.'_import_sample.xlsx'
             );
-        } else if ($modelName == 'Building') {
+        } elseif ($modelName == 'Building') {
             return Excel::download(
-                new BuildingImportSampleExport(),
-                $modelName . '_import_sample.xlsx'
+                new BuildingImportSampleExport,
+                $modelName.'_import_sample.xlsx'
             );
-        } else if ($modelName == 'Unit') {
+        } elseif ($modelName == 'Unit') {
             return Excel::download(
-                new UnitImportSampleExport(),
-                $modelName . '_import_sample.xlsx'
+                new UnitImportSampleExport,
+                $modelName.'_import_sample.xlsx'
+            );
+        } elseif ($modelName == 'Lease') {
+            return Excel::download(
+                new LeaseImportSampleExport,
+                $modelName.'_import_sample.xlsx'
             );
         }
     }
@@ -211,28 +215,34 @@ class CommonController extends Controller
 
             if ($modelName == 'User') {
                 Excel::import(
-                    new UserImport(),
-                    storage_path('app/public/' . $path)
+                    new UserImport,
+                    storage_path('app/public/'.$path)
                 );
-            } else if ($modelName == 'Property') {
+            } elseif ($modelName == 'Property') {
                 Excel::import(
-                    new PropertyImport(),
-                    storage_path('app/public/' . $path)
+                    new PropertyImport,
+                    storage_path('app/public/'.$path)
                 );
-            } else if ($modelName == 'Building') {
+            } elseif ($modelName == 'Building') {
                 Excel::import(
-                    new BuildingImport(),
-                    storage_path('app/public/' . $path)
+                    new BuildingImport,
+                    storage_path('app/public/'.$path)
                 );
-            } else if ($modelName == 'Unit') {
+            } elseif ($modelName == 'Unit') {
                 Excel::import(
-                    new UnitImport(),
-                    storage_path('app/public/' . $path)
+                    new UnitImport,
+                    storage_path('app/public/'.$path)
+                );
+            } elseif ($modelName == 'Lease') {
+                Excel::import(
+                    new LeaseImport,
+                    storage_path('app/public/'.$path)
                 );
             }
+
             return response()->json([
                 'status' => true,
-                'message' => "Your Excel file has been successfully imported.",
+                'message' => 'Your Excel file has been successfully imported.',
             ]);
         } catch (Exception $e) {
             sleep(2);

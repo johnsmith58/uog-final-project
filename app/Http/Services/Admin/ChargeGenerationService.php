@@ -1,0 +1,73 @@
+<?php
+
+namespace App\Http\Services\Admin;
+
+use App\Enums\ChargeBasisEnum;
+use App\Enums\ChargeStatusEnum;
+use App\Models\Charge;
+use App\Models\ChargeType;
+use App\Models\UnitOwner;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+class ChargeGenerationService
+{
+    public function generate(string $billingMonth, array $chargeTypeIds): int
+    {
+        return DB::transaction(function () use ($billingMonth, $chargeTypeIds): int {
+            $period = Carbon::createFromFormat('Y-m', $billingMonth)->startOfMonth();
+            $types = ChargeType::query()->where('is_active', true)->whereIn('id', $chargeTypeIds)->get();
+            $owners = UnitOwner::query()->with('unit')->get();
+            $createdCount = 0;
+
+            foreach ($types as $type) {
+                foreach ($owners as $owner) {
+                    if (! $owner->unit) {
+                        continue;
+                    }
+
+                    $exists = Charge::query()
+                        ->where('charge_type_id', $type->id)
+                        ->where('unit_id', $owner->unit_id)
+                        ->where('user_id', $owner->user_id)
+                        ->whereDate('billing_month', $period)
+                        ->exists();
+
+                    if ($exists) {
+                        continue;
+                    }
+
+                    $amount = $this->calculateAmount($type, $owner->unit->area);
+
+                    Charge::create([
+                        'user_id' => $owner->user_id,
+                        'unit_id' => $owner->unit_id,
+                        'charge_type_id' => $type->id,
+                        'charge_no' => 'CHG-'.$period->format('Ym').'-'.strtoupper(Str::random(8)),
+                        'title' => $type->name,
+                        'description' => $type->description,
+                        'billing_month' => $period,
+                        'due_date' => $period->copy()->addDays(9),
+                        'amount' => $amount,
+                        'paid_amount' => 0,
+                        'balance_amount' => $amount,
+                        'status' => ChargeStatusEnum::PENDING,
+                    ]);
+
+                    $createdCount++;
+                }
+            }
+
+            return $createdCount;
+        });
+    }
+
+    private function calculateAmount(ChargeType $chargeType, ?float $area): float
+    {
+        return match ($chargeType->basis) {
+            ChargeBasisEnum::PER_SQUARE_METER => (float) $chargeType->amount * (float) $area,
+            default => (float) $chargeType->amount,
+        };
+    }
+}
