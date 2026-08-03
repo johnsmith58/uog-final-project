@@ -4,6 +4,7 @@
 @section('breadcrumb-info', 'Unit List')
 @section('content')
     <div class="container">
+        <x-property-management-tabs active="units" />
         <div class="row">
             <div class="col-md-12">
                 <x-table-list 

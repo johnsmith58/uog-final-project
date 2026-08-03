@@ -4,6 +4,7 @@
 @section('breadcrumb-info', 'Property List')
 @section('content')
     <div class="container">
+        <x-property-management-tabs active="properties" />
         <div class="row">
             <div class="col-md-12">
                 <x-table-list 

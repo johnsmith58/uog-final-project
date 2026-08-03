@@ -60,6 +60,7 @@ Route::group([
     Route::resource('properties', PropertyController::class);
     Route::resource('buildings', BuildingController::class);
     Route::resource('units', UnitController::class);
+    Route::get('room-owners', [UnitController::class, 'roomOwners'])->name('room-owners.index');
     Route::post('units/owners', [UnitController::class, 'storeOwner'])->name('units.owners.store');
     Route::resource('leases', LeaseController::class);
     Route::get('maintenance-requests', [MaintenanceRequestController::class, 'index'])->name('maintenance-requests.index');

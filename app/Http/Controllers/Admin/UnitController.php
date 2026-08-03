@@ -134,10 +134,23 @@ class UnitController extends Controller
     {
         $this->unitOwnershipService->store($request->validated(), $request->file('ownership_document'));
 
+        if (! $request->expectsJson()) {
+            return redirect()->route('admin.room-owners.index')->with('alert-success', __('dashboard.create_success', ['attribute' => 'Room Owner']));
+        }
+
         return response()->json([
             'status' => true,
             'message' => __('dashboard.create_success', ['attribute' => 'Room Owner']),
         ]);
+    }
+
+    public function roomOwners()
+    {
+        $units = Unit::query()->whereDoesntHave('unitOwners')->orderBy('code')->get(['id', 'code'])->toArray();
+        $propertyOwners = User::role(Role::$propertyOwner)->orderBy('name')->get(['id', 'name', 'staff_id'])->map(fn (User $user) => ['id' => $user->id, 'name' => $user->name.' ('.$user->staff_id.')'])->all();
+        $registeredOwners = User::role(Role::$propertyOwner)->whereHas('unitOwners')->with('unitOwners.unit')->orderBy('name')->paginate(15)->withQueryString();
+
+        return view('admin.room-owners.index', compact('units', 'propertyOwners', 'registeredOwners'));
     }
 
     public function show(Unit $unit)
