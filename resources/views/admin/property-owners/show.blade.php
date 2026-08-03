@@ -111,7 +111,7 @@
 
 
             <div class="tab-content rounded-[10px]" style="margin-bottom: 24rem;" id="myTabContent">
-                <div class="tab-pane fade show" id="profile_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show active" id="profile_tab_pane" role="tabpanel">
                     <div class="card bg-white">
                         <div class="card-body">
                             <div class="row mb-7">
@@ -383,7 +383,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="tab-pane fade show active" id="charges_fees_tab_pane" role="tabpanel">
+                <div class="tab-pane fade show " id="charges_fees_tab_pane" role="tabpanel">
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 gap-3">
                         <form method="GET" action="{{ route('admin.property-owners.show', $admin) }}" class="d-flex gap-2">
                             <select name="charges_month" class="form-select form-select-solid w-150px">@foreach(range(1, 12) as $month)<option value="{{ $month }}" @selected($chargeMonth === $month)>{{ \Carbon\Carbon::create()->month($month)->format('F') }}</option>@endforeach</select>

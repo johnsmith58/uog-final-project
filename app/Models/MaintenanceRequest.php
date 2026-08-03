@@ -24,6 +24,8 @@ class MaintenanceRequest extends BaseModel
         'request_date',
         'completed_date',
         'remark',
+        'photo_path',
+        'preferred_schedule',
         'created_by',
         'updated_by'
     ];
@@ -33,6 +35,7 @@ class MaintenanceRequest extends BaseModel
         return [
             'request_date' => 'datetime',
             'completed_date' => 'datetime',
+            'preferred_schedule' => 'date',
             'priority' => MaintenanceRequestPriorityEnum::class,
             'status' => MaintenanceRequestStatusEnum::class,
         ];

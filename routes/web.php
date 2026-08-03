@@ -26,10 +26,31 @@ use App\Http\Controllers\Admin\MaintenanceReportController;
 use App\Http\Controllers\Admin\TenantReportController;
 use App\Http\Controllers\Admin\OwnerPortfolioReportController;
 use App\Http\Controllers\Admin\UserProfileController;
+use App\Http\Controllers\OwnerDashboardController;
+use App\Http\Controllers\TenantDashboardController;
 
 require __DIR__ . '/auth.php';
 
 Route::get('common/locale', [CommonController::class, 'updateLocale'])->name('common.update-locale');
+Route::get('owner/dashboard', [OwnerDashboardController::class, 'index'])->middleware(['auth', 'locale'])->name('owner.dashboard');
+Route::get('owner/units', [OwnerDashboardController::class, 'units'])->middleware(['auth', 'locale'])->name('owner.units');
+Route::get('owner/tenants', [OwnerDashboardController::class, 'tenants'])->middleware(['auth', 'locale'])->name('owner.tenants');
+Route::get('owner/leases', [OwnerDashboardController::class, 'leases'])->middleware(['auth', 'locale'])->name('owner.leases');
+Route::get('owner/charges', [OwnerDashboardController::class, 'charges'])->middleware(['auth', 'locale'])->name('owner.charges');
+Route::get('owner/maintenance', [OwnerDashboardController::class, 'maintenance'])->middleware(['auth', 'locale'])->name('owner.maintenance');
+Route::post('owner/maintenance', [OwnerDashboardController::class, 'storeMaintenance'])->middleware(['auth', 'locale'])->name('owner.maintenance.store');
+Route::get('owner/payment-history', [OwnerDashboardController::class, 'paymentHistory'])->middleware(['auth', 'locale'])->name('owner.payment-history');
+Route::get('owner/notifications', [OwnerDashboardController::class, 'notifications'])->middleware(['auth', 'locale'])->name('owner.notifications');
+Route::post('owner/notifications/read', [OwnerDashboardController::class, 'markNotificationsRead'])->middleware(['auth', 'locale'])->name('owner.notifications.read');
+Route::get('tenant/dashboard', [TenantDashboardController::class, 'index'])->middleware(['auth', 'locale'])->name('tenant.dashboard');
+Route::get('tenant/lease', [TenantDashboardController::class, 'lease'])->middleware(['auth', 'locale'])->name('tenant.lease');
+Route::get('tenant/invoices', [TenantDashboardController::class, 'invoices'])->middleware(['auth', 'locale'])->name('tenant.invoices');
+Route::get('tenant/maintenance', [TenantDashboardController::class, 'maintenance'])->middleware(['auth', 'locale'])->name('tenant.maintenance');
+Route::post('tenant/maintenance', [TenantDashboardController::class, 'storeMaintenance'])->middleware(['auth', 'locale'])->name('tenant.maintenance.store');
+Route::get('tenant/payment-history', [TenantDashboardController::class, 'paymentHistory'])->middleware(['auth', 'locale'])->name('tenant.payment-history');
+Route::get('tenant/contact-support', [TenantDashboardController::class, 'contactSupport'])->middleware(['auth', 'locale'])->name('tenant.contact-support');
+Route::get('tenant/notifications', [TenantDashboardController::class, 'notifications'])->middleware(['auth', 'locale'])->name('tenant.notifications');
+Route::post('tenant/notifications/read', [TenantDashboardController::class, 'markNotificationsRead'])->middleware(['auth', 'locale'])->name('tenant.notifications.read');
 
 Route::group([
     'middleware' => ['auth', 'locale'],
