@@ -384,13 +384,26 @@
                     </div>
                 </div>
                 <div class="tab-pane fade show active" id="charges_fees_tab_pane" role="tabpanel">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 gap-3">
+                        <form method="GET" action="{{ route('admin.property-owners.show', $admin) }}" class="d-flex gap-2">
+                            <select name="charges_month" class="form-select form-select-solid w-150px">@foreach(range(1, 12) as $month)<option value="{{ $month }}" @selected($chargeMonth === $month)>{{ \Carbon\Carbon::create()->month($month)->format('F') }}</option>@endforeach</select>
+                            <select name="charges_year" class="form-select form-select-solid w-100px">@foreach(range(now()->year - 3, now()->year + 1) as $year)<option value="{{ $year }}" @selected($chargeYear === $year)>{{ $year }}</option>@endforeach</select>
+                            <button class="btn btn-light-primary"><i class="bi bi-arrow-clockwise"></i>{{ __('default.refresh') }}</button>
+                        </form>
+                    </div>
+                    <div class="row g-5 mb-5">
+                        <div class="col-md-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-uppercase text-muted fs-7">Total Charges</div><div class="fs-2 fw-bold mt-2">{{ $chargeStats['total'] }}</div></div></div></div>
+                        <div class="col-md-6 col-xl-3"><div class="card bg-light-warning"><div class="card-body"><div class="text-uppercase text-muted fs-7">Pending Payment</div><div class="fs-2 fw-bold text-warning mt-2">{{ $chargeStats['pending'] }}</div></div></div></div>
+                        <div class="col-md-6 col-xl-3"><div class="card bg-light-primary"><div class="card-body"><div class="text-uppercase text-muted fs-7">Under Review</div><div class="fs-2 fw-bold text-primary mt-2">{{ $chargeStats['under_review'] }}</div></div></div></div>
+                        <div class="col-md-6 col-xl-3"><div class="card bg-light-danger"><div class="card-body"><div class="text-uppercase text-muted fs-7">Amount Due</div><div class="fs-2 fw-bold text-danger mt-2">{{ number_format($chargeStats['amount_due']) }} {{ config('system.currency') }}</div></div></div></div>
+                    </div>
                     <div class="card bg-white">
                         <div class="card-header">
-                            <h3 class="card-title">All Charges — {{ now()->format('M Y') }}</h3>
+                            <h3 class="card-title">All Charges — {{ \Carbon\Carbon::create()->month($chargeMonth)->format('F') }} {{ $chargeYear }}</h3>
 
                             <div class="card-toolbar">
                                 <span class="text-gray-600 mr-1">Total: </span>
-                                <span class="text-gray-800 font-semibold">{{ number_format($totalPendingAmount) }}
+                                <span class="text-gray-800 font-semibold">{{ number_format($chargeStats['amount_due']) }}
                                     {{ config('system.currency') }}</span>
                             </div>
                         </div>
@@ -411,7 +424,7 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($charges as $charge)
+                                        @forelse ($charges as $charge)
                                             <tr>
                                                 <td>{{ $charge->charge_no }}</td>
                                                 <td>
@@ -520,24 +533,30 @@
                                                     @endif
                                                 </td>
                                             </tr>
-                                        @endforeach
+                                        @empty
+                                            <tr><td colspan="9" class="text-center text-muted py-10">No charges found for this period.</td></tr>
+                                        @endforelse
                                     </tbody>
                                 </table>
                             </div>
+                            @if($charges->hasPages())<div class="card-footer">{{ $charges->links() }}</div>@endif
                         </div>
                     </div>
                 </div>
                 <div class="tab-pane fade show" id="payment_evidence_tab_pane" role="tabpanel">
-                    Link 3
+                    <div class="card"><div class="card-header"><h3 class="card-title">Submit Payment Evidence</h3></div><div class="card-body"><form method="POST" action="{{ route('admin.property-owners.submit-payment', $admin) }}" enctype="multipart/form-data">@csrf
+                        <div class="mb-5"><label class="form-label required">Select Charge to Pay</label><select name="charge_id" class="form-select" required><option value="">— Select charge —</option>@foreach($payableCharges as $charge)<option value="{{ $charge->id }}">{{ $charge->title }} · {{ $charge->unit?->code }} · {{ number_format($charge->balance_amount) }} {{ config('system.currency') }}</option>@endforeach</select></div>
+                        <div class="row"><div class="col-md-6 mb-5"><label class="form-label required">Payment Date</label><input type="date" name="paid_at" class="form-control" value="{{ now()->format('Y-m-d') }}" required></div><div class="col-md-6 mb-5"><label class="form-label required">Payment Method</label><select name="payment_method_type" class="form-select" required>@foreach(\App\Enums\PaymentMethodTypeEnum::cases() as $method)<option value="{{ $method->value }}">{{ $method->label() }}</option>@endforeach</select></div></div>
+                        <div class="mb-5"><label class="form-label">Reference / Transaction No.</label><input name="reference_no" class="form-control"></div><div class="mb-5"><label class="form-label required">Payment Slip / Evidence</label><input type="file" name="evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required><div class="form-text">PNG, JPG, or PDF up to 5MB.</div></div><div class="mb-5"><label class="form-label">Note</label><textarea name="remark" class="form-control" rows="3"></textarea></div><div class="text-end"><button class="btn btn-primary">Submit Payment Evidence</button></div></form></div></div>
                 </div>
                 <div class="tab-pane fade show" id="payment_history_tab_pane" role="tabpanel">
-                    Link 3
+                    <div class="card"><div class="card-header"><h3 class="card-title">Payment History</h3></div><div class="table-responsive"><table class="table table-row-bordered"><thead><tr><th>Invoice / Charge</th><th>Amount</th><th>Method</th><th>Paid Date</th><th>Verification</th><th>Evidence</th></tr></thead><tbody>@forelse($paymentHistory as $payment)<tr><td>{{ $payment->invoice?->invoice_no ?? $payment->charge?->title }}</td><td>{{ number_format($payment->amount) }} {{ config('system.currency') }}</td><td>{{ $payment->payment_method_type?->label() }}</td><td>{{ $payment->paid_at?->format('d M Y') }}</td><td><span class="badge badge-light-{{ $payment->status->value === 'verified' ? 'success' : ($payment->status->value === 'rejected' ? 'danger' : 'warning') }}">{{ $payment->status->label() }}</span></td><td>@if($payment->evidences->first())<a href="{{ asset('storage/'.$payment->evidences->first()->file_path) }}" target="_blank">View</a>@else — @endif</td></tr>@empty<tr><td colspan="6" class="text-center">No payments found.</td></tr>@endforelse</tbody></table></div>@if($paymentHistory->hasPages())<div class="card-footer">{{ $paymentHistory->links() }}</div>@endif</div>
                 </div>
                 <div class="tab-pane fade show" id="lease_info_tab_pane" role="tabpanel">
-                    Link 3
+                    @forelse($tenantLeases as $lease)<div class="card mb-5"><div class="card-body"><div class="d-flex justify-content-between"><div><div class="fw-bold">{{ $lease->unit?->code }} → {{ $lease->tenant?->name }}</div><div class="text-muted">Lease #{{ str($lease->id)->limit(8, '') }}</div></div><span class="badge badge-light-{{ $lease->lease_status->value === 'active' ? 'success' : 'secondary' }}">{{ $lease->lease_status->label() }}</span></div><div class="row mt-5"><div class="col-md-3">Start Date<br><b>{{ $lease->start_date?->format('d M Y') }}</b></div><div class="col-md-3">End Date<br><b>{{ $lease->end_date?->format('d M Y') }}</b></div><div class="col-md-3">Monthly Rent<br><b>{{ number_format($lease->montly_rent_fee) }} {{ config('system.currency') }}</b></div><div class="col-md-3">Security Deposit<br><b>{{ number_format($lease->security_deposit_fee) }} {{ config('system.currency') }}</b></div></div></div></div>@empty<div class="card"><div class="card-body text-center text-muted">No lease information found.</div></div>@endforelse
                 </div>
                 <div class="tab-pane fade show" id="rent_invoices_tab_pane" role="tabpanel">
-                    Link 3
+                    <div class="card"><div class="card-header"><h3 class="card-title">Rent Invoices</h3><div class="card-toolbar">Total: {{ number_format($rentInvoices->sum('amount')) }} {{ config('system.currency') }}</div></div><div class="table-responsive"><table class="table table-row-bordered"><thead><tr><th>Description</th><th>Unit</th><th>Tenant</th><th>Amount</th><th>Issued</th><th>Status</th></tr></thead><tbody>@forelse($rentInvoices as $invoice)<tr><td>{{ $invoice->payment?->charge?->title ?? $invoice->invoice_no }}</td><td>{{ $invoice->unit?->code }}</td><td>{{ $invoice->payment?->charge?->user?->name ?? '—' }}</td><td>{{ number_format($invoice->amount) }} {{ config('system.currency') }}</td><td>{{ $invoice->issued_at?->format('d M Y') }}</td><td><span class="badge badge-light-success">Paid</span></td></tr>@empty<tr><td colspan="6" class="text-center">No invoices found.</td></tr>@endforelse</tbody></table></div>@if($rentInvoices->hasPages())<div class="card-footer">{{ $rentInvoices->links() }}</div>@endif</div>
                 </div>
             </div>
         </div>

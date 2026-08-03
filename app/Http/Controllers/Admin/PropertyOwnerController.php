@@ -20,6 +20,7 @@ use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
 use App\Http\Requests\Admin\AdminRequest;
 use App\Http\Requests\Admin\ListParamRequest;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
+use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
 use App\Models\Admin;
 use App\Models\Department;
 use App\Models\Lease;
@@ -31,6 +32,8 @@ use App\Models\User;
 use App\Http\Services\Admin\PaymentVerificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class PropertyOwnerController extends Controller
 {
@@ -172,10 +175,27 @@ class PropertyOwnerController extends Controller
             $query->where('user_id', $id);
         })->get()->toArray();
 
-        $charges = $admin->charges()
-            ->with(['unit', 'payments'])
-            ->orderByDesc('billing_month')
-            ->get();
+        $chargeYear = (int) request('charges_year', now()->year);
+        $chargeMonth = (int) request('charges_month', now()->month);
+        $chargeYear = $chargeYear >= 2000 && $chargeYear <= now()->year + 1 ? $chargeYear : now()->year;
+        $chargeMonth = $chargeMonth >= 1 && $chargeMonth <= 12 ? $chargeMonth : now()->month;
+        $chargeQuery = $admin->charges()
+            ->with(['chargeType', 'unit', 'payments.invoice', 'payments.evidences'])
+            ->whereYear('billing_month', $chargeYear)
+            ->whereMonth('billing_month', $chargeMonth);
+        $chargeSummary = (clone $chargeQuery)->get();
+        $charges = $chargeQuery->orderByDesc('billing_month')
+            ->paginate(10, ['*'], 'charges_page')
+            ->withQueryString();
+        $chargeStats = [
+            'total' => $chargeSummary->count(),
+            'pending' => $chargeSummary->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->count(),
+            'under_review' => $chargeSummary->filter(fn ($charge) => $charge->payments->contains('status', \App\Enums\PaymentStatusEnum::PENDING))->count(),
+            'amount_due' => $chargeSummary->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->sum('balance_amount'),
+        ];
+        $payableCharges = $admin->charges()->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->orderBy('due_date')->get();
+        $paymentHistory = Payment::query()->where('user_id', $id)->with(['charge.unit', 'evidences', 'invoice'])->latest('paid_at')->paginate(10, ['*'], 'payments_page')->withQueryString();
+        $rentInvoices = \App\Models\Invoice::query()->where('user_id', $id)->with(['unit', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
 
         $maintenanceRequestCategories = MaintenanceRequestCategory::all()->toArray();
         $priorities = MaintenanceRequestPriorityEnum::values();
@@ -192,6 +212,12 @@ class PropertyOwnerController extends Controller
             'units',
             'charges',
             'totalPendingAmount',
+            'chargeYear',
+            'chargeMonth',
+            'chargeStats',
+            'payableCharges',
+            'paymentHistory',
+            'rentInvoices',
             'maintenanceRequestCategories',
             'priorities'
         ]));
@@ -273,5 +299,26 @@ class PropertyOwnerController extends Controller
             'status' => true,
             'message' => 'The operation was completed successfully.',
         ]);
+    }
+
+    public function submitPayment(SubmitOwnerPaymentRequest $request, string $propertyOwnerId)
+    {
+        $charge = Charge::query()->where('id', $request->charge_id)->where('user_id', $propertyOwnerId)->firstOrFail();
+        abort_if($charge->balance_amount <= 0, 422, 'This charge has no amount due.');
+
+        DB::transaction(function () use ($request, $charge, $propertyOwnerId): void {
+            $file = $request->file('evidence');
+            $path = $file->store('payment-evidence', 'public');
+            $payment = Payment::create([
+                'payment_no' => 'PAY-'.now()->format('Ym').'-'.strtoupper(Str::random(8)),
+                'charge_id' => $charge->id, 'user_id' => $propertyOwnerId,
+                'amount' => $charge->balance_amount, 'payment_method_type' => $request->payment_method_type,
+                'reference_no' => $request->reference_no, 'paid_at' => $request->paid_at,
+                'status' => \App\Enums\PaymentStatusEnum::PENDING, 'remark' => $request->remark,
+            ]);
+            $payment->evidences()->create(['file_path' => $path, 'original_name' => $file->getClientOriginalName(), 'file_size' => $file->getSize(), 'remark' => $request->remark]);
+        });
+
+        return redirect()->route('admin.property-owners.show', $propertyOwnerId)->with('alert-success', 'Payment evidence submitted for verification.');
     }
 }

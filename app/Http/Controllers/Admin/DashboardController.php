@@ -6,6 +6,16 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Invoice;
 use App\Models\User;
+use App\Models\Unit;
+use App\Models\Property;
+use App\Models\Charge;
+use App\Models\Payment;
+use App\Models\MaintenanceRequest;
+use App\Enums\UnitStatusEnum;
+use App\Enums\ChargeStatusEnum;
+use App\Enums\PaymentStatusEnum;
+use App\Enums\MaintenanceRequestStatusEnum;
+use App\Enums\MaintenanceRequestPriorityEnum;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,7 +24,31 @@ class DashboardController extends Controller
 {
     public function dashboardView()
     {
-        return view('welcome');
+        $monthStart = now()->startOfMonth();
+        $monthEnd = now()->endOfMonth();
+        $totalUnits = Unit::count();
+        $occupiedUnits = Unit::where('unit_status', UnitStatusEnum::Occupied)->count();
+        $availableUnits = Unit::where('unit_status', UnitStatusEnum::Available)->count();
+        $openStatuses = [MaintenanceRequestStatusEnum::PENDING, MaintenanceRequestStatusEnum::ASSIGNED, MaintenanceRequestStatusEnum::IN_PROGRESS];
+        $openMaintenance = MaintenanceRequest::query()->whereIn('status', $openStatuses);
+
+        $dashboard = [
+            'totalUnits' => $totalUnits,
+            'occupiedUnits' => $occupiedUnits,
+            'availableUnits' => $availableUnits,
+            'revenueCollected' => Payment::query()->where('status', PaymentStatusEnum::VERIFIED)->whereBetween('verified_at', [$monthStart, $monthEnd])->sum('amount'),
+            'pendingPayments' => Charge::query()->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->sum('balance_amount'),
+            'overduePayments' => Charge::query()->where('status', ChargeStatusEnum::OVERDUE)->count(),
+            'propertyCount' => Property::count(),
+            'buildingCount' => \App\Models\Building::count(),
+            'openMaintenanceCount' => (clone $openMaintenance)->count(),
+            'urgentMaintenanceCount' => (clone $openMaintenance)->where('priority', MaintenanceRequestPriorityEnum::URGENT)->count(),
+        ];
+        $maintenanceRequests = $openMaintenance->with('unit')->latest('request_date')->limit(5)->get();
+        $recentInvoices = Invoice::query()->with(['unit', 'payment.charge'])->latest('issued_at')->limit(6)->get();
+        $properties = Property::query()->with('units')->orderBy('name')->get();
+
+        return view('welcome', compact('dashboard', 'maintenanceRequests', 'recentInvoices', 'properties'));
 
         // //patient
         // $totalPatientCount = User::count();

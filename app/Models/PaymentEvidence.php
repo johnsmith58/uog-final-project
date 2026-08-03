@@ -14,8 +14,7 @@ class PaymentEvidence extends BaseModel
     protected $fillable = [
         'payment_id',
         'file_path',
-        'file_name',
-        'file_type',
+        'original_name',
         'file_size',
         'remark',
         'created_by',
