@@ -1,3 +1,13 @@
+@php
+    $sidebarUser = auth()->user();
+    $sidebarMenuConfig = $sidebarUser?->hasRole(\App\Models\Role::$propertyOwner)
+        ? 'owner_menus'
+        : ($sidebarUser?->hasRole(\App\Models\Role::$tenant) ? 'tenant_menus' : 'menus');
+    $sidebarMenus = config($sidebarMenuConfig . '.sidebars', []);
+    $sidebarHomeRoute = $sidebarMenuConfig === 'owner_menus'
+        ? 'owner.dashboard'
+        : ($sidebarMenuConfig === 'tenant_menus' ? 'tenant.dashboard' : 'admin.dashboard');
+@endphp
 <!--begin::Aside-->
 <div id="kt_aside" class="aside aside-dark aside-hoverable" data-kt-drawer="true" data-kt-drawer-name="aside"
     data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true"
@@ -7,7 +17,7 @@
     <!--begin::Brand-->
     <div class="aside-logo flex-column-auto" id="kt_aside_logo">
         <!--begin::Logo-->
-        <a href="{{ url('/admin') }}">
+        <a href="{{ route($sidebarHomeRoute) }}">
             <img alt="Logo" src="{{ asset(env('APP_LOGO')) }}" class="logo" style="width: 69%;" />
         </a>
         <!--end::Logo-->
@@ -45,7 +55,7 @@
                 id="#kt_aside_menu" data-kt-menu="true" data-kt-menu-expand="false">
 
                 <!--menus-sidebar-->
-                @foreach (config('menus')['sidebars'] as $k1)
+                @foreach ($sidebarMenus as $k1)
                     @if ($k1['title'] != null)
                         <div class="menu-item">
                             <div class="menu-content pt-8 pb-2">

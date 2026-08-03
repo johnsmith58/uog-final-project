@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'ability' => \Laravel\Sanctum\Http\Middleware\CheckForAnyAbility::class,
             // 'auth.sanctum' => \App\Http\Middleware\CustomSanctumAuth::class, // Override Sanctum Auth,
             'locale' => \App\Http\Middleware\SetLocaleFromHeader::class,
+            'portal.role' => \App\Http\Middleware\EnsurePortalRole::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

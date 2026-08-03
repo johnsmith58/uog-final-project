@@ -1,3 +1,13 @@
+@php
+    $headerUser = auth()->user();
+    $headerMenuConfig = $headerUser?->hasRole(\App\Models\Role::$propertyOwner)
+        ? 'owner_menus'
+        : ($headerUser?->hasRole(\App\Models\Role::$tenant) ? 'tenant_menus' : 'menus');
+    $headerMenus = config($headerMenuConfig . '.sidebars', []);
+    $headerHomeRoute = $headerMenuConfig === 'owner_menus'
+        ? 'owner.dashboard'
+        : ($headerMenuConfig === 'tenant_menus' ? 'tenant.dashboard' : 'admin.dashboard');
+@endphp
 <div id="kt_header" style="" class="header align-items-stretch">
     <div class="container-fluid d-flex align-items-stretch justify-content-between">
         <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show aside menu">
@@ -15,7 +25,7 @@
             </div>
         </div>
         <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
-            <a href="{{ url('/admin') }}" class="d-lg-none">
+            <a href="{{ route($headerHomeRoute) }}" class="d-lg-none">
                 <img alt="Logo" src=" {{ asset(env('APP_LOGO')) }}" class="h-30px" />
             </a>
         </div>
@@ -29,7 +39,7 @@
                     <div class="menu menu-lg-rounded menu-column menu-lg-row menu-state-bg menu-title-gray-700 menu-state-title-primary menu-state-icon-primary menu-state-bullet-primary menu-arrow-gray-400 fw-bold my-5 my-lg-0 align-items-stretch"
                         id="#kt_header_menu" data-kt-menu="true">
 
-                        @foreach (config('menus')['sidebars'] as $k1)
+                        @foreach ($headerMenus as $k1)
                             @if (count($k1['menus']) == 1)
                                 @foreach ($k1['menus'] as $k1)
                                     <div class="menu-item">
