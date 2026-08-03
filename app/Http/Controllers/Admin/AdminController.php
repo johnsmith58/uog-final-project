@@ -41,7 +41,23 @@ class AdminController extends Controller
     {
         $lists = $this->repository->getAllByRequest($request);
         $tbHeaders = $this->getListHeaders();
-        return view('admin.admins.index', compact(['lists', 'tbHeaders']));
+        $staff = User::query()
+            ->whereDoesntHave('roles', fn ($query) => $query->whereIn('name', [Role::$tenant, Role::$propertyOwner]))
+            ->with('roles')
+            ->get();
+        $staffStats = [
+            'total' => $staff->count(),
+            'active' => $staff->filter(fn (User $user) => $user->is_active && $user->employment_status === EmploymentStatusEnum::ACTIVE)->count(),
+            'on_leave' => $staff->where('employment_status', EmploymentStatusEnum::ON_LEAVE)->count(),
+            'inactive' => $staff->filter(fn (User $user) => ! $user->is_active || in_array($user->employment_status, [EmploymentStatusEnum::SUSPENDED, EmploymentStatusEnum::RESIGNED, EmploymentStatusEnum::TERMINATED], true))->count(),
+        ];
+        $roleStats = $staff->flatMap(fn (User $user) => $user->roles)->groupBy('name')->map(function ($roles) use ($staff) {
+            $roleName = $roles->first()->name;
+            $users = $staff->filter(fn (User $user) => $user->hasRole($roleName));
+            return ['name' => $roleName, 'total' => $users->count(), 'active' => $users->filter(fn (User $user) => $user->is_active && $user->employment_status === EmploymentStatusEnum::ACTIVE)->count()];
+        })->sortKeys()->values();
+
+        return view('admin.admins.index', compact(['lists', 'tbHeaders', 'staffStats', 'roleStats']));
     }
 
     private function getListHeaders(): array

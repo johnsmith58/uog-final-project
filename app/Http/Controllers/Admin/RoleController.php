@@ -33,9 +33,11 @@ class RoleController extends Controller
 
     public function index(ListParamRequest $request)
     {
-        $lists = $this->repository->getAllByRequest($request);
-        $tbHeaders = $this->getListHeaders();
-        return view('admin.roles.index', compact(['lists', 'tbHeaders']));
+        $roles = Role::query()->with('permissions')->withCount('users')->orderBy('name')->get();
+        $permissions = Permission::query()->orderBy('name')->get();
+        $permissionGroups = $permissions->groupBy(fn (Permission $permission) => str($permission->name)->afterLast('_')->replace('_', ' ')->title()->toString());
+
+        return view('admin.roles.index', compact('roles', 'permissions', 'permissionGroups'));
     }
 
     private function getListHeaders(): array
@@ -103,6 +105,19 @@ class RoleController extends Controller
         $this->updateFlash();
 
         return redirect()->route("admin.roles.show", $role->id);
+    }
+
+    public function togglePermission(Request $request, Role $role, Permission $permission)
+    {
+        $request->validate(['granted' => ['required', 'boolean']]);
+
+        if ($request->boolean('granted')) {
+            $role->givePermissionTo($permission);
+        } else {
+            $role->revokePermissionTo($permission);
+        }
+
+        return response()->json(['message' => 'Role permission updated.']);
     }
 
     public function destroy(Role $role)

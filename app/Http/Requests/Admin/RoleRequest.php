@@ -12,8 +12,7 @@ class RoleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $this->user()->hasPermissionTo('create_role');
-        // return true;
+        return $this->user()->hasPermissionTo($this->route('role') ? 'update_role' : 'create_role');
     }
 
     /**

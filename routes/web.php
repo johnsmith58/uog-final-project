@@ -55,6 +55,7 @@ Route::group([
 
     Route::resource('admins', AdminController::class);
     Route::resource('roles', RoleController::class);
+    Route::patch('roles/{role}/permissions/{permission}', [RoleController::class, 'togglePermission'])->middleware('can:update_role')->name('roles.permissions.toggle');
 
     Route::resource('properties', PropertyController::class);
     Route::resource('buildings', BuildingController::class);
