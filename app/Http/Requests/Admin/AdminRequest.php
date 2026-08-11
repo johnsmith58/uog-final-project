@@ -3,10 +3,11 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\EmploymentStatusEnum;
-use App\Models\User;
-use App\Models\Role;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
+use App\Models\Role;
+use App\Models\User;
+use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
@@ -24,7 +25,7 @@ class AdminRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
@@ -41,7 +42,7 @@ class AdminRequest extends FormRequest
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'username')->ignore($user?->id),
+                Rule::unique('users', 'email')->ignore($user?->id),
             ],
             'emergency_contact_name' => ['nullable', 'string', 'min:3', 'max:50'],
             'emergency_contact_phone' => ['nullable', 'string', 'regex:/^[0-9\-\+\(\)\s]{7,20}$/'],
@@ -57,6 +58,7 @@ class AdminRequest extends FormRequest
             'avatar_remove' => ['nullable', 'boolean'],
 
             'username' => [
+                Rule::requiredIf($this->selectedRoleCanLogin()),
                 'nullable',
                 'string',
                 'min:3',
@@ -68,13 +70,12 @@ class AdminRequest extends FormRequest
             'role_id' => [
                 $this->is('property-owners*') ? 'nullable' : 'required',
                 'string',
-                'exists:roles,id'
+                'exists:roles,id',
             ],
         ];
 
-        if ($this->isMethod('POST')) {
+        if ($this->isMethod('POST') && $this->selectedRoleCanLogin()) {
             $rules['password'] = ['required', 'string', 'min:8', 'confirmed'];
-            $rules['username'] = ['required', 'string', 'min:3', 'max:50', 'unique:users,username'];
         }
 
         return $rules;
@@ -96,6 +97,15 @@ class AdminRequest extends FormRequest
                     'name',
                     Role::$tenant
                 )->value('id'),
+            ]);
+        }
+
+        if (! $this->selectedRoleCanLogin()) {
+            $this->merge([
+                'username' => null,
+                'password' => null,
+                'password_confirmation' => null,
+                'is_active' => false,
             ]);
         }
     }
@@ -121,7 +131,7 @@ class AdminRequest extends FormRequest
 
         return null;
     }
-    
+
     private function isPropertyOwnerRoute(): bool
     {
         return $this->is('property-owners*')
@@ -132,5 +142,15 @@ class AdminRequest extends FormRequest
     {
         return $this->is('tenants*')
             || $this->is('*/tenants*');
+    }
+
+    private function selectedRoleCanLogin(): bool
+    {
+        $roleId = $this->input('role_id');
+
+        return $roleId && Role::query()
+            ->whereKey($roleId)
+            ->whereIn('name', Role::loginRoles())
+            ->exists();
     }
 }

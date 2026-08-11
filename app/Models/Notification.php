@@ -2,24 +2,26 @@
 
 namespace App\Models;
 
-use App\Models\BaseModel;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\MorphTo;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Enums\NotificationChannelEnum;
+use App\Enums\NotificationPriorityEnum;
+use App\Enums\NotificationStatusEnum;
 use App\Http\Controllers\Traits\ModelLogsActivityTrait;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Notification extends BaseModel
 {
-    use HasFactory, SoftDeletes, ModelLogsActivityTrait;
+    use HasFactory, ModelLogsActivityTrait, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
-
     protected $fillable = [
         'title',
+        'batch_id',
         'zh_title',
         'content',
         'zh_content',
@@ -35,7 +37,11 @@ class Notification extends BaseModel
         'meta_data',
         'body',
         'zh_body',
-        'topic'
+        'topic',
+        'priority',
+        'channel',
+        'status',
+        'recipient_label',
     ];
 
     protected function casts(): array
@@ -43,7 +49,10 @@ class Notification extends BaseModel
         return [
             'send_at' => 'datetime',
             'read_at' => 'datetime',
-            'meta_data' => 'json'
+            'meta_data' => 'json',
+            'priority' => NotificationPriorityEnum::class,
+            'channel' => NotificationChannelEnum::class,
+            'status' => NotificationStatusEnum::class,
         ];
     }
 
@@ -56,10 +65,12 @@ class Notification extends BaseModel
     {
         return $this->morphTo();
     }
+
     public function receiverable(): MorphTo
     {
         return $this->morphTo();
     }
+
     public function senderable(): MorphTo
     {
         return $this->morphTo();

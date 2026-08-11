@@ -1,0 +1,63 @@
+@extends('layouts.master')
+
+@section('title', 'Notifications')
+@section('breadcrumb', 'Notifications')
+@section('breadcrumb-info', 'Communication centre')
+
+@section('content')
+@php
+    $priorityStyles = ['info' => ['info', 'bi-info-circle'], 'reminder' => ['primary', 'bi-clock'], 'warning' => ['warning', 'bi-exclamation-triangle'], 'urgent' => ['danger', 'bi-bell']];
+    $statusStyles = ['sent' => 'success', 'scheduled' => 'primary', 'draft' => 'secondary'];
+@endphp
+<div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-4 mb-7">
+        <div class="nav nav-pills bg-white rounded p-2">
+            <a class="btn btn-sm btn-primary" href="{{ route('admin.notifications.index') }}">All Notifications <span class="badge badge-circle badge-light ms-2">{{ $stats['sent'] + $stats['scheduled'] + $stats['draft'] }}</span></a>
+            <a class="btn btn-sm btn-light ms-2" href="{{ route('admin.notifications.create') }}">Compose</a>
+        </div>
+        <a class="btn btn-primary" href="{{ route('admin.notifications.create') }}"><i class="bi bi-plus-lg"></i> New Notification</a>
+    </div>
+
+    <div class="row g-5 mb-7">
+        <div class="col-md-6 col-xl-3"><div class="card bg-light-success h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Total sent</div><div class="fs-2x fw-bold text-success">{{ $stats['sent'] }}</div><div class="text-muted">{{ $stats['recipients'] }} recipients reached</div></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card bg-light-primary h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Scheduled</div><div class="fs-2x fw-bold text-primary">{{ $stats['scheduled'] }}</div><div class="text-muted">Upcoming deliveries</div></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card bg-light-secondary h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Drafts</div><div class="fs-2x fw-bold">{{ $stats['draft'] }}</div><div class="text-muted">Ready to send</div></div></div></div>
+        <div class="col-md-6 col-xl-3"><div class="card bg-light-info h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Avg read rate</div><div class="fs-2x fw-bold text-info">{{ $stats['readRate'] }}%</div><div class="text-muted">{{ $stats['reads'] }} reads</div></div></div></div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between gap-4 mb-5">
+        <div class="nav nav-pills bg-white rounded p-2">
+            <a class="btn btn-sm {{ request('status') ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.notifications.index') }}">All</a>
+            @foreach(['sent' => 'Sent', 'scheduled' => 'Scheduled', 'draft' => 'Draft'] as $value => $label)
+                <a class="btn btn-sm {{ request('status') === $value ? 'btn-primary' : 'btn-light' }} ms-1" href="{{ route('admin.notifications.index', ['status' => $value]) }}">{{ $label }} ({{ $stats[$value] }})</a>
+            @endforeach
+        </div>
+        <form class="w-100 w-md-350px"><div class="input-group"><span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span><input class="form-control border-start-0" name="search" value="{{ request('search') }}" placeholder="Search notifications..."></div></form>
+    </div>
+
+    @forelse($notifications as $notification)
+        @php($priority = $notification->priority instanceof \BackedEnum ? $notification->priority->value : $notification->priority)
+        @php($status = $notification->status instanceof \BackedEnum ? $notification->status->value : $notification->status)
+        @php($channel = $notification->channel instanceof \BackedEnum ? $notification->channel->value : $notification->channel)
+        @php([$color, $icon] = $priorityStyles[$priority] ?? $priorityStyles['info'])
+        @php($rate = $notification->recipient_count ? round(($notification->read_count / $notification->recipient_count) * 100) : 0)
+        <button type="button" class="card border-0 shadow-sm mb-4 w-100 text-start" data-bs-toggle="modal" data-bs-target="#notification-{{ $notification->batch_id }}">
+            <div class="card-body py-5">
+                <div class="d-flex gap-4">
+                    <span class="symbol symbol-45px"><span class="symbol-label bg-light-{{ $color }}"><i class="bi {{ $icon }} text-{{ $color }} fs-3"></i></span></span>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex align-items-center flex-wrap gap-2"><span class="fw-bold fs-5 text-gray-900">{{ $notification->title }}</span><span class="badge badge-light-{{ $color }} text-capitalize"><i class="bi {{ $icon }} me-1"></i>{{ $priority }}</span><span class="badge badge-light-{{ $statusStyles[$status] ?? 'secondary' }} text-capitalize">{{ $status }}</span></div>
+                        <div class="text-muted text-truncate mt-1">{{ $notification->body ?: 'No message content.' }}</div>
+                        <div class="d-flex flex-wrap gap-5 mt-3 text-muted fs-7"><span><i class="bi bi-people me-1"></i>{{ $notification->recipient_label }}</span><span><i class="bi bi-phone me-1"></i>{{ str_replace('_', ' + ', ucfirst($channel)) }}</span><span>{{ $notification->read_count }}/{{ $notification->recipient_count }} read</span><span>{{ \Carbon\Carbon::parse($notification->send_at)->format('d M Y, H:i') }}</span></div>
+                    </div>
+                </div>
+                @if($status === 'sent')<div class="progress h-4px mt-4"><div class="progress-bar bg-success" style="width: {{ $rate }}%"></div></div>@endif
+            </div>
+        </button>
+        <div class="modal fade" id="notification-{{ $notification->batch_id }}" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><div><span class="badge badge-light-{{ $color }} text-capitalize me-2">{{ $priority }}</span><span class="badge badge-light-{{ $statusStyles[$status] ?? 'secondary' }} text-capitalize">{{ $status }}</span></div><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body p-8"><h3>{{ $notification->title }}</h3><p class="text-gray-700 fs-6 lh-lg mt-5">{{ $notification->body ?: 'No message content.' }}</p><div class="row g-4 mt-2"><div class="col-6"><div class="bg-light rounded p-4"><span class="text-muted d-block">Recipients</span><strong>{{ $notification->recipient_label }}</strong></div></div><div class="col-6"><div class="bg-light rounded p-4"><span class="text-muted d-block">Channel</span><strong>{{ ucfirst(str_replace('_', ' ', $channel)) }}</strong></div></div><div class="col-6"><div class="bg-light rounded p-4"><span class="text-muted d-block">Delivery time</span><strong>{{ \Carbon\Carbon::parse($notification->send_at)->format('d M, H:i') }}</strong></div></div></div>@if($status === 'sent')<div class="bg-light-success rounded border border-success p-5 mt-6"><div class="d-flex justify-content-between"><div><span class="text-success text-uppercase fw-bold fs-7">Delivery stats</span><div class="mt-2">Sent to {{ $notification->recipient_count }} recipients</div></div><div class="text-end"><span class="fs-2 fw-bold text-success">{{ $notification->read_count }}</span><div class="text-muted">read · {{ $rate }}%</div></div></div><div class="progress h-6px mt-4"><div class="progress-bar bg-success" style="width: {{ $rate }}%"></div></div></div>@endif</div></div></div></div>
+    @empty
+        <div class="card"><div class="card-body text-center py-15"><i class="bi bi-bell fs-3x text-muted"></i><h4 class="mt-4">No notifications found</h4><p class="text-muted">Compose your first notification to get started.</p></div></div>
+    @endforelse
+    @if($notifications->hasPages())<div class="d-flex justify-content-end mt-6">{{ $notifications->links('pagination::bootstrap-4') }}</div>@endif
+</div>
+@endsection

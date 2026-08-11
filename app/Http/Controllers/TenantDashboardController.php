@@ -5,14 +5,17 @@ namespace App\Http\Controllers;
 use App\Enums\ChargeStatusEnum;
 use App\Enums\LeaseStatusEnum;
 use App\Enums\MaintenanceRequestStatusEnum;
+use App\Enums\NotificationStatusEnum;
+use App\Enums\PaymentStatusEnum;
+use App\Http\Requests\Tenant\StoreMaintenanceRequest;
 use App\Models\Charge;
 use App\Models\Invoice;
 use App\Models\Lease;
-use App\Models\MaintenanceRequestCategory;
 use App\Models\MaintenanceRequest;
-use App\Models\Payment;
+use App\Models\MaintenanceRequestCategory;
 use App\Models\Notification;
-use App\Http\Requests\Tenant\StoreMaintenanceRequest;
+use App\Models\Payment;
+use App\Models\Unit;
 
 class TenantDashboardController extends Controller
 {
@@ -70,7 +73,7 @@ class TenantDashboardController extends Controller
             'inProgress' => MaintenanceRequest::query()->where('request_user_id', $tenant->id)->where('status', MaintenanceRequestStatusEnum::IN_PROGRESS)->count(),
             'completed' => MaintenanceRequest::query()->where('request_user_id', $tenant->id)->where('status', MaintenanceRequestStatusEnum::COMPLETED)->count(),
         ];
-        $units = \App\Models\Unit::query()->whereIn('id', $unitIds)->orderBy('code')->get();
+        $units = Unit::query()->whereIn('id', $unitIds)->orderBy('code')->get();
         $categories = MaintenanceRequestCategory::query()->where('is_active', true)->orderBy('name')->get();
 
         return view('tenant.maintenance', compact('tenant', 'requests', 'counts', 'units', 'categories'));
@@ -108,7 +111,7 @@ class TenantDashboardController extends Controller
             ->latest('paid_at')
             ->paginate(15)
             ->withQueryString();
-        $verifiedQuery = (clone $paymentQuery)->where('status', \App\Enums\PaymentStatusEnum::VERIFIED);
+        $verifiedQuery = (clone $paymentQuery)->where('status', PaymentStatusEnum::VERIFIED);
         $summary = [
             'totalPaid' => (clone $verifiedQuery)->sum('amount'),
             'paymentsMade' => (clone $paymentQuery)->count(),
@@ -129,12 +132,16 @@ class TenantDashboardController extends Controller
         $notifications = Notification::query()
             ->where('receiverable_type', $tenant::class)
             ->where('receiverable_id', $tenant->id)
+            ->where('status', '!=', NotificationStatusEnum::DRAFT)
+            ->where('send_at', '<=', now())
             ->latest('created_at')
             ->paginate(20)
             ->withQueryString();
         $unreadCount = Notification::query()
             ->where('receiverable_type', $tenant::class)
             ->where('receiverable_id', $tenant->id)
+            ->where('status', '!=', NotificationStatusEnum::DRAFT)
+            ->where('send_at', '<=', now())
             ->whereNull('read_at')
             ->count();
 

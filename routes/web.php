@@ -1,35 +1,37 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\PropertyController;
-use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Admin\CommonController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BuildingController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\PropertyOwnerController;
-use App\Http\Controllers\Admin\TenantController;
-use App\Http\Controllers\Admin\UnitController;
-use App\Http\Controllers\Admin\LeaseController;
-use App\Http\Controllers\Admin\MaintenanceRequestController;
-use App\Http\Controllers\Admin\InvoiceController;
-use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ChargeTypeController;
-use App\Http\Controllers\Admin\GeneratedChargeController;
-use App\Http\Controllers\Admin\PaymentReviewController;
+use App\Http\Controllers\Admin\CommonController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\FinancialReportController;
-use App\Http\Controllers\Admin\OccupancyReportController;
+use App\Http\Controllers\Admin\GeneratedChargeController;
+use App\Http\Controllers\Admin\InvoiceController;
+use App\Http\Controllers\Admin\LeaseController;
 use App\Http\Controllers\Admin\LeaseReportController;
 use App\Http\Controllers\Admin\MaintenanceReportController;
-use App\Http\Controllers\Admin\TenantReportController;
+use App\Http\Controllers\Admin\MaintenanceRequestController;
+use App\Http\Controllers\Admin\NotificationController;
+use App\Http\Controllers\Admin\OccupancyReportController;
 use App\Http\Controllers\Admin\OwnerPortfolioReportController;
+use App\Http\Controllers\Admin\PaymentController;
+use App\Http\Controllers\Admin\PaymentReviewController;
+use App\Http\Controllers\Admin\PropertyController;
+use App\Http\Controllers\Admin\PropertyOwnerController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\TenantController;
+use App\Http\Controllers\Admin\TenantReportController;
+use App\Http\Controllers\Admin\UnitController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserProfileController;
 use App\Http\Controllers\OwnerDashboardController;
 use App\Http\Controllers\TenantDashboardController;
+use Illuminate\Support\Facades\Route;
+use UniSharp\LaravelFilemanager\Lfm;
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
 
 Route::get('common/locale', [CommonController::class, 'updateLocale'])->name('common.update-locale');
 Route::get('owner/dashboard', [OwnerDashboardController::class, 'index'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.dashboard');
@@ -54,19 +56,19 @@ Route::post('tenant/notifications/read', [TenantDashboardController::class, 'mar
 
 Route::group([
     'middleware' => ['auth', 'locale', 'portal.role:system_admin'],
-    'as' => 'admin.'
+    'as' => 'admin.',
 ], function () {
 
-    //dashboard
+    // dashboard
     Route::get('/', [DashboardController::class, 'dashboardView']);
     Route::get('admin', [DashboardController::class, 'dashboardView'])->name('dashboard');
 
     Route::get('/barchar-data-by-filter/{filter}/{type}', [DashboardController::class, 'getBarChartDataByFilter'])->name('barchar-data-by-filter');
 
-    //users
+    // users
     // Route::resource('users', UserController::class);
 
-    //common
+    // common
     Route::post('common/switch/{modelName}/{modelId}/{colName}', [CommonController::class, 'switchActive'])->name('common.switch-active');
     Route::get('common/get-ids/{modelName}', [CommonController::class, 'getIds'])->name('common.get-ids');
     Route::post('common/bulk-actions', [CommonController::class, 'bulkActions'])->name('common.bulk-actions');
@@ -94,13 +96,16 @@ Route::group([
     Route::get('generated-charges', [GeneratedChargeController::class, 'index'])->name('generated-charges.index');
     Route::post('generated-charges', [GeneratedChargeController::class, 'store'])->name('generated-charges.store');
     Route::get('payment-review', [PaymentReviewController::class, 'index'])->name('payment-review.index');
+    Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::get('notifications/create', [NotificationController::class, 'create'])->name('notifications.create');
+    Route::post('notifications', [NotificationController::class, 'store'])->name('notifications.store');
     Route::get('reports/financial', [FinancialReportController::class, 'index'])->name('reports.financial.index');
     Route::get('reports/occupancy', [OccupancyReportController::class, 'index'])->name('reports.occupancy.index');
     Route::get('reports/lease', [LeaseReportController::class, 'index'])->name('reports.lease.index');
     Route::get('reports/maintenance', [MaintenanceReportController::class, 'index'])->name('reports.maintenance.index');
     Route::get('reports/tenants', [TenantReportController::class, 'index'])->name('reports.tenants.index');
     Route::get('reports/owner-portfolio', [OwnerPortfolioReportController::class, 'index'])->name('reports.owner-portfolio.index');
-    
+
     Route::resource('property-owners', PropertyOwnerController::class);
     Route::post('property-owners/{propertyOwner}/maintenance-requests', [PropertyOwnerController::class, 'storeMaintenanceRequest'])->name('property-owners.maintenance-requests.store');
     Route::post('property-owners/{propertyOwner}/payments-update', [PropertyOwnerController::class, 'updatePayment'])->name('property-owners.payments-update');
@@ -108,7 +113,7 @@ Route::group([
 
     Route::resource('tenants', TenantController::class);
 
-    //setting
+    // setting
     Route::group(['as' => 'settings.', 'prefix' => 'settings'], function () {
         Route::get('audit-log', [AuditLogController::class, 'logIndex'])->name('audit-logs.index');
     });
@@ -122,9 +127,8 @@ Route::group([
     // Route::post('get-user-invoice-datas', [UserController::class, 'getUserInvoiceData'])->name('get-user-invoice-data');
 
     Route::group(['prefix' => 'laravel-filemanager'], function () {
-        \UniSharp\LaravelFilemanager\Lfm::routes();
+        Lfm::routes();
     });
 });
-
 
 Route::view('/{any}', 'errors.404')->where('any', '.*');

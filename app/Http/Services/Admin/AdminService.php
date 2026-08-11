@@ -20,7 +20,10 @@ class AdminService implements AdminServiceInterface
     public function store(array $data): Model
     {
         try {
-            $data['password'] = Hash::make($data['password']);
+            $data['password'] = filled($data['password'] ?? null)
+                ? Hash::make($data['password'])
+                : null;
+
             return $this->repository->store($data);
         } catch (Exception $e) {
             throw new Exception($e->getMessage());
@@ -30,12 +33,12 @@ class AdminService implements AdminServiceInterface
     public function update(Model $model, array $data): Model
     {
         try {
-            if(isset($data['password']) && $data['password'])
-            {
+            if (isset($data['password']) && $data['password']) {
                 $data['password'] = Hash::make($data['password']);
-            }else{
+            } else {
                 unset($data['password']);
             }
+
             return $this->repository->update($model, $data);
         } catch (Exception $e) {
             throw new Exception($e->getMessage());
@@ -51,7 +54,7 @@ class AdminService implements AdminServiceInterface
         }
     }
 
-    public function updateLoginUser(Model $model, array $data): Model | bool
+    public function updateLoginUser(Model $model, array $data): Model|bool
     {
         try {
             if ($data['oldpassword']) {
@@ -61,6 +64,7 @@ class AdminService implements AdminServiceInterface
                     return false;
                 }
             }
+
             return $this->repository->updateLoginUser($model, $data);
         } catch (Exception $e) {
             throw new Exception($e->getMessage());

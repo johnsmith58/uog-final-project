@@ -3,16 +3,16 @@
 namespace App\Models;
 
 use App\Http\Controllers\Traits\ModelLogsActivityTrait;
-use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Spatie\Permission\Models\Role as SpatieRole;
 use Illuminate\Support\Str;
+use Spatie\Permission\Models\Role as SpatieRole;
 
 class Role extends SpatieRole
 {
     use HasFactory, ModelLogsActivityTrait;
 
     protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected static function boot()
@@ -42,9 +42,27 @@ class Role extends SpatieRole
     }
 
     public static $propertyOwner = 'Property Owner';
+
     public static $tenant = 'Tenant';
+
     public static $systemAdmin = 'System Admin';
+
     public static $propertyManager = 'Property Manager';
+
+    public static $assistantPropertyManager = 'Assistant Property Manager';
+
+    public static function loginRoles(): array
+    {
+        return [
+            self::$systemAdmin,
+            self::$propertyManager,
+            self::$assistantPropertyManager,
+            self::$propertyOwner,
+            self::$tenant,
+        ];
+    }
+
+
     public static function defaultRoles()
     {
         return [
@@ -58,10 +76,10 @@ class Role extends SpatieRole
             'Cleaner',
             'Customer Service Officer',
             'Technician',
-            
-            //customer
+
+            // customer
             'Property Owner',
-            'Tenant'
+            'Tenant',
         ];
     }
 }

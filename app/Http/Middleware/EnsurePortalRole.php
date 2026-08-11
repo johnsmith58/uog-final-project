@@ -11,14 +11,14 @@ class EnsurePortalRole
 {
     public function handle(Request $request, Closure $next, string $portalRole): Response
     {
-        $requiredRole = match ($portalRole) {
-            'system_admin' => Role::$systemAdmin,
-            'property_owner' => Role::$propertyOwner,
-            'tenant' => Role::$tenant,
-            default => null,
+        $requiredRoles = match ($portalRole) {
+            'system_admin' => [Role::$systemAdmin, Role::$propertyManager, Role::$assistantPropertyManager],
+            'property_owner' => [Role::$propertyOwner],
+            'tenant' => [Role::$tenant],
+            default => [],
         };
 
-        abort_unless($requiredRole && $request->user()?->hasRole($requiredRole), 403);
+        abort_unless($requiredRoles && $request->user()?->hasAnyRole($requiredRoles), 403);
 
         return $next($request);
     }

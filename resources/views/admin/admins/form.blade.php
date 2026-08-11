@@ -82,7 +82,7 @@
                 </div>
             </div>
         </div>
-        <div class="card mb-3">
+        <div class="card mb-3" id="system-account-card">
             <div class="card-header">
                 <h3 class="card-title">
                     {{ __('default.system_account') }}
@@ -90,6 +90,7 @@
             </div>
             
             <div class="card-body">
+                <div class="alert alert-light-info py-3 mb-5">System login is available only for System Admin, Property Manager, and Assistant Property Manager staff roles.</div>
                 <div class="row">
 
                     <x-form.input-text :input-title="__('default.username')" inputName="username" className="col-12" inputType="text"
@@ -144,3 +145,34 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const loginRoles = @json(\App\Models\Role::loginRoles());
+    const accountCard = document.getElementById('system-account-card');
+    const accountInputs = accountCard.querySelectorAll('input');
+    const isCreate = @json(($formMode ?? 'create') === 'create');
+
+    function updateSystemAccountVisibility() {
+        const selectedRole = document.querySelector('input[name="role_id"]:checked');
+        const canLogin = selectedRole && loginRoles.includes(selectedRole.dataset.roleName);
+
+        accountCard.classList.toggle('d-none', !canLogin);
+        accountInputs.forEach(function (input) {
+            input.disabled = !canLogin;
+        });
+
+        const username = accountCard.querySelector('input[name="username"]');
+        const password = accountCard.querySelector('input[name="password"]');
+        if (username) username.required = Boolean(canLogin);
+        if (password) password.required = Boolean(canLogin && isCreate);
+    }
+
+    document.querySelectorAll('input[name="role_id"]').forEach(function (input) {
+        input.addEventListener('change', updateSystemAccountVisibility);
+    });
+    updateSystemAccountVisibility();
+});
+</script>
+@endpush

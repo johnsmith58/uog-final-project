@@ -1,24 +1,25 @@
 <?php
+
 return [
-    "sidebars" => [
+    'sidebars' => [
         [
-            "title" => "default.main",
-            "menus" => [
+            'title' => 'default.main',
+            'menus' => [
                 [
-                    "title" => "default.dashboard",
-                    "route" => "admin.dashboard",
-                    "default_params" => null,
-                    "svg_icon" => "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'>
+                    'title' => 'default.dashboard',
+                    'route' => 'admin.dashboard',
+                    'default_params' => null,
+                    'svg_icon' => "<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none'>
                           <rect x='2' y='2' width='9' height='9' rx='2' fill='currentColor'></rect>
                           <rect opacity='0.3' x='13' y='2' width='9' height='9' rx='2' fill='currentColor'></rect>
                           <rect opacity='0.3' x='13' y='13' width='9' height='9' rx='2' fill='currentColor'></rect>
                           <rect opacity='0.3' x='2' y='13' width='9' height='9' rx='2' fill='currentColor'></rect>
                         </svg>",
-                    "permissions" => [],
-                    "tags" => ["admin"],
-                    "menus" => []
-                ]
-            ]
+                    'permissions' => [],
+                    'tags' => ['admin'],
+                    'menus' => [],
+                ],
+            ],
         ],
         // [
         //     "title" => "Patient",
@@ -214,173 +215,187 @@ return [
         //     ]
         // ],
         [
-            "title" => "default.user_management",
-            "menus" => [
+            'title' => 'default.user_management',
+            'menus' => [
                 [
-                    "title" => "default.staff",
-                    "route" => "admin.admins.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.staff',
+                    'route' => 'admin.admins.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
-                    "permissions" => ["view_admin"],
-                    "tags" => ["admins", "admins/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-people-fill"></i>',
+                    'permissions' => ['view_admin'],
+                    'tags' => ['admins', 'admins/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.property_owner",
-                    "route" => "admin.property-owners.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.property_owner',
+                    'route' => 'admin.property-owners.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
-                    "permissions" => ["view_admin"],
-                    "tags" => ["property-owners", "property-owners/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-people-fill"></i>',
+                    'permissions' => ['view_admin'],
+                    'tags' => ['property-owners', 'property-owners/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.tenant",
-                    "route" => "admin.tenants.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.tenant',
+                    'route' => 'admin.tenants.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-people-fill"></i>',
-                    "permissions" => ["view_admin"],
-                    "tags" => ["tenants", "tenants/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-people-fill"></i>',
+                    'permissions' => ['view_admin'],
+                    'tags' => ['tenants', 'tenants/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.role",
-                    "route" => "admin.roles.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.role',
+                    'route' => 'admin.roles.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-shield-lock"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["roles", "roles/*"],
-                    "menus" => []
-                ]
-            ]
+                    'svg_icon' => '<i class="bi bi-shield-lock"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['roles', 'roles/*'],
+                    'menus' => [],
+                ],
+            ],
         ],
         [
-            "title" => "default.buildings_units",
-            "menus" => [
+            'title' => 'default.buildings_units',
+            'menus' => [
                 [
-                    "title" => "default.property",
-                    "route" => "admin.properties.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.property',
+                    'route' => 'admin.properties.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-house-door"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["roles", "roles/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-house-door"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['roles', 'roles/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.building",
-                    "route" => "admin.buildings.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.building',
+                    'route' => 'admin.buildings.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-buildings"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["roles", "roles/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-buildings"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['roles', 'roles/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.unit",
-                    "route" => "admin.units.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.unit',
+                    'route' => 'admin.units.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-door-open"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["roles", "roles/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-door-open"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['roles', 'roles/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.lease",
-                    "route" => "admin.leases.index",
-                    "default_params" => [
-                        "page" => 1,
-                        "per_page" => 10,
-                        "order_by" => "desc"
+                    'title' => 'default.lease',
+                    'route' => 'admin.leases.index',
+                    'default_params' => [
+                        'page' => 1,
+                        'per_page' => 10,
+                        'order_by' => 'desc',
                     ],
-                    "svg_icon" => '<i class="bi bi-file-earmark-text"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["roles", "roles/*"],
-                    "menus" => []
+                    'svg_icon' => '<i class="bi bi-file-earmark-text"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['roles', 'roles/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.maintenance_requests",
-                    "route" => "admin.maintenance-requests.index",
-                    "default_params" => null,
-                    "svg_icon" => '<i class="bi bi-tools"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["maintenance-requests", "maintenance-requests/*"],
-                    "menus" => []
+                    'title' => 'default.maintenance_requests',
+                    'route' => 'admin.maintenance-requests.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-tools"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['maintenance-requests', 'maintenance-requests/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.invoices",
-                    "route" => "admin.invoices.index",
-                    "default_params" => null,
-                    "svg_icon" => '<i class="bi bi-receipt"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["invoices", "invoices/*"],
-                    "menus" => []
+                    'title' => 'default.invoices',
+                    'route' => 'admin.invoices.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-receipt"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['invoices', 'invoices/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.charge_types",
-                    "route" => "admin.charge-types.index",
-                    "default_params" => null,
-                    "svg_icon" => '<i class="bi bi-cash-stack"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["charge-types", "charge-types/*"],
-                    "menus" => []
+                    'title' => 'default.charge_types',
+                    'route' => 'admin.charge-types.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-cash-stack"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['charge-types', 'charge-types/*'],
+                    'menus' => [],
                 ],
                 [
-                    "title" => "default.reports",
-                    "route" => "admin.reports.financial.index",
-                    "default_params" => null,
-                    "svg_icon" => '<i class="bi bi-bar-chart-line"></i>',
-                    "permissions" => ["view_role"],
-                    "tags" => ["reports/financial"],
-                    "menus" => []
-                ]
-            ]
+                    'title' => 'default.reports',
+                    'route' => 'admin.reports.financial.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-bar-chart-line"></i>',
+                    'permissions' => ['view_role'],
+                    'tags' => ['reports/financial'],
+                    'menus' => [],
+                ],
+            ],
         ],
         [
-            "title" => "default.setting",
-            "menus" => [
+            'title' => 'Communication',
+            'menus' => [
                 [
-                    "title" => "default.setting",
-                    "route" => "admin.settings.audit-logs.index",
-                    "svg_icon" => '<i class="bi bi-gear"></i>',
-                    "permissions" => [],
-                    "tags" => ["settings/*"],
-                    "menus" => [
+                    'title' => 'Notifications',
+                    'route' => 'admin.notifications.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-bell"></i>',
+                    'permissions' => [],
+                    'tags' => ['notifications', 'notifications/*'],
+                    'menus' => [],
+                ],
+            ],
+        ],
+        [
+            'title' => 'default.setting',
+            'menus' => [
+                [
+                    'title' => 'default.setting',
+                    'route' => 'admin.settings.audit-logs.index',
+                    'svg_icon' => '<i class="bi bi-gear"></i>',
+                    'permissions' => [],
+                    'tags' => ['settings/*'],
+                    'menus' => [
                         [
-                            "title" => "default.audit_log",
-                            "route" => "admin.settings.audit-logs.index",
-                            "default_params" => null,
-                            "svg_icon" => '<i class="bi bi-door-open-fill"></i>',
-                            "permissions" => [],
-                            "tags" => ["settings/audit-log"],
-                            "menus" => []
+                            'title' => 'default.audit_log',
+                            'route' => 'admin.settings.audit-logs.index',
+                            'default_params' => null,
+                            'svg_icon' => '<i class="bi bi-door-open-fill"></i>',
+                            'permissions' => [],
+                            'tags' => ['settings/audit-log'],
+                            'menus' => [],
                         ],
                         // [
                         //     "title" => "Booking Reminder",
@@ -391,9 +406,9 @@ return [
                         //     "tags" => ["settings/booking-reminder"],
                         //     "menus" => []
                         // ]
-                    ]
+                    ],
                 ],
-            ]
-        ]
-    ]
+            ],
+        ],
+    ],
 ];

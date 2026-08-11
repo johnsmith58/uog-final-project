@@ -5,18 +5,18 @@ namespace App\Http\Controllers;
 use App\Enums\ChargeStatusEnum;
 use App\Enums\LeaseStatusEnum;
 use App\Enums\MaintenanceRequestStatusEnum;
+use App\Enums\NotificationStatusEnum;
 use App\Enums\PaymentStatusEnum;
 use App\Enums\UnitStatusEnum;
+use App\Http\Requests\Admin\MaintenanceRequestRequest;
 use App\Models\Charge;
-use App\Models\MaintenanceRequest;
-use App\Models\Payment;
-use App\Models\UnitOwner;
-use App\Models\Lease;
 use App\Models\Invoice;
+use App\Models\Lease;
+use App\Models\MaintenanceRequest;
 use App\Models\MaintenanceRequestCategory;
 use App\Models\Notification;
-use App\Http\Requests\Admin\MaintenanceRequestRequest;
-use App\Enums\MaintenanceRequestPriorityEnum;
+use App\Models\Payment;
+use App\Models\UnitOwner;
 
 class OwnerDashboardController extends Controller
 {
@@ -113,12 +113,16 @@ class OwnerDashboardController extends Controller
         $notifications = Notification::query()
             ->where('receiverable_type', $owner::class)
             ->where('receiverable_id', $owner->id)
+            ->where('status', '!=', NotificationStatusEnum::DRAFT)
+            ->where('send_at', '<=', now())
             ->latest('created_at')
             ->paginate(20)
             ->withQueryString();
         $unreadCount = Notification::query()
             ->where('receiverable_type', $owner::class)
             ->where('receiverable_id', $owner->id)
+            ->where('status', '!=', NotificationStatusEnum::DRAFT)
+            ->where('send_at', '<=', now())
             ->whereNull('read_at')
             ->count();
 
