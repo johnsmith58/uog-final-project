@@ -24,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             // 'auth.sanctum' => \App\Http\Middleware\CustomSanctumAuth::class, // Override Sanctum Auth,
             'locale' => \App\Http\Middleware\SetLocaleFromHeader::class,
             'portal.role' => \App\Http\Middleware\EnsurePortalRole::class,
+            'assigned.properties' => \App\Http\Middleware\EnsureAssignedPropertyAccess::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

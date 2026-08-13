@@ -5,14 +5,16 @@ namespace App\Models;
 use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeFrequencyEnum;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ChargeType extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
+        'property_id',
         'name',
         'category',
         'frequency',
@@ -37,5 +39,10 @@ class ChargeType extends BaseModel
     public function charges()
     {
         return $this->hasMany(Charge::class);
+    }
+
+    public function property()
+    {
+        return $this->belongsTo(Property::class);
     }
 }

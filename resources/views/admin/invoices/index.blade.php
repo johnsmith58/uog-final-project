@@ -33,13 +33,14 @@
             <div class="card-body" style="padding: 1rem;">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div class="nav nav-pills gap-2">
-                        <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.invoices.index', ['per_page' => $perPage]) }}">{{ __('default.all') }}</a>
+                        <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.invoices.index', ['per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ __('default.all') }}</a>
                         @foreach ($statuses as $status)
-                            <a class="btn btn-sm {{ $selectedStatus === $status->value ? 'btn-primary' : 'btn-light' }}" href="{{ route('admin.invoices.index', ['status' => $status->value, 'per_page' => $perPage]) }}">{{ $status->label() }}</a>
+                            <a class="btn btn-sm {{ $selectedStatus === $status->value ? 'btn-primary' : 'btn-light' }}" href="{{ route('admin.invoices.index', ['status' => $status->value, 'per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ $status->label() }}</a>
                         @endforeach
                     </div>
                     <form method="GET" action="{{ route('admin.invoices.index') }}" class="d-flex align-items-center gap-2">
                         @if ($selectedStatus)<input type="hidden" name="status" value="{{ $selectedStatus }}">@endif
+                        <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px" onchange="this.form.submit()"><option value="">All properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach</select>
                         <label for="invoice-per-page" class="text-muted fs-7">Per page</label>
                         <select id="invoice-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">
                             @foreach ([10, 25, 50] as $option)<option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>@endforeach
@@ -56,6 +57,7 @@
                         <tr>
                             <th class="ps-7">{{ __('default.invoice') }}</th>
                             <th>{{ __('default.type') }}</th>
+                            <th>{{ __('default.property') }}</th>
                             <th>{{ __('default.unit') }}</th>
                             <th>{{ __('default.tenant') }}/{{ __('default.property_owner') }}</th>
                             <th>{{ __('default.amount') }}</th>
@@ -74,6 +76,7 @@
                             <tr>
                                 <td class="ps-7"><div class="fw-bold text-gray-900">{{ $invoice->invoice_no }}</div><div class="text-muted">{{ $invoice->issued_at?->format('Y-m-d') }}</div></td>
                                 <td><span class="badge badge-light-primary">{{ $charge?->chargeType?->name ?? '—' }}</span></td>
+                                <td>{{ $invoice->unit?->property?->name ?? '—' }}</td>
                                 <td class="fw-bold">{{ $invoice->unit?->code ?? '—' }}</td>
                                 <td>{{ $invoice->user?->name ?? '—' }}</td>
                                 <td class="fw-bold">{{ $currency }}{{ number_format($invoice->amount, 2) }}</td>
@@ -112,7 +115,7 @@
                                 </div></div>
                             </div>
                         @empty
-                            <tr><td colspan="8" class="text-center text-muted py-12">No invoices found.</td></tr>
+                            <tr><td colspan="9" class="text-center text-muted py-12">No invoices found.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

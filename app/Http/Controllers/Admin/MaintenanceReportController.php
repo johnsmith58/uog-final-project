@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\ResolvesReportDateRange;
 use App\Models\MaintenanceRequest;
 use App\Models\Role;
-use Carbon\Carbon;
 
 class MaintenanceReportController extends Controller
 {
@@ -17,11 +16,12 @@ class MaintenanceReportController extends Controller
     public function index()
     {
         [$startDate, $endDate] = $this->reportDateRange();
+        [$reportProperties, $selectedPropertyId] = $this->reportPropertyContext();
 
-        $requests = MaintenanceRequest::query()
+        $requestsQuery = MaintenanceRequest::query()
             ->with(['requestUser.roles', 'assignedUser', 'unit', 'maintenanceRequestCategory'])
-            ->whereBetween('request_date', [$startDate, $endDate])
-            ->get();
+            ->whereBetween('request_date', [$startDate, $endDate]);
+        $requests = $this->filterByUnitProperty($requestsQuery, $selectedPropertyId)->get();
         $openStatuses = [
             MaintenanceRequestStatusEnum::PENDING,
             MaintenanceRequestStatusEnum::ASSIGNED,
@@ -50,9 +50,10 @@ class MaintenanceReportController extends Controller
                 'completed' => $requests->filter(fn (MaintenanceRequest $request) => $request->completed_date?->isSameMonth($trendMonth))->count(),
             ];
         });
-        $requestLog = MaintenanceRequest::query()
+        $requestLogQuery = MaintenanceRequest::query()
             ->with(['requestUser.roles', 'assignedUser', 'unit', 'maintenanceRequestCategory'])
-            ->whereBetween('request_date', [$startDate, $endDate])
+            ->whereBetween('request_date', [$startDate, $endDate]);
+        $requestLog = $this->filterByUnitProperty($requestLogQuery, $selectedPropertyId)
             ->latest('request_date')
             ->paginate(15)
             ->withQueryString();
@@ -67,6 +68,8 @@ class MaintenanceReportController extends Controller
             'submittedBy',
             'monthlyTrend',
             'requestLog',
+            'reportProperties',
+            'selectedPropertyId',
         ));
     }
 }

@@ -56,7 +56,8 @@
 
                 <!--menus-sidebar-->
                 @foreach ($sidebarMenus as $k1)
-                    @if ($k1['title'] != null)
+                    @php($visibleSectionMenus = collect($k1['menus'])->filter(fn ($menu) => userHasPermission($menu['permissions']) && (!isset($menu['roles']) || $sidebarUser?->hasAnyRole($menu['roles']))))
+                    @if ($k1['title'] != null && $visibleSectionMenus->isNotEmpty())
                         <div class="menu-item">
                             <div class="menu-content pt-8 pb-2">
                                 <span
@@ -64,7 +65,7 @@
                             </div>
                         </div>
                     @endif
-                    @foreach ($k1['menus'] as $k2)
+                    @foreach ($visibleSectionMenus as $k2)
                         @if (userHasPermission($k2['permissions']))
                             @if (count($k2['menus']) == 0)
                                 <div class="menu-item {{ active($k2['tags'], 'here show') }}">

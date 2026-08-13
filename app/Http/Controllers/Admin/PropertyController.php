@@ -56,16 +56,7 @@ class PropertyController extends Controller
                 "title" => __('default.created_at'),
                 "is_sort" => true,
                 "column" => "created_at"
-            ],
-            [
-                "title" => __('default.status'),
-                "is_sort" => false
-            ],
-            [
-                "title" => __('default.activate'),
-                "is_sort" => false,
-                "column" => "is_active"
-            ],
+            ]
         ];
     }
 

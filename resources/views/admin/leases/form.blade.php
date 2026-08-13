@@ -6,6 +6,9 @@
             </div>
             <div class="card-body">
                 <div class="row">
+                    <x-form.input-select :is-plain-text="false" :input-title="__('default.property')" inputName="property_id"
+                        className="col-6" optionKey="name" :options="$properties" :input-value="isset($data) ? $data->unit?->property_id : null" />
+
                     <x-form.input-select :is-plain-text="false" :input-title="__('default.tenant')" inputName="user_id"
                         className="col-6" optionKey="name" :options="$tenants" :input-value="isset($data) ? $data->user_id : null" />
 

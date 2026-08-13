@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class UnitOwner extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'property_id',

@@ -15,17 +15,18 @@
 
     <div class="container">
         <div class="row g-4 mb-7">
-            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.financial.index') }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-currency-dollar text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Financial</h5><span class="text-muted fs-7">Revenue, invoices & payments</span></div></a></div>
-            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.occupancy.index') }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-house text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Occupancy</h5><span class="text-muted fs-7">Unit & building occupancy rates</span></div></a></div>
+            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.financial.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-currency-dollar text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Financial</h5><span class="text-muted fs-7">Revenue, invoices & payments</span></div></a></div>
+            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.occupancy.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-house text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Occupancy</h5><span class="text-muted fs-7">Unit & building occupancy rates</span></div></a></div>
             <div class="col-md-6 col-xl-2"><div class="card h-100 bg-primary text-white"><div class="card-body"><i class="bi bi-file-earmark-text fs-3"></i><h5 class="mt-3">Lease</h5><span class="fs-7">Lease status & expiry pipeline</span></div></div></div>
-            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.maintenance.index') }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-tools text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Maintenance</h5><span class="text-muted fs-7">Requests by status & category</span></div></a></div>
-            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.tenants.index') }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-people text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Tenants</h5><span class="text-muted fs-7">Tenant demographics & rent</span></div></a></div>
-            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.owner-portfolio.index') }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-building text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Owner Portfolio</h5><span class="text-muted fs-7">Owner-wise unit & revenue data</span></div></a></div>
+            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.maintenance.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-tools text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Maintenance</h5><span class="text-muted fs-7">Requests by status & category</span></div></a></div>
+            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.tenants.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-people text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Tenants</h5><span class="text-muted fs-7">Tenant demographics & rent</span></div></a></div>
+            <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.owner-portfolio.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-building text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Owner Portfolio</h5><span class="text-muted fs-7">Owner-wise unit & revenue data</span></div></a></div>
         </div>
 
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-6 gap-3">
             <h3 class="mb-0">{{ __('default.lease_report') }}</h3>
-            <form method="GET" action="{{ route('admin.reports.lease.index') }}" class="d-flex gap-2">
+            <form method="GET" action="{{ route('admin.reports.lease.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="d-flex flex-wrap gap-2">
+                @include('admin.reports.property-filter')
                 <input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}" class="form-control form-control-solid"><input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" class="form-control form-control-solid">
                 <button class="btn btn-light-primary"><i class="bi bi-arrow-clockwise"></i>{{ __('default.refresh') }}</button>
             </form>

@@ -35,7 +35,13 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-5">
-            <span class="text-muted">{{ $chargeTypes->total() }} charge type templates configured</span>
+            <form method="GET" class="d-flex align-items-center gap-2">
+                <select name="property_id" class="form-select form-select-solid min-w-200px" onchange="this.form.submit()">
+                    <option value="">All properties</option>
+                    @foreach ($properties as $property)<option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>@endforeach
+                </select>
+                <span class="text-muted text-nowrap">{{ $chargeTypes->total() }} configured</span>
+            </form>
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-charge-type-modal"><i
                     class="bi bi-plus-lg"></i>{{ __('default.add_charge_type') }}</button>
         </div>
@@ -47,7 +53,7 @@
                                 class="bi bi-cash-stack text-primary fs-2"></i></span></div>
                     <div class="flex-grow-1">
                         <div class="d-flex align-items-center flex-wrap gap-2">
-                            <h4 class="mb-0">{{ $chargeType->name }}</h4><span
+                            <h4 class="mb-0">{{ $chargeType->name }}</h4><span class="badge badge-light-info">{{ $chargeType->property?->name ?? 'All properties' }}</span><span
                                 class="badge badge-light-primary">{{ $chargeType->category }}</span>@if (!$chargeType->is_active)<span
                                 class="badge badge-light-secondary">Inactive</span>@endif
                         </div>
@@ -80,6 +86,10 @@
                 </div>
                 <div class="modal-body">
                     <div class="row g-4">
+                        <div class="col-12"><label class="form-label required">{{ __('default.property') }}</label><select
+                                class="form-select form-select-solid" name="property_id" required><option value="">Select property</option>@foreach ($properties as $property)
+                                <option value="{{ $property->id }}" @selected(old('property_id') === $property->id)>{{ $property->name }}</option>@endforeach
+                            </select></div>
                         <div class="col-12"><label class="form-label required">{{ __('default.charge_name') }}</label><input
                                 class="form-control form-control-solid" name="name" value="{{ old('name') }}"
                                 placeholder="e.g. Monthly Parking Fee" required></div>

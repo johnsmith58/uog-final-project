@@ -123,7 +123,17 @@ class TenantDashboardController extends Controller
 
     public function contactSupport()
     {
-        return view('tenant.contact-support');
+        $tenant = auth()->user();
+        $lease = Lease::query()
+            ->where('user_id', $tenant->id)
+            ->where('lease_status', LeaseStatusEnum::ACTIVE)
+            ->with('unit.property')
+            ->latest('start_date')
+            ->first();
+        $unit = $lease?->unit;
+        $property = $unit?->property;
+
+        return view('tenant.contact-support', compact('tenant', 'lease', 'unit', 'property'));
     }
 
     public function notifications()

@@ -6,6 +6,7 @@ use App\Enums\MaintenanceRequestStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateMaintenanceRequestRequest;
 use App\Models\MaintenanceRequest;
+use App\Models\Property;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +18,9 @@ class MaintenanceRequestController extends Controller
         $selectedStatus = request('status');
         $perPage = (int) request('per_page', 12);
         $perPage = in_array($perPage, [12, 24, 48], true) ? $perPage : 12;
-        $baseQuery = MaintenanceRequest::query()->with(['requestUser', 'assignedUser', 'unit', 'maintenanceRequestCategory']);
+        $selectedPropertyId = request('property_id');
+        $baseQuery = MaintenanceRequest::query()->with(['requestUser', 'assignedUser', 'unit.property', 'maintenanceRequestCategory'])
+            ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)));
         $requests = (clone $baseQuery)
             ->when($selectedStatus, fn ($query) => $query->where('status', $selectedStatus))
             ->latest('request_date')
@@ -26,15 +29,17 @@ class MaintenanceRequestController extends Controller
 
         $counts = collect(MaintenanceRequestStatusEnum::cases())
             ->mapWithKeys(fn (MaintenanceRequestStatusEnum $status) => [
-                $status->value => MaintenanceRequest::query()->where('status', $status)->count(),
+                $status->value => (clone $baseQuery)->where('status', $status)->count(),
             ]);
 
         $staffMembers = User::query()
             ->whereHas('roles', fn ($query) => $query->whereNotIn('name', [Role::$tenant, Role::$propertyOwner]))
+            ->when(auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]), fn ($query) => $query->whereHas('assignedProperties', fn ($propertyQuery) => $propertyQuery->whereIn('properties.id', auth()->user()->assignedProperties()->pluck('properties.id'))))
             ->orderBy('name')
             ->get(['id', 'name', 'staff_id']);
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
 
-        return view('admin.maintenance-requests.index', compact('requests', 'counts', 'staffMembers', 'selectedStatus', 'perPage'));
+        return view('admin.maintenance-requests.index', compact('requests', 'counts', 'staffMembers', 'properties', 'selectedStatus', 'selectedPropertyId', 'perPage'));
     }
 
     public function update(UpdateMaintenanceRequestRequest $request, MaintenanceRequest $maintenanceRequest)

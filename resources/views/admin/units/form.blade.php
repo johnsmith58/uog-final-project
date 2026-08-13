@@ -8,11 +8,27 @@
             </div>
             <div class="card-body">
                 <div class="row">
-                    <x-form.input-select :is-plain-text="false" :input-title="__('default.property')" inputName="property_id" className="col-6"
-                        :options="$properties" :input-value="isset($data) ? $data->property_id : null" />
+                    <div class="col-6 mb-5">
+                        <label class="form-label required" for="unit-property">{{ __('default.property') }}</label>
+                        <select name="property_id" id="unit-property" class="form-select form-select-solid" required>
+                            <option value="">Select property</option>
+                            @foreach ($properties as $property)
+                                <option value="{{ $property['id'] }}" @selected(old('property_id', isset($data) ? $data->property_id : null) === $property['id'])>{{ $property['name'] }}</option>
+                            @endforeach
+                        </select>
+                    </div>
 
-                    <x-form.input-select :is-plain-text="false" :input-title="__('default.building')" inputName="building_id" className="col-6"
-                        :options="$buildings" :input-value="isset($data) ? $data->building_id : null" />
+                    <div class="col-6 mb-5">
+                        <label class="form-label required" for="unit-building">{{ __('default.building') }}</label>
+                        <select name="building_id" id="unit-building" class="form-select form-select-solid" required disabled>
+                            <option value="">Select building</option>
+                            @foreach ($buildings as $building)
+                                <option value="{{ $building['id'] }}" data-property-id="{{ $building['property_id'] }}" @selected(old('building_id', isset($data) ? $data->building_id : null) === $building['id'])>
+                                    {{ $building['name'] }} ({{ $building['code'] }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
 
                     <x-form.input-select :is-plain-text="true" :input-title="__('default.unit_type')" inputName="unit_type" className="col-6"
                         :options="$unitTypes" :input-value="isset($data) ? $data->unit_type->value : null" />
@@ -33,3 +49,21 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const property = document.getElementById('unit-property');
+    const building = document.getElementById('unit-building');
+    const refreshBuildings = () => {
+        Array.from(building.options).slice(1).forEach(option => {
+            option.hidden = !property.value || option.dataset.propertyId !== property.value;
+        });
+        if (building.selectedOptions[0]?.hidden) building.value = '';
+        building.disabled = !property.value;
+    };
+    property.addEventListener('change', refreshBuildings);
+    refreshBuildings();
+});
+</script>
+@endpush

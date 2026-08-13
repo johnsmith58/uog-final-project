@@ -16,8 +16,9 @@ class OccupancyReportController extends Controller
     public function index()
     {
         [$startDate, $endDate] = $this->reportDateRange();
+        [$reportProperties, $selectedPropertyId] = $this->reportPropertyContext();
         $month = $endDate;
-        $units = Unit::query()->with(['building.property', 'leases'])->get();
+        $units = Unit::query()->with(['building.property', 'leases'])->when($selectedPropertyId, fn ($query) => $query->where('property_id', $selectedPropertyId))->get();
         $totalUnits = $units->count();
         $occupied = $units->where('unit_status', UnitStatusEnum::Occupied)->count();
         $available = $units->where('unit_status', UnitStatusEnum::Available)->count();
@@ -79,6 +80,8 @@ class OccupancyReportController extends Controller
             'occupancyTrend',
             'unitTypeData',
             'buildings',
+            'reportProperties',
+            'selectedPropertyId',
         ));
     }
 }

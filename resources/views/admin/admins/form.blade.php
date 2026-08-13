@@ -143,6 +143,19 @@
                 </div>
             </div>
         </div>
+        <div class="card mt-3 d-none" id="assigned-properties-card">
+            <div class="card-header"><h3 class="card-title">Assigned Properties</h3></div>
+            <div class="card-body">
+                <label class="form-label">Properties this staff member can access</label>
+                <select class="form-select form-select-solid" name="property_ids[]" multiple size="8">
+                    @php($selectedProperties = old('property_ids', isset($data) ? $data->assignedProperties->pluck('id')->all() : []))
+                    @foreach($properties as $property)
+                        <option value="{{ $property->id }}" @selected(in_array($property->id, $selectedProperties, true))>{{ $property->name }}</option>
+                    @endforeach
+                </select>
+                <div class="text-muted fs-7 mt-3">Hold Ctrl (Windows) or Command (Mac) to select multiple properties.</div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -153,10 +166,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const accountCard = document.getElementById('system-account-card');
     const accountInputs = accountCard.querySelectorAll('input');
     const isCreate = @json(($formMode ?? 'create') === 'create');
+    const propertyRoles = @json($roles->where('name', '!=', \App\Models\Role::$systemAdmin)->pluck('name')->values());
+    const propertiesCard = document.getElementById('assigned-properties-card');
 
     function updateSystemAccountVisibility() {
         const selectedRole = document.querySelector('input[name="role_id"]:checked');
         const canLogin = selectedRole && loginRoles.includes(selectedRole.dataset.roleName);
+        const needsProperties = selectedRole && propertyRoles.includes(selectedRole.dataset.roleName);
 
         accountCard.classList.toggle('d-none', !canLogin);
         accountInputs.forEach(function (input) {
@@ -167,6 +183,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const password = accountCard.querySelector('input[name="password"]');
         if (username) username.required = Boolean(canLogin);
         if (password) password.required = Boolean(canLogin && isCreate);
+        propertiesCard.classList.toggle('d-none', !needsProperties);
+        propertiesCard.querySelectorAll('select').forEach(input => input.disabled = !needsProperties);
     }
 
     document.querySelectorAll('input[name="role_id"]').forEach(function (input) {

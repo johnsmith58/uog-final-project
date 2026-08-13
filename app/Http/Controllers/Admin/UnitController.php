@@ -41,9 +41,11 @@ class UnitController extends Controller
     {
         $lists = $this->repository->getAllByRequest($request);
         $tbHeaders = $this->getListHeaders();
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
 
         $units = Unit::whereDoesntHave('unitOwners')->get()->toArray();
         $propertyOwners = User::role(Role::$propertyOwner)
+            ->when(auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]), fn ($query) => $query->forProperties(auth()->user()->assignedProperties()->pluck('properties.id')))
             ->orderBy('name')
             ->get(['id', 'name', 'staff_id'])
             ->map(fn (User $user) => [
@@ -56,7 +58,7 @@ class UnitController extends Controller
             'lists',
             'tbHeaders',
             'units',
-            'propertyOwners',
+            'propertyOwners', 'properties',
         ]));
     }
 
@@ -108,8 +110,8 @@ class UnitController extends Controller
 
     public function create()
     {
-        $properties = Property::all()->toArray();
-        $buildings = Building::all()->toArray();
+        $properties = Property::query()->orderBy('name')->get()->toArray();
+        $buildings = Building::query()->orderBy('name')->get()->toArray();
         $unitTypes = UnitTypeEnum::values();
         $unitStatus = UnitStatusEnum::values();
 
@@ -146,11 +148,13 @@ class UnitController extends Controller
 
     public function roomOwners()
     {
-        $units = Unit::query()->whereDoesntHave('unitOwners')->orderBy('code')->get(['id', 'code'])->toArray();
-        $propertyOwners = User::role(Role::$propertyOwner)->orderBy('name')->get(['id', 'name', 'staff_id'])->map(fn (User $user) => ['id' => $user->id, 'name' => $user->name.' ('.$user->staff_id.')'])->all();
-        $registeredOwners = User::role(Role::$propertyOwner)->whereHas('unitOwners')->with('unitOwners.unit')->orderBy('name')->paginate(15)->withQueryString();
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
+        $buildings = Building::query()->orderBy('name')->get(['id', 'property_id', 'name', 'code']);
+        $units = Unit::query()->withCount('unitOwners')->orderBy('code')->get(['id', 'property_id', 'building_id', 'code']);
+        $propertyOwners = User::role(Role::$propertyOwner)->when(auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]), fn ($query) => $query->forProperties(auth()->user()->assignedProperties()->pluck('properties.id')))->orderBy('name')->get(['id', 'name', 'staff_id'])->map(fn (User $user) => ['id' => $user->id, 'name' => $user->name.' ('.$user->staff_id.')'])->all();
+        $registeredOwners = User::role(Role::$propertyOwner)->whereHas('unitOwners')->with(['unitOwners.property', 'unitOwners.building', 'unitOwners.unit'])->orderBy('name')->paginate(15)->withQueryString();
 
-        return view('admin.room-owners.index', compact('units', 'propertyOwners', 'registeredOwners'));
+        return view('admin.room-owners.index', compact('properties', 'buildings', 'units', 'propertyOwners', 'registeredOwners'));
     }
 
     public function show(Unit $unit)
@@ -160,8 +164,8 @@ class UnitController extends Controller
 
     public function edit(Unit $unit)
     {
-        $properties = Property::all()->toArray();
-        $buildings = Building::all()->toArray();
+        $properties = Property::query()->orderBy('name')->get()->toArray();
+        $buildings = Building::query()->orderBy('name')->get()->toArray();
         $unitTypes = UnitTypeEnum::values();
         $unitStatus = UnitStatusEnum::values();
 

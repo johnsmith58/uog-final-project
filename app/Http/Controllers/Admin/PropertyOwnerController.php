@@ -3,16 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ChargeStatusEnum;
-use App\Models\Payment;
 use App\Enums\EmploymentStatusEnum;
-use Exception;
-use App\Enums\MaintenanceRequestPriorityEnum;
-use App\Models\MaintenanceRequestCategory;
-use App\Models\Unit;
-use App\Models\MaintenanceRequest;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
-use App\Enums\MaintenanceFeeStatusEnum;
+use App\Enums\MaintenanceRequestPriorityEnum;
+use App\Enums\PaymentStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\SessionFlashTrait;
 use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
@@ -21,25 +16,33 @@ use App\Http\Requests\Admin\AdminRequest;
 use App\Http\Requests\Admin\ListParamRequest;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
 use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
-use App\Models\Admin;
+use App\Http\Services\Admin\PaymentVerificationService;
 use App\Models\Department;
+use App\Models\Invoice;
 use App\Models\Lease;
+use App\Models\MaintenanceRequest;
+use App\Models\MaintenanceRequestCategory;
+use App\Models\Payment;
 use App\Models\Position;
 use App\Models\Property;
 use App\Models\Role;
+use App\Models\Unit;
 use App\Models\UnitOwner;
 use App\Models\User;
-use App\Http\Services\Admin\PaymentVerificationService;
+use Exception;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
 
 class PropertyOwnerController extends Controller
 {
-    private $repository, $service;
+    private $repository;
+
+    private $service;
 
     protected $model = User::class;
+
     use SessionFlashTrait;
 
     public function __construct(AdminRepositoryInterface $repository, AdminServiceInterface $service)
@@ -47,55 +50,63 @@ class PropertyOwnerController extends Controller
         $this->repository = $repository;
         $this->service = $service;
 
-        $this->middleware('can:create_admin')->only(['store', 'create']);
-        $this->middleware('can:update_admin')->only(['edit', 'update']);
-        $this->middleware('can:del_admin', ['only' => 'destroy']);
-        $this->middleware('can:view_admin')->only(['index', 'show']);
+        $this->middleware('can:create_property_owner')->only(['store', 'create']);
+        $this->middleware('can:update_property_owner')->only(['edit', 'update']);
+        $this->middleware('can:delete_property_owner')->only('destroy');
+        $this->middleware('can:view_property_owner')->only(['index', 'show']);
     }
 
     public function index(ListParamRequest $request)
     {
+        $this->scopeOwnerRepository();
         $lists = $this->repository->getAllByRequest($request);
         $tbHeaders = $this->getListHeaders();
-        return view('admin.property-owners.index', compact(['lists', 'tbHeaders']));
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
+
+        return view('admin.property-owners.index', compact(['lists', 'tbHeaders', 'properties']));
     }
 
     private function getListHeaders(): array
     {
         return [
             [
-                "title" => __('default.id'),
-                "is_sort" => true,
-                "column" => "staff_id"
+                'title' => __('default.id'),
+                'is_sort' => true,
+                'column' => 'staff_id',
             ],
             [
-                "title" => __('default.name'),
-                "is_sort" => true,
-                "column" => "name"
+                'title' => __('default.name'),
+                'is_sort' => true,
+                'column' => 'name',
             ],
             [
-                "title" => __('default.email'),
-                "is_sort" => true,
-                "column" => "email"
+                'title' => __('default.email'),
+                'is_sort' => true,
+                'column' => 'email',
             ],
             [
-                "title" => __('default.role'),
-                "is_sort" => false
+                'title' => __('default.property'),
+                'is_sort' => true,
+                'column' => 'assignedProperty.name',
             ],
             [
-                "title" => __('default.created_at'),
-                "is_sort" => true,
-                "column" => "created_at"
+                'title' => __('default.role'),
+                'is_sort' => false,
             ],
             [
-                "title" => __('default.status'),
-                "is_sort" => false
+                'title' => __('default.created_at'),
+                'is_sort' => true,
+                'column' => 'created_at',
             ],
             [
-                "title" => __('default.activate'),
-                "is_sort" => false,
-                "permission" => "activate_admin"
-            ]
+                'title' => __('default.status'),
+                'is_sort' => false,
+            ],
+            [
+                'title' => __('default.activate'),
+                'is_sort' => false,
+                'permission' => 'activate_admin',
+            ],
         ];
     }
 
@@ -108,6 +119,7 @@ class PropertyOwnerController extends Controller
         $departments = Department::all()->toArray();
         $employeeStatus = EmploymentStatusEnum::values();
         $employeeTypes = EmploymentTypeEnum::values();
+        $properties = Property::query()->orderBy('name')->get(['id', 'name'])->toArray();
 
         return view('admin.property-owners.create', compact([
             'roles',
@@ -115,7 +127,8 @@ class PropertyOwnerController extends Controller
             'positions',
             'departments',
             'employeeStatus',
-            'employeeTypes'
+            'employeeTypes',
+            'properties',
         ]));
     }
 
@@ -123,7 +136,7 @@ class PropertyOwnerController extends Controller
     {
         return Role::whereNotIn('name', [
             Role::$tenant,
-            Role::$propertyOwner
+            Role::$propertyOwner,
         ])->get();
     }
 
@@ -133,12 +146,12 @@ class PropertyOwnerController extends Controller
 
         Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Property Owner']));
 
-        return redirect()->route("admin.property-owners.show", $role->id);
+        return redirect()->route('admin.property-owners.show', $role->id);
     }
 
     public function show(string $id)
     {
-        $admin = User::with(['charges'])->findOrFail($id);
+        $admin = $this->ownerQuery()->with(['charges'])->findOrFail($id);
 
         $unitOwners = UnitOwner::with([
             'property',
@@ -148,14 +161,14 @@ class PropertyOwnerController extends Controller
         ])
             ->where('user_id', $id)
             ->get()
-            ->sortBy(fn($item) => $item->property->code)
+            ->sortBy(fn ($item) => $item->property->code)
             ->groupBy('property_id')
             ->map(function ($propertyGroup) {
                 return $propertyGroup
-                    ->sortBy(fn($item) => $item->building->code)
+                    ->sortBy(fn ($item) => $item->building->code)
                     ->groupBy('building_id')
                     ->map(function ($buildingGroup) {
-                        return $buildingGroup->sortBy(fn($item) => $item->unit->floor);
+                        return $buildingGroup->sortBy(fn ($item) => $item->unit->floor);
                     });
             });
 
@@ -190,12 +203,12 @@ class PropertyOwnerController extends Controller
         $chargeStats = [
             'total' => $chargeSummary->count(),
             'pending' => $chargeSummary->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->count(),
-            'under_review' => $chargeSummary->filter(fn ($charge) => $charge->payments->contains('status', \App\Enums\PaymentStatusEnum::PENDING))->count(),
+            'under_review' => $chargeSummary->filter(fn ($charge) => $charge->payments->contains('status', PaymentStatusEnum::PENDING))->count(),
             'amount_due' => $chargeSummary->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->sum('balance_amount'),
         ];
         $payableCharges = $admin->charges()->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->orderBy('due_date')->get();
         $paymentHistory = Payment::query()->where('user_id', $id)->with(['charge.unit', 'evidences', 'invoice'])->latest('paid_at')->paginate(10, ['*'], 'payments_page')->withQueryString();
-        $rentInvoices = \App\Models\Invoice::query()->where('user_id', $id)->with(['unit', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
+        $rentInvoices = Invoice::query()->where('user_id', $id)->with(['unit', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
 
         $maintenanceRequestCategories = MaintenanceRequestCategory::all()->toArray();
         $priorities = MaintenanceRequestPriorityEnum::values();
@@ -219,13 +232,13 @@ class PropertyOwnerController extends Controller
             'paymentHistory',
             'rentInvoices',
             'maintenanceRequestCategories',
-            'priorities'
+            'priorities',
         ]));
     }
 
     public function edit(string $id)
     {
-        $admin = User::find($id);
+        $admin = $this->ownerQuery()->findOrFail($id);
         $roles = $this->getAllRoles();
         $genders = GenderEnum::values();
 
@@ -233,6 +246,7 @@ class PropertyOwnerController extends Controller
         $departments = Department::all()->toArray();
         $employeeStatus = EmploymentStatusEnum::values();
         $employeeTypes = EmploymentTypeEnum::values();
+        $properties = Property::query()->orderBy('name')->get(['id', 'name'])->toArray();
 
         return view('admin.property-owners.edit', compact([
             'admin',
@@ -241,23 +255,24 @@ class PropertyOwnerController extends Controller
             'positions',
             'departments',
             'employeeStatus',
-            'employeeTypes'
+            'employeeTypes',
+            'properties',
         ]));
     }
 
     public function update(AdminRequest $request, string $id)
     {
-        $admin = User::find($id);
+        $admin = $this->ownerQuery()->findOrFail($id);
         $admin = $this->service->update($admin, $request->validated());
 
         Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Property Owner']));
 
-        return redirect()->route("admin.property-owners.show", $admin->id);
+        return redirect()->route('admin.property-owners.show', $admin->id);
     }
 
     public function destroy(string $id)
     {
-        $admin = User::find($id);
+        $admin = $this->ownerQuery()->findOrFail($id);
         $this->service->destroy($admin);
 
         Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Property Owner']));
@@ -276,13 +291,26 @@ class PropertyOwnerController extends Controller
 
             return response()->json([
                 'status' => true,
-                'message' => __('dashboard.create_success', ['attribute' => 'Maintenance Request'])
+                'message' => __('dashboard.create_success', ['attribute' => 'Maintenance Request']),
             ]);
         } catch (Exception $e) {
             return response()->json([
                 'status' => false,
-                'message' => $e->getMessage()
+                'message' => $e->getMessage(),
             ], 500);
+        }
+    }
+
+    private function ownerQuery()
+    {
+        return User::role(Role::$propertyOwner)
+            ->when(auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]), fn ($query) => $query->whereIn('assigned_property_id', auth()->user()->assignedProperties()->pluck('properties.id')));
+    }
+
+    private function scopeOwnerRepository(): void
+    {
+        if (auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager])) {
+            $this->repository->query()->whereIn('assigned_property_id', auth()->user()->assignedProperties()->pluck('properties.id'));
         }
     }
 
@@ -314,7 +342,7 @@ class PropertyOwnerController extends Controller
                 'charge_id' => $charge->id, 'user_id' => $propertyOwnerId,
                 'amount' => $charge->balance_amount, 'payment_method_type' => $request->payment_method_type,
                 'reference_no' => $request->reference_no, 'paid_at' => $request->paid_at,
-                'status' => \App\Enums\PaymentStatusEnum::PENDING, 'remark' => $request->remark,
+                'status' => PaymentStatusEnum::PENDING, 'remark' => $request->remark,
             ]);
             $payment->evidences()->create(['file_path' => $path, 'original_name' => $file->getClientOriginalName(), 'file_size' => $file->getSize(), 'remark' => $request->remark]);
         });

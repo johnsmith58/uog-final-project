@@ -2,12 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\UnitOwner;
-use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -19,7 +16,7 @@ class DatabaseSeeder extends Seeder
         $source = public_path('sample');
         $destination = storage_path('app/public');
 
-        if (!File::exists($source)) {
+        if (! File::exists($source)) {
             return;
         }
 
@@ -33,6 +30,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
 
             PropertySeeder::class,
+            StaffPropertySeeder::class,
             BuildingSeeder::class,
             UnitSeeder::class,
 

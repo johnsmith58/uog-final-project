@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use App\Enums\MaintenanceRequestStatusEnum;
 use App\Enums\MaintenanceRequestPriorityEnum;
+use App\Enums\MaintenanceRequestStatusEnum;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MaintenanceRequest extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'request_user_id',
@@ -27,7 +27,7 @@ class MaintenanceRequest extends BaseModel
         'photo_path',
         'preferred_schedule',
         'created_by',
-        'updated_by'
+        'updated_by',
     ];
 
     protected function casts(): array
@@ -40,7 +40,6 @@ class MaintenanceRequest extends BaseModel
             'status' => MaintenanceRequestStatusEnum::class,
         ];
     }
-
 
     public function requestUser()
     {

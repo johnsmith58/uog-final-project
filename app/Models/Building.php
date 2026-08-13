@@ -2,20 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Building extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'property_id',
         'code',
         'name',
         'total_floor',
-        'units_per_floor'
+        'units_per_floor',
     ];
 
     public function property()

@@ -24,6 +24,9 @@
                     <x-form.input-text :input-title="__('default.identity_card_number')" inputName="identification_number" className="col-6"
                         inputType="text" :input-value="isset($data) ? $data->identification_number : null" />
 
+                    <x-form.input-select :is-plain-text="false" :input-title="__('default.property')" inputName="assigned_property_id" className="col-12"
+                        optionKey="name" :options="$properties" :input-value="isset($data) ? $data->assigned_property_id : null" />
+
                 </div>
             </div>
         </div>

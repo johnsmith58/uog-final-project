@@ -34,6 +34,7 @@ class LeaseRepository extends BaseWebRepository implements LeaseRepositoryInterf
 
         $query->when($request->filled('lease_status'), fn (Builder $query) => $query->where('lease_status', $request->lease_status))
             ->when($request->filled('tenant_id'), fn (Builder $query) => $query->where('user_id', $request->tenant_id))
+            ->when($request->filled('property_id'), fn (Builder $query) => $query->whereHas('unit', fn (Builder $unitQuery) => $unitQuery->where('property_id', $request->property_id)))
             ->when($request->filled('unit_id'), fn (Builder $query) => $query->where('unit_id', $request->unit_id));
 
         return $query;

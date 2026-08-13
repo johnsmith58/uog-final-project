@@ -7,8 +7,8 @@
 
         <div class="row">
             <div class="col-9">
-                <x-detail-view :model="$admin" :form-title="__('default.tenant_detail')" edit-route="admin.property-owners.edit" :id="$admin->id"
-                    :permission="'admin'">
+                <x-detail-view :model="$admin" :form-title="__('default.tenant_detail')" edit-route="admin.tenants.edit" :id="$admin->id"
+                    :permission="'tenant'">
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
                     </div>
@@ -19,6 +19,7 @@
                     <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
                     <x-label-text :title="__('default.nationality')" :value="$admin->nationality" />
                     <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
+                    <x-label-text :title="__('default.property')" :value="$admin->assignedProperty?->name" />
 
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.contact_information') }}</label>

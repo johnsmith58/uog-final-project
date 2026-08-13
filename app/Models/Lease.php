@@ -3,18 +3,13 @@
 namespace App\Models;
 
 use App\Enums\LeaseStatusEnum;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\Building;
-use App\Models\Property;
-use App\Enums\UnitStatusEnum;
-use App\Enums\UnitTypeEnum;
-use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Lease extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'user_id',
@@ -24,8 +19,9 @@ class Lease extends BaseModel
         'end_date',
         'montly_rent_fee',
         'security_deposit_fee',
-        'remark'
+        'remark',
     ];
+
     /**
      * Get the attributes that should be cast.
      *

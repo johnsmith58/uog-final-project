@@ -43,12 +43,12 @@
                             @endif
 
                             @if ($disableAddNew)
-                                {{-- @can("create_$permission") --}}
+                                @can("create_$permission")
                                 <div class="d-flex justify-content-end" data-kt-customer-table-toolbar="base">
                                     <a href="{{ route("$routeName.create", $createParam) }}"
                                         class="btn-sm btn btn-light-primary"><i class="fa fa-plus"></i> {{ __('default.add_new') }} </a>
                                 </div>
-                                {{-- @endcan --}}
+                                @endcan
                             @endif
                         </div>
                     </div>

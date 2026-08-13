@@ -55,7 +55,7 @@ Route::get('tenant/notifications', [TenantDashboardController::class, 'notificat
 Route::post('tenant/notifications/read', [TenantDashboardController::class, 'markNotificationsRead'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.notifications.read');
 
 Route::group([
-    'middleware' => ['auth', 'locale', 'portal.role:system_admin'],
+    'middleware' => ['auth', 'locale', 'portal.role:system_admin', 'assigned.properties'],
     'as' => 'admin.',
 ], function () {
 
@@ -80,36 +80,52 @@ Route::group([
     Route::resource('roles', RoleController::class);
     Route::patch('roles/{role}/permissions/{permission}', [RoleController::class, 'togglePermission'])->middleware('can:update_role')->name('roles.permissions.toggle');
 
-    Route::resource('properties', PropertyController::class);
-    Route::resource('buildings', BuildingController::class);
-    Route::resource('units', UnitController::class);
-    Route::get('room-owners', [UnitController::class, 'roomOwners'])->name('room-owners.index');
-    Route::post('units/owners', [UnitController::class, 'storeOwner'])->name('units.owners.store');
-    Route::resource('leases', LeaseController::class);
-    Route::get('maintenance-requests', [MaintenanceRequestController::class, 'index'])->name('maintenance-requests.index');
-    Route::patch('maintenance-requests/{maintenanceRequest}', [MaintenanceRequestController::class, 'update'])->name('maintenance-requests.update');
-    Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
-    Route::get('payments', [PaymentController::class, 'index'])->name('payments.index');
-    Route::patch('payments', [PaymentController::class, 'update'])->name('payments.update');
-    Route::get('charge-types', [ChargeTypeController::class, 'index'])->name('charge-types.index');
-    Route::post('charge-types', [ChargeTypeController::class, 'store'])->name('charge-types.store');
-    Route::get('generated-charges', [GeneratedChargeController::class, 'index'])->name('generated-charges.index');
-    Route::post('generated-charges', [GeneratedChargeController::class, 'store'])->name('generated-charges.store');
-    Route::get('payment-review', [PaymentReviewController::class, 'index'])->name('payment-review.index');
-    Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
-    Route::get('notifications/create', [NotificationController::class, 'create'])->name('notifications.create');
-    Route::post('notifications', [NotificationController::class, 'store'])->name('notifications.store');
-    Route::get('reports/financial', [FinancialReportController::class, 'index'])->name('reports.financial.index');
-    Route::get('reports/occupancy', [OccupancyReportController::class, 'index'])->name('reports.occupancy.index');
-    Route::get('reports/lease', [LeaseReportController::class, 'index'])->name('reports.lease.index');
-    Route::get('reports/maintenance', [MaintenanceReportController::class, 'index'])->name('reports.maintenance.index');
-    Route::get('reports/tenants', [TenantReportController::class, 'index'])->name('reports.tenants.index');
-    Route::get('reports/owner-portfolio', [OwnerPortfolioReportController::class, 'index'])->name('reports.owner-portfolio.index');
+    Route::resource('properties', PropertyController::class)
+        ->middlewareFor(['index', 'show'], 'can:view_property')
+        ->middlewareFor(['create', 'store'], 'can:create_property')
+        ->middlewareFor(['edit', 'update'], 'can:update_property')
+        ->middlewareFor('destroy', 'can:delete_property');
+    Route::resource('buildings', BuildingController::class)
+        ->middlewareFor(['index', 'show'], 'can:view_building')
+        ->middlewareFor(['create', 'store'], 'can:create_building')
+        ->middlewareFor(['edit', 'update'], 'can:update_building')
+        ->middlewareFor('destroy', 'can:delete_building');
+    Route::resource('units', UnitController::class)
+        ->middlewareFor(['index', 'show'], 'can:view_unit')
+        ->middlewareFor(['create', 'store'], 'can:create_unit')
+        ->middlewareFor(['edit', 'update'], 'can:update_unit')
+        ->middlewareFor('destroy', 'can:delete_unit');
+    Route::get('room-owners', [UnitController::class, 'roomOwners'])->middleware('can:view_unit')->name('room-owners.index');
+    Route::post('units/owners', [UnitController::class, 'storeOwner'])->middleware('can:create_unit')->name('units.owners.store');
+    Route::resource('leases', LeaseController::class)
+        ->middlewareFor(['index', 'show'], 'can:view_lease')
+        ->middlewareFor(['create', 'store'], 'can:create_lease')
+        ->middlewareFor(['edit', 'update'], 'can:update_lease')
+        ->middlewareFor('destroy', 'can:delete_lease');
+    Route::get('maintenance-requests', [MaintenanceRequestController::class, 'index'])->middleware('can:view_maintenance_request')->name('maintenance-requests.index');
+    Route::patch('maintenance-requests/{maintenanceRequest}', [MaintenanceRequestController::class, 'update'])->middleware('can:update_maintenance_request')->name('maintenance-requests.update');
+    Route::get('invoices', [InvoiceController::class, 'index'])->middleware('can:view_invoice')->name('invoices.index');
+    Route::get('payments', [PaymentController::class, 'index'])->middleware('can:view_invoice')->name('payments.index');
+    Route::patch('payments', [PaymentController::class, 'update'])->middleware('can:update_invoice')->name('payments.update');
+    Route::get('charge-types', [ChargeTypeController::class, 'index'])->middleware('can:view_charge_type')->name('charge-types.index');
+    Route::post('charge-types', [ChargeTypeController::class, 'store'])->middleware('can:create_charge_type')->name('charge-types.store');
+    Route::get('generated-charges', [GeneratedChargeController::class, 'index'])->middleware('can:view_charge_type')->name('generated-charges.index');
+    Route::post('generated-charges', [GeneratedChargeController::class, 'store'])->middleware('can:create_charge_type')->name('generated-charges.store');
+    Route::get('payment-review', [PaymentReviewController::class, 'index'])->middleware('can:view_invoice')->name('payment-review.index');
+    Route::get('notifications', [NotificationController::class, 'index'])->middleware('can:view_notification')->name('notifications.index');
+    Route::get('notifications/create', [NotificationController::class, 'create'])->middleware('can:create_notification')->name('notifications.create');
+    Route::post('notifications', [NotificationController::class, 'store'])->middleware('can:create_notification')->name('notifications.store');
+    Route::get('reports/financial', [FinancialReportController::class, 'index'])->middleware('can:view_report')->name('reports.financial.index');
+    Route::get('reports/occupancy', [OccupancyReportController::class, 'index'])->middleware('can:view_report')->name('reports.occupancy.index');
+    Route::get('reports/lease', [LeaseReportController::class, 'index'])->middleware('can:view_report')->name('reports.lease.index');
+    Route::get('reports/maintenance', [MaintenanceReportController::class, 'index'])->middleware('can:view_report')->name('reports.maintenance.index');
+    Route::get('reports/tenants', [TenantReportController::class, 'index'])->middleware('can:view_report')->name('reports.tenants.index');
+    Route::get('reports/owner-portfolio', [OwnerPortfolioReportController::class, 'index'])->middleware('can:view_report')->name('reports.owner-portfolio.index');
 
     Route::resource('property-owners', PropertyOwnerController::class);
-    Route::post('property-owners/{propertyOwner}/maintenance-requests', [PropertyOwnerController::class, 'storeMaintenanceRequest'])->name('property-owners.maintenance-requests.store');
-    Route::post('property-owners/{propertyOwner}/payments-update', [PropertyOwnerController::class, 'updatePayment'])->name('property-owners.payments-update');
-    Route::post('property-owners/{propertyOwner}/submit-payment', [PropertyOwnerController::class, 'submitPayment'])->name('property-owners.submit-payment');
+    Route::post('property-owners/{propertyOwner}/maintenance-requests', [PropertyOwnerController::class, 'storeMaintenanceRequest'])->middleware('can:update_property_owner')->name('property-owners.maintenance-requests.store');
+    Route::post('property-owners/{propertyOwner}/payments-update', [PropertyOwnerController::class, 'updatePayment'])->middleware('can:update_property_owner')->name('property-owners.payments-update');
+    Route::post('property-owners/{propertyOwner}/submit-payment', [PropertyOwnerController::class, 'submitPayment'])->middleware('can:update_property_owner')->name('property-owners.submit-payment');
 
     Route::resource('tenants', TenantController::class);
 

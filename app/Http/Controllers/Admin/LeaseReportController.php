@@ -6,7 +6,6 @@ use App\Enums\LeaseStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\ResolvesReportDateRange;
 use App\Models\Lease;
-use Carbon\Carbon;
 
 class LeaseReportController extends Controller
 {
@@ -15,10 +14,12 @@ class LeaseReportController extends Controller
     public function index()
     {
         [$startDate, $endDate] = $this->reportDateRange();
+        [$reportProperties, $selectedPropertyId] = $this->reportPropertyContext();
         $month = $endDate;
         $asOfDate = $endDate;
 
-        $leases = Lease::query()->with(['tenant', 'unit'])->whereDate('start_date', '<=', $endDate)->whereDate('end_date', '>=', $startDate)->get();
+        $leasesQuery = Lease::query()->with(['tenant', 'unit'])->whereDate('start_date', '<=', $endDate)->whereDate('end_date', '>=', $startDate);
+        $leases = $this->filterByUnitProperty($leasesQuery, $selectedPropertyId)->get();
         $activeLeases = $leases->where('lease_status', LeaseStatusEnum::ACTIVE);
 
         $statusData = collect(LeaseStatusEnum::cases())
@@ -44,9 +45,10 @@ class LeaseReportController extends Controller
             })->count();
         });
 
-        $registerLeases = Lease::query()
+        $registerQuery = Lease::query()
             ->with(['tenant', 'unit'])
-            ->whereDate('start_date', '<=', $endDate)->whereDate('end_date', '>=', $startDate)
+            ->whereDate('start_date', '<=', $endDate)->whereDate('end_date', '>=', $startDate);
+        $registerLeases = $this->filterByUnitProperty($registerQuery, $selectedPropertyId)
             ->orderBy('end_date')
             ->paginate(15)
             ->withQueryString();
@@ -60,6 +62,8 @@ class LeaseReportController extends Controller
             'statusData' => $statusData,
             'expiryPipeline' => $expiryPipeline,
             'registerLeases' => $registerLeases,
+            'reportProperties' => $reportProperties,
+            'selectedPropertyId' => $selectedPropertyId,
         ]);
     }
 }

@@ -22,7 +22,8 @@ class ChargeGenerationService
             $createdCount = 0;
 
             foreach ($types as $type) {
-                foreach ($owners as $owner) {
+                $eligibleOwners = $type->property_id ? $owners->where('property_id', $type->property_id) : $owners;
+                foreach ($eligibleOwners as $owner) {
                     if (! $owner->unit) {
                         continue;
                     }

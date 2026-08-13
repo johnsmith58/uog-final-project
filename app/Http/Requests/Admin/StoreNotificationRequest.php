@@ -4,7 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\NotificationChannelEnum;
 use App\Enums\NotificationPriorityEnum;
-use App\Models\Role;
+use App\Models\Property;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,7 +12,8 @@ class StoreNotificationRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->hasRole(Role::$systemAdmin) === true;
+        return $this->user()?->can('create_notification') === true
+            && (! $this->filled('property_id') || Property::query()->whereKey($this->property_id)->exists());
     }
 
     public function rules(): array
@@ -27,7 +28,7 @@ class StoreNotificationRequest extends FormRequest
             'recipient_type' => [$draft ? 'nullable' : 'required', Rule::in(['all_owners', 'all_tenants', 'everyone', 'specific_owner', 'specific_tenant', 'property'])],
             'recipient_ids' => ['nullable', 'required_if:recipient_type,specific_owner,specific_tenant', 'array', 'min:1'],
             'recipient_ids.*' => ['uuid', 'exists:users,id'],
-            'property_id' => ['nullable', 'required_if:recipient_type,property', 'uuid', 'exists:properties,id'],
+            'property_id' => ['required', 'uuid', 'exists:properties,id'],
             'send_time' => ['required', Rule::in(['now', 'later'])],
             'scheduled_at' => ['nullable', 'required_if:send_time,later', 'date', 'after:now'],
             'action' => ['required', Rule::in(['send', 'draft'])],

@@ -26,6 +26,7 @@ class NotificationService
             foreach ($recipients as $recipient) {
                 Notification::create([
                     'batch_id' => $batchId,
+                    'property_id' => $data['property_id'] ?? null,
                     'title' => $data['title'] ?: 'Untitled notification',
                     'body' => $data['body'] ?? null,
                     'content' => $data['body'] ?? null,
@@ -48,7 +49,13 @@ class NotificationService
 
     private function recipients(array $data): Collection
     {
-        $query = User::query()->where('is_active', true);
+        $query = User::query()
+            ->where('is_active', true)
+            ->forProperties(collect([$data['property_id']]));
+        $sender = auth()->user();
+        if ($sender?->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager])) {
+            $query->forProperties($sender->assignedProperties()->pluck('properties.id'));
+        }
 
         return match ($data['recipient_type']) {
             'all_owners' => $query->role(Role::$propertyOwner)->get(),

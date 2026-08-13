@@ -1,6 +1,6 @@
 <td class="text-end action-td" style="white-space: nowrap;">
     <div class="d-flex justify-content-end align-items-center gap-1">
-        {{-- @can("view_$permission") --}}
+        @can("view_$permission")
         @if ($disableView)
             <a href="{{ route("$routeName.show", $id) }}"
                  class="btn btn-icon btn-bg-info btn-active-color-light btn-sm">
@@ -10,7 +10,7 @@
                 </svg>
             </a>
         @endif
-        {{-- @endcan --}}
+        @endcan
         {{-- @can("review_$permission") --}}
         @if ($disableReview)
             <a href="{{ route($routeName . '.review', $id) }}"
@@ -22,7 +22,7 @@
             </a>
         @endif
         {{-- @endcan --}}
-        {{-- @can("update_$permission") --}}
+        @can("update_$permission")
         @if ($disableEdit)
             <a href="{{ route($routeName . '.edit', $id) }}"
                 class="btn btn-icon btn-bg-primary btn-active-color-light btn-sm">
@@ -30,8 +30,8 @@
             </a>
         @endif
 
-        {{-- @endcan --}}
-        {{-- @can("del_$permission") --}}
+        @endcan
+        @canany(["delete_$permission", "del_$permission"])
         @if ($disableDelete)
             <form action="{{ route("$routeName.destroy", $id) }}" style="display: inline;" method="POST">
                 @csrf
@@ -41,6 +41,6 @@
                 </button>
             </form>
         @endif
-        {{-- @endcan --}}
+        @endcanany
     </div>
 </td>

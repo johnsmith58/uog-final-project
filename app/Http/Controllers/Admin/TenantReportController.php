@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\ResolvesReportDateRange;
 use App\Models\Role;
 use App\Models\User;
-use Carbon\Carbon;
 
 class TenantReportController extends Controller
 {
@@ -16,12 +15,17 @@ class TenantReportController extends Controller
     public function index()
     {
         [$startDate, $endDate] = $this->reportDateRange();
+        [$reportProperties, $selectedPropertyId] = $this->reportPropertyContext();
         $month = $endDate;
 
-        $tenants = User::role(Role::$tenant)
-            ->with(['leases.unit', 'position'])
-            ->orderBy('name')
-            ->get();
+        $tenantRelations = [
+            'leases' => fn ($query) => $query->when($selectedPropertyId, fn ($leaseQuery) => $leaseQuery->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)))->with('unit'),
+            'position',
+        ];
+        $tenantQuery = User::role(Role::$tenant)
+            ->with($tenantRelations)
+            ->orderBy('name');
+        $tenants = $this->filterUsersByProperty($tenantQuery, $selectedPropertyId)->get();
         $activeLeases = $tenants->flatMap(fn (User $tenant) => $tenant->leases)
             ->where('lease_status', LeaseStatusEnum::ACTIVE);
         $activeTenantCount = $tenants
@@ -38,9 +42,10 @@ class TenantReportController extends Controller
                     ->sum('montly_rent_fee'),
             ])
             ->filter(fn (float $rent) => $rent > 0);
-        $tenantRegister = User::role(Role::$tenant)
-            ->with(['leases.unit', 'position'])
-            ->orderBy('name')
+        $tenantRegisterQuery = User::role(Role::$tenant)
+            ->with($tenantRelations)
+            ->orderBy('name');
+        $tenantRegister = $this->filterUsersByProperty($tenantRegisterQuery, $selectedPropertyId)
             ->paginate(15)
             ->withQueryString();
 
@@ -54,6 +59,8 @@ class TenantReportController extends Controller
             'nationalityData',
             'rentByTenant',
             'tenantRegister',
+            'reportProperties',
+            'selectedPropertyId',
         ));
     }
 }

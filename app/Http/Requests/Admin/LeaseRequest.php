@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\LeaseStatusEnum;
 use App\Models\Role;
+use App\Models\Unit;
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;
@@ -18,6 +19,7 @@ class LeaseRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'property_id' => ['required', 'uuid', 'exists:properties,id'],
             'user_id' => ['required', 'uuid', 'exists:users,id'],
             'unit_id' => ['required', 'uuid', 'exists:units,id'],
             'lease_status' => ['required', new Enum(LeaseStatusEnum::class)],
@@ -34,6 +36,13 @@ class LeaseRequest extends FormRequest
         return [function ($validator): void {
             if ($this->user_id && ! User::role(Role::$tenant)->whereKey($this->user_id)->exists()) {
                 $validator->errors()->add('user_id', 'The selected user must be a tenant.');
+            }
+
+            if ($this->unit_id && $this->property_id && ! Unit::query()
+                ->whereKey($this->unit_id)
+                ->where('property_id', $this->property_id)
+                ->exists()) {
+                $validator->errors()->add('unit_id', 'The selected unit does not belong to the selected property.');
             }
         }];
     }

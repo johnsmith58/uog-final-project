@@ -18,6 +18,18 @@
                     <x-form.input-text :input-title="__('default.address')" inputName="address" className="col-12"
                         inputType="text" :input-value="isset($data) ? $data->address : null" />
 
+                    <x-form.input-text input-title="Hotline" inputName="hotline" className="col-6"
+                        inputType="text" :input-value="isset($data) ? $data->hotline : null" :is-required="false" />
+
+                    <x-form.input-text input-title="Email" inputName="email" className="col-6"
+                        inputType="email" :input-value="isset($data) ? $data->email : null" :is-required="false" />
+
+                    <x-form.input-text input-title="Office" inputName="office" className="col-6"
+                        inputType="text" :input-value="isset($data) ? $data->office : null" :is-required="false" />
+
+                    <x-form.input-text input-title="Hours" inputName="hours" className="col-6"
+                        inputType="text" :input-value="isset($data) ? $data->hours : null" :is-required="false" />
+
                     <x-form.input-switch :input-title="__('default.status')" inputName="is_active"
                         className="col-12" inputType="is_active" :is-checked="isset($data) ? $data->is_active : null" />
 

@@ -6,6 +6,7 @@ use App\Http\Interfaces\Repositories\Admin\AdminRepositoryInterface;
 use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
 use Exception;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class AdminService implements AdminServiceInterface
@@ -24,7 +25,7 @@ class AdminService implements AdminServiceInterface
                 ? Hash::make($data['password'])
                 : null;
 
-            return $this->repository->store($data);
+            return DB::transaction(fn () => $this->repository->store($data));
         } catch (Exception $e) {
             throw new Exception($e->getMessage());
         }
@@ -39,7 +40,7 @@ class AdminService implements AdminServiceInterface
                 unset($data['password']);
             }
 
-            return $this->repository->update($model, $data);
+            return DB::transaction(fn () => $this->repository->update($model, $data));
         } catch (Exception $e) {
             throw new Exception($e->getMessage());
         }

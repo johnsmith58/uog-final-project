@@ -19,6 +19,18 @@ class AdminRequest extends FormRequest
      */
     public function authorize(): bool
     {
+        if ($this->isPropertyTenantRoute()) {
+            return $this->user()->can($this->isMethod('POST') ? 'create_tenant' : 'update_tenant');
+        }
+
+        if ($this->isPropertyOwnerRoute()) {
+            return $this->user()->can($this->isMethod('POST') ? 'create_property_owner' : 'update_property_owner');
+        }
+
+        if ($this->is('admins*') || $this->is('*/admins*')) {
+            return $this->user()->can($this->isMethod('POST') ? 'create_staff' : 'update_staff');
+        }
+
         return $this->user()->hasPermissionTo('create_admin');
     }
 
@@ -72,6 +84,9 @@ class AdminRequest extends FormRequest
                 'string',
                 'exists:roles,id',
             ],
+            'property_ids' => ['nullable', 'array'],
+            'property_ids.*' => ['uuid', 'exists:properties,id'],
+            'assigned_property_id' => [($this->isPropertyTenantRoute() || $this->isPropertyOwnerRoute()) ? 'required' : 'nullable', 'uuid', 'exists:properties,id'],
         ];
 
         if ($this->isMethod('POST') && $this->selectedRoleCanLogin()) {
@@ -107,6 +122,10 @@ class AdminRequest extends FormRequest
                 'password_confirmation' => null,
                 'is_active' => false,
             ]);
+        }
+
+        if (! $this->selectedRoleNeedsProperties()) {
+            $this->merge(['property_ids' => []]);
         }
     }
 
@@ -151,6 +170,14 @@ class AdminRequest extends FormRequest
         return $roleId && Role::query()
             ->whereKey($roleId)
             ->whereIn('name', Role::loginRoles())
+            ->exists();
+    }
+
+    private function selectedRoleNeedsProperties(): bool
+    {
+        return Role::query()
+            ->whereKey($this->input('role_id'))
+            ->whereNotIn('name', [Role::$systemAdmin, Role::$propertyOwner, Role::$tenant])
             ->exists();
     }
 }

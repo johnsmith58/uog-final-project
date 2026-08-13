@@ -2,19 +2,28 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Property extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
+
+    public function assignedStaff()
+    {
+        return $this->belongsToMany(User::class)->withTimestamps();
+    }
 
     protected $fillable = [
         'code',
         'name',
         'address',
-        'is_active'
+        'hotline',
+        'email',
+        'office',
+        'hours',
+        'is_active',
     ];
 
     public function unitOwners()

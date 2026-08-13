@@ -13,10 +13,12 @@
                     route-name="admin.buildings"
                     :title="__('default.building_list')"
                     :model-name="'Building'"
-                    :permission="'admin'"
+                    :permission="'building'"
+                    :is-disable-bulk-actions="!auth()->user()->can('delete_building')"
                     :disable-export-excel="true"
                     :disable-import-excel="true"
                 >
+                    <x-slot name="customFilters">@include('admin.partials.property-list-filter')</x-slot>
                     <x-slot name="tbody">
                         @foreach ($lists as $item)
                             <tr>
@@ -36,7 +38,7 @@
                                 <td>{{ $item->units_per_floor }}</td>
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
 
-                                <x-table-action :id="$item->id" route-name="admin.buildings" :permission="'admin'" />
+                                <x-table-action :id="$item->id" route-name="admin.buildings" :permission="'building'" />
                             </tr>
                         @endforeach
                     </x-slot>

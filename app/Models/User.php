@@ -5,27 +5,25 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 use App\Enums\EmploymentStatusEnum;
-use App\Enums\LeaseStatusEnum;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
-use App\Models\Traits\AuditableByUser;
-use Illuminate\Support\Str;
-use Laravel\Sanctum\HasApiTokens;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Enums\LeaseStatusEnum;
 use App\Http\Controllers\Traits\ModelLogsActivityTrait;
+use App\Models\Traits\AuditableByUser;
 use Exception;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Spatie\Permission\Traits\HasPermissions;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable, SoftDeletes, ModelLogsActivityTrait, HasRoles, AuditableByUser;
+    use AuditableByUser, HasFactory, HasRoles, ModelLogsActivityTrait, Notifiable, SoftDeletes;
 
     protected $keyType = 'string';
+
     public $incrementing = false;
 
     protected static function boot()
@@ -54,7 +52,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
-        //basic info,
+        // basic info,
         'staff_id',
         'name',
         'dob',
@@ -65,7 +63,7 @@ class User extends Authenticatable
         'profile_img_src',
         'assigned_property_id',
 
-        //contact info
+        // contact info
         'phone_number',
         'phone_number_verified_at',
         'email',
@@ -74,7 +72,7 @@ class User extends Authenticatable
         'emergency_contact_phone',
         'residential_address',
 
-        //employment info
+        // employment info
         'position_id',
         'department_id',
         'employment_type',
@@ -92,7 +90,7 @@ class User extends Authenticatable
         'device_type',
         'app_version',
         'is_reg',
-        'created_at'
+        'created_at',
     ];
 
     /**
@@ -122,7 +120,7 @@ class User extends Authenticatable
             'joined_date' => 'datetime',
             'end_date' => 'datetime',
             'is_active' => 'bool',
-            'del_options' => 'json'
+            'del_options' => 'json',
         ];
     }
 
@@ -146,6 +144,7 @@ class User extends Authenticatable
         while ($i >= 0) {
             if ($chars[$i] != 'Z') {
                 $chars[$i] = chr(ord($chars[$i]) + 1);
+
                 return implode('', $chars);
             }
 
@@ -154,15 +153,15 @@ class User extends Authenticatable
         }
 
         // All Z's -> prepend Z
-        return 'Z' . implode('', $chars);
+        return 'Z'.implode('', $chars);
     }
 
     public static function generateNextId()
     {
-        $lastId = self::orderBy('staff_id', 'desc')->value('staff_id') ?? "USERA0000000";
+        $lastId = self::orderBy('staff_id', 'desc')->value('staff_id') ?? 'USERA0000000';
 
-        if (!preg_match('/^USER([A-Z]+)(\d{7})$/', $lastId, $matches)) {
-            throw new Exception("Invalid ID format.");
+        if (! preg_match('/^USER([A-Z]+)(\d{7})$/', $lastId, $matches)) {
+            throw new Exception('Invalid ID format.');
         }
 
         $prefix = $matches[1];
@@ -175,7 +174,7 @@ class User extends Authenticatable
             $prefix = self::nextPrefix($prefix);
         }
 
-        return 'USER' . $prefix . str_pad($number, 7, '0', STR_PAD_LEFT);
+        return 'USER'.$prefix.str_pad($number, 7, '0', STR_PAD_LEFT);
     }
 
     public function unitOwners()
@@ -191,12 +190,12 @@ class User extends Authenticatable
             'user_id',
             'unit_id'
         )->withPivot([
-                    'property_id',
-                    'building_id',
-                    'ownership_document',
-                    'ownership_date',
-                    'remark',
-                ]);
+            'property_id',
+            'building_id',
+            'ownership_document',
+            'ownership_date',
+            'remark',
+        ]);
     }
 
     public function leases()
@@ -212,13 +211,13 @@ class User extends Authenticatable
             'user_id',
             'unit_id'
         )->withPivot([
-                    'lease_status',
-                    'start_date',
-                    'end_date',
-                    'montly_rent_fee',
-                    'security_deposit_fee',
-                    'remark',
-                ]);
+            'lease_status',
+            'start_date',
+            'end_date',
+            'montly_rent_fee',
+            'security_deposit_fee',
+            'remark',
+        ]);
     }
 
     public function activeRentedUnits()
@@ -241,6 +240,19 @@ class User extends Authenticatable
     public function assignedProperty()
     {
         return $this->belongsTo(Property::class, 'assigned_property_id');
+    }
+
+    public function assignedProperties()
+    {
+        return $this->belongsToMany(Property::class)->withoutGlobalScopes()->withTimestamps();
+    }
+
+    public function scopeForProperties($query, $propertyIds)
+    {
+        return $query->where(function ($userQuery) use ($propertyIds) {
+            $userQuery->whereHas('unitOwners', fn ($ownerQuery) => $ownerQuery->whereIn('property_id', $propertyIds))
+                ->orWhereHas('leases.unit', fn ($leaseQuery) => $leaseQuery->whereIn('property_id', $propertyIds));
+        });
     }
 
     public function maintenanceRequests()

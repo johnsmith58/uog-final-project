@@ -2,16 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Enums\PaymentStatusEnum;
 use App\Enums\PaymentMethodTypeEnum;
-use App\Models\BaseModel;
+use App\Enums\PaymentStatusEnum;
+use App\Models\Traits\ScopedToAssignedProperties;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Payment extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'payment_no',
@@ -26,8 +25,9 @@ class Payment extends BaseModel
         'verified_at',
         'remark',
         'created_by',
-        'updated_by'
+        'updated_by',
     ];
+
     /**
      * Get the attributes that should be cast.
      *

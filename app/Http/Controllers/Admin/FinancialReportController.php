@@ -17,17 +17,18 @@ class FinancialReportController extends Controller
     public function index()
     {
         [$startDate, $endDate] = $this->reportDateRange();
+        [$reportProperties, $selectedPropertyId] = $this->reportPropertyContext();
         $month = $endDate;
 
-        $monthCharges = Charge::query()
+        $monthChargesQuery = Charge::query()
             ->with(['chargeType', 'unit.property', 'payments.invoice'])
-            ->whereBetween('billing_month', [$startDate, $endDate])
-            ->get();
+            ->whereBetween('billing_month', [$startDate, $endDate]);
+        $monthCharges = $this->filterByUnitProperty($monthChargesQuery, $selectedPropertyId)->get();
 
-        $collected = Payment::query()
+        $paymentQuery = Payment::query()
             ->where('status', PaymentStatusEnum::VERIFIED)
-            ->whereHas('charge', fn ($query) => $query->whereBetween('billing_month', [$startDate, $endDate]))
-            ->sum('amount');
+            ->whereHas('charge', fn ($query) => $query->whereBetween('billing_month', [$startDate, $endDate]));
+        $collected = $this->filterByUnitProperty($paymentQuery, $selectedPropertyId, 'charge.unit')->sum('amount');
 
         $summary = [
             'total_billed' => $monthCharges->sum('amount'),
@@ -36,15 +37,15 @@ class FinancialReportController extends Controller
             'overdue' => $monthCharges->where('status', ChargeStatusEnum::OVERDUE)->sum('balance_amount'),
         ];
 
-        $yearCharges = Charge::query()
+        $yearChargesQuery = Charge::query()
             ->with('chargeType')
-            ->whereBetween('billing_month', [$startDate, $endDate])
-            ->get();
+            ->whereBetween('billing_month', [$startDate, $endDate]);
+        $yearCharges = $this->filterByUnitProperty($yearChargesQuery, $selectedPropertyId)->get();
         $monthlyTrend = collect(range(1, 12))->map(function (int $number) use ($yearCharges): array {
             $charges = $yearCharges->filter(fn (Charge $charge) => $charge->billing_month?->month === $number);
 
             return [
-            'label' => Carbon::create()->month($number)->format('M'),
+                'label' => Carbon::create()->month($number)->format('M'),
                 'billed' => (float) $charges->sum('amount'),
             ];
         });
@@ -61,9 +62,10 @@ class FinancialReportController extends Controller
                 'collected' => (float) $charges->sum('paid_amount'),
             ]);
 
-        $invoiceRows = Charge::query()
+        $invoiceRowsQuery = Charge::query()
             ->with(['chargeType', 'unit', 'payments.invoice'])
-            ->whereBetween('billing_month', [$startDate, $endDate])
+            ->whereBetween('billing_month', [$startDate, $endDate]);
+        $invoiceRows = $this->filterByUnitProperty($invoiceRowsQuery, $selectedPropertyId)
             ->latest('created_at')
             ->paginate(15)
             ->withQueryString();
@@ -77,6 +79,8 @@ class FinancialReportController extends Controller
             'revenueByType',
             'revenueByProperty',
             'invoiceRows',
+            'reportProperties',
+            'selectedPropertyId',
         ));
     }
 }

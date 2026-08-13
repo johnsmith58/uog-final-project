@@ -10,7 +10,9 @@ use App\Http\Interfaces\Repositories\Admin\BaseWebRepository;
 use App\Http\Services\Admin\StoreAttachmentService;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 
 class AdminRepository extends BaseWebRepository implements AdminRepositoryInterface
@@ -22,6 +24,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         'name',
         'email',
         'roles.name',
+        'assignedProperties.name',
     ];
 
     protected $filterByActive = ['is_active'];
@@ -29,6 +32,21 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
     public function model(): string
     {
         return User::class;
+    }
+
+    public function queryByRequest(Request $request): Builder
+    {
+        $query = parent::queryByRequest($request);
+
+        if ($request->filled('property_id')) {
+            if ($request->routeIs('admin.admins.*')) {
+                $query->whereHas('assignedProperties', fn (Builder $propertyQuery) => $propertyQuery->whereKey($request->property_id));
+            } else {
+                $query->where('assigned_property_id', $request->property_id);
+            }
+        }
+
+        return $query;
     }
 
     public function store(array $data): Model
@@ -54,6 +72,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         $this->model->fill([...$data, 'staff_id' => $newStaffID])->save();
 
         $this->model->assignRole($data['role_id']);
+        $this->model->assignedProperties()->sync($data['property_ids'] ?? []);
 
         return $this->model;
     }
@@ -91,6 +110,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         $model->update($data);
 
         $model->syncRoles($data['role_id']);
+        $model->assignedProperties()->sync($data['property_ids'] ?? []);
 
         return $model;
     }

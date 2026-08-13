@@ -2,15 +2,14 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Models\BaseModel;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Invoice extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'invoice_no',
@@ -22,8 +21,9 @@ class Invoice extends BaseModel
         'invoice_file_path',
         'remark',
         'created_by',
-        'updated_by'
+        'updated_by',
     ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -32,7 +32,7 @@ class Invoice extends BaseModel
     protected function casts(): array
     {
         return [
-            'issued_at' => 'datetime'
+            'issued_at' => 'datetime',
         ];
     }
 
@@ -55,20 +55,20 @@ class Invoice extends BaseModel
     {
         return DB::transaction(function () {
 
-            $prefix = 'INV-' . now()->format('Ym') . '-';
+            $prefix = 'INV-'.now()->format('Ym').'-';
 
-            $lastInvoice = self::where('invoice_no', 'like', $prefix . '%')
+            $lastInvoice = self::where('invoice_no', 'like', $prefix.'%')
                 ->lockForUpdate()
                 ->orderByDesc('invoice_no')
                 ->first();
 
-            if (!$lastInvoice) {
-                return $prefix . '000001';
+            if (! $lastInvoice) {
+                return $prefix.'000001';
             }
 
             $lastNumber = (int) substr($lastInvoice->invoice_no, -6);
 
-            return $prefix . str_pad($lastNumber + 1, 6, '0', STR_PAD_LEFT);
+            return $prefix.str_pad($lastNumber + 1, 6, '0', STR_PAD_LEFT);
         });
     }
 }

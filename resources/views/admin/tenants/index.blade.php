@@ -10,11 +10,13 @@
             route-name="admin.tenants"
             :title="__('default.tenant_list')"
             :model-name="'User'"
-            :permission="'admin'"
+            :permission="'tenant'"
+            :is-disable-bulk-actions="!auth()->user()->can('delete_tenant')"
             :statuses="['1' => 'Unlock', '0' => 'Lock']"
             :disable-export-excel="true"
             :disable-import-excel="true"
         >
+            <x-slot name="customFilters">@include('admin.partials.property-list-filter')</x-slot>
             <x-slot name="tbody">
                 @foreach ($lists as $item)
                     <tr>
@@ -34,12 +36,7 @@
                             <a href="{{ route('admin.tenants.show', $item->id) }}" class="underline">{{ $item->name }}</a>
                         </td>
                         <td>
-                            @foreach($item->activeRentedUnits as $unit)
-                                <div class="flex flex-col mb-2" style="align-items: end;">
-                                    <span class="text-gray-500">{{ $unit->code }}</span>
-                                    <span class="text-muted">Unit {{ $unit->pivot->end_date }}</span>
-                                </div>
-                            @endforeach
+                            {{ $item->assignedProperty?->name ?? '—' }}
                         </td>
                         <td>{{ $item->phone_number }}</td>
                         <td>{{ $item->email }}</td>
@@ -49,7 +46,7 @@
                                 <x-badge :status="$item->is_active" :value="[__('default.unlock'), __('default.lock')]" />
                             </div>
                         </td>
-                        @can('activate_admin')
+                        @can('update_tenant')
                             <td>
                                 <x-form.input-switch-with-ajax :id="$item->id" :url="route('admin.common.switch-active', [
                                     'modelName' => 'User',
@@ -59,7 +56,7 @@
                             </td>
                         @endcan
 
-                        <x-table-action :id="$item->id" route-name="admin.tenants" :permission="'admin'" />
+                        <x-table-action :id="$item->id" route-name="admin.tenants" :permission="'tenant'" />
                     </tr>
                 @endforeach
             </x-slot>

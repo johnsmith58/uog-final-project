@@ -13,7 +13,8 @@
                     route-name="admin.properties"
                     :title="__('default.property_list')"
                     :model-name="'Property'"
-                    :permission="'admin'"
+                    :permission="'property'"
+                    :is-disable-bulk-actions="!auth()->user()->can('delete_property')"
                     :disable-export-excel="true"
                     :disable-import-excel="true"
                 >
@@ -33,12 +34,12 @@
                                 <td>{{ $item->name }}</td>
                                 <td>{{ $item->address }}</td>
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
-                                <td>
+                                {{-- <td>
                                     <div id="status-{{ $item->id }}">
                                         <x-badge :status="$item->is_active" :value="[__('default.active'), __('default.inactive')]" />
                                     </div>
-                                </td>
-                                @can('activate_admin')
+                                </td> --}}
+                                {{-- @can('activate_property')
                                     <td>
                                         <x-form.input-switch-with-ajax 
                                             :id="$item->id"
@@ -48,12 +49,12 @@
                                                 'colName' => 'is_active',
                                             ])"
                                             :checked="$item->is_active"
-                                            :permission="'admin'"
+                                            :permission="'property'"
                                         />
                                     </td>
-                                @endcan
+                                @endcan --}}
 
-                                <x-table-action :id="$item->id" route-name="admin.properties" :permission="'admin'" />
+                                <x-table-action :id="$item->id" route-name="admin.properties" :permission="'property'" />
                             </tr>
                         @endforeach
                     </x-slot>

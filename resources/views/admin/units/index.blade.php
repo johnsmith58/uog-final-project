@@ -13,10 +13,13 @@
                     route-name="admin.units"
                     :title="__('default.unit_list')"
                     :model-name="'Unit'"
-                    :permission="'admin'"
+                    :permission="'unit'"
+                    :is-disable-bulk-actions="!auth()->user()->can('delete_unit')"
                     :disable-export-excel="true"
                     :disable-import-excel="true"
                 >
+                    <x-slot name="customFilters">@include('admin.partials.property-list-filter')</x-slot>
+                    @can('create_unit')
                     <x-slot name="customButton">
                         <x-form.submit-modal btnTxt="Owner Register" title="Room Owner Registration"
                             :form-url="route('admin.units.owners.store')">
@@ -40,6 +43,7 @@
                                 className="col-12" inputType="text" :input-value="null" />
                         </x-submit-modal>
                     </x-slot>
+                    @endcan
                     <x-slot name="tbody">
                         @foreach ($lists as $item)
                             <tr>
@@ -73,7 +77,7 @@
                                     <span class="custom-card {{ $bg }}">{{ $item->unit_status->label() }}</span>
                                 </td>
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
-                                <x-table-action :id="$item->id" route-name="admin.units" :permission="'admin'" />
+                                <x-table-action :id="$item->id" route-name="admin.units" :permission="'unit'" />
                             </tr>
                         @endforeach
                     </x-slot>

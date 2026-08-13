@@ -63,13 +63,13 @@
                             <!--end::Info-->
                         </div>
                         <!--end::User-->
-                        <div>
+                        @can('update_property_owner')<div>
                             <a href="{{ route('admin.property-owners.edit', $admin->id) }}"
                                 class="btn btn-sm btn-light-primary align-self-center flex flex-row">
                                 <i class="bi bi-pencil-square fs-4 me-1"></i>
                                 <span>Edit</span>
                             </a>
-                        </div>
+                        </div>@endcan
                     </div>
                     <!--end::Title-->
                     <!--end::Info-->
@@ -126,6 +126,7 @@
                             <x-label-text :title="__('default.nationality')" :value="$admin->nationality" />
                             <x-label-text :title="__('default.identification_number')"
                                 :value="$admin->identification_number" />
+                            <x-label-text :title="__('default.property')" :value="$admin->assignedProperty?->name" />
 
                             <div class="row mb-7">
                                 <label

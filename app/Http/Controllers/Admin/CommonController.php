@@ -23,6 +23,8 @@ use App\Imports\Lease\LeaseImport;
 use App\Imports\Property\PropertyImport;
 use App\Imports\Unit\UnitImport;
 use App\Imports\User\UserImport;
+use App\Models\Role;
+use App\Models\User;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
@@ -76,6 +78,18 @@ class CommonController extends Controller
 
     public function getIds(string $modelName)
     {
+        if ($modelName === 'User' && auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager])) {
+            $path = parse_url((string) request()->header('referer'), PHP_URL_PATH);
+            $propertyIds = auth()->user()->assignedProperties()->pluck('properties.id');
+            $ids = match (true) {
+                str_contains($path, 'property-owners') => User::role(Role::$propertyOwner)->whereIn('assigned_property_id', $propertyIds)->get(['id']),
+                str_contains($path, 'admins') => User::query()->whereHas('assignedProperties', fn ($query) => $query->whereIn('properties.id', $propertyIds))->get(['id']),
+                default => User::role(Role::$tenant)->whereIn('assigned_property_id', $propertyIds)->get(['id']),
+            };
+
+            return response()->json(['status' => true, 'data' => $ids]);
+        }
+
         $modelClass = 'App\\Models\\'.$modelName;
         $model = new $modelClass;
 

@@ -5,13 +5,13 @@ namespace App\Models;
 use App\Enums\LeaseStatusEnum;
 use App\Enums\UnitStatusEnum;
 use App\Enums\UnitTypeEnum;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Unit extends BaseModel
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, ScopedToAssignedProperties, SoftDeletes;
 
     protected $fillable = [
         'property_id',
@@ -21,8 +21,9 @@ class Unit extends BaseModel
         'unit_type',
         'area',
         'unit_status',
-        'monthly_price'
+        'monthly_price',
     ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -64,7 +65,7 @@ class Unit extends BaseModel
                 LeaseStatusEnum::ACTIVE
             );
     }
-    
+
     public function maintenanceFees()
     {
         return $this->hasMany(MaintenanceFee::class);

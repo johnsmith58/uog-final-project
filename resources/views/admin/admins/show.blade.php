@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-9">
                 <x-detail-view :model="$admin" :form-title="__('default.staff_details')" edit-route="admin.admins.edit" :id="$admin->id"
-                    :permission="'admin'">
+                    :permission="'staff'">
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
                     </div>
@@ -35,7 +35,16 @@
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.employment_information') }}</label>
                     </div>
                     
-                    <x-label-text :title="__('default.assigned_property')" :value="$admin->assignedProperty?->name" />
+                    <div class="row mb-7">
+                        <label class="col-lg-4 fw-semibold text-muted">Assigned Properties</label>
+                        <div class="col-lg-8 d-flex flex-wrap gap-2">
+                            @forelse($admin->assignedProperties as $property)
+                                <a href="{{ route('admin.properties.show', $property) }}" class="badge badge-light-primary fs-7">{{ $property->name }}</a>
+                            @empty
+                                <span class="text-muted">—</span>
+                            @endforelse
+                        </div>
+                    </div>
                     <x-label-text :title="__('default.position')" :value="$admin->position?->name" />
                     <x-label-text :title="__('default.department')" :value="$admin->department?->name" />
                     <x-label-text :title="__('default.employment_type')" :value="$admin->employment_type?->label()" />

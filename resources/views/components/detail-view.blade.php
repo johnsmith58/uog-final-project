@@ -8,7 +8,7 @@
             <h3 class="fw-bold m-0">{{ $formTitle }}</h3>
         </div>
 
-        <a href="{{ route($editRoute, $id) }}" class="btn btn-sm btn-primary align-self-center flex flex-row">
+        @if($allowSkipPermission || !$permission || auth()->user()->can("update_$permission"))<a href="{{ route($editRoute, $id) }}" class="btn btn-sm btn-primary align-self-center flex flex-row">
             <span class="svg-icon svg-icon-3">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                     <path opacity="0.3"
@@ -19,7 +19,7 @@
                         fill="currentColor"></path>
                 </svg>
             </span>
-            {{ __('default.edit') }}</a>
+            {{ __('default.edit') }}</a>@endif
 
     </div>
 

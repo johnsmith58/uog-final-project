@@ -14,6 +14,10 @@
             <x-label-text :title="__('default.code')" :value="$property->code" />
             <x-label-text :title="__('default.name')" :value="$property->name" />
             <x-label-text :title="__('default.address')" :value="$property->address" />
+            <x-label-text title="Hotline" :value="$property->hotline ?: '—'" />
+            <x-label-text title="Email" :value="$property->email ?: '—'" />
+            <x-label-text title="Office" :value="$property->office ?: '—'" />
+            <x-label-text title="Hours" :value="$property->hours ?: '—'" />
             <x-label-text :title="__('default.status')" :value="$property->is_active ? __('default.active') : __('default.inactive')" :status="$property->is_active" :showStatus="true" />
             
             <x-label-text :title="__('default.building_count')" :value="$property->buildings_count" />
