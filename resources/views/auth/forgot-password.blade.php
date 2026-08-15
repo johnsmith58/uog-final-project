@@ -60,7 +60,7 @@
                         <!--begin::Heading-->
                         <!--begin::Input group-->
                         <div class="fv-row mb-10">
-                            <label class="form-label fw-bolder text-gray-900 fs-6">Email</label>
+                            <label class="form-label fw-bolder text-gray-900 fs-6">{{ __('default.email') }}</label>
                             @if ($errors->any())
                                 <div class="mb-4 font-medium text-sm text-red-600">
                                     @foreach ($errors->all() as $error)
@@ -83,7 +83,7 @@
                                 onclick="handleSaveClick(this)" data-submit="save"
                                 data-icon='<i class="bi bi-pencil-square"></i> Save'> Submit
                             </button>
-                            <a href="{{ route('login') }}" class="btn btn-lg btn-light-primary fw-bolder">Cancel</a>
+                            <a href="{{ route('login') }}" class="btn btn-lg btn-light-primary fw-bolder">{{ __('default.cancel') }}</a>
                         </div>
                         <!--end::Actions-->
                     </form>

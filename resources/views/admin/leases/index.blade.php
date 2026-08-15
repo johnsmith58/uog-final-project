@@ -10,8 +10,8 @@
                 <div class="row">
                     <div class="col">
                         <select name="property_id" class="form-select form-select-solid ms-3 min-w-160px" data-control="select2"
-                            data-placeholder="All properties" data-width="160px" onchange="this.form.submit()">
-                            <option value="">All properties</option>
+                            data-placeholder="{{ __('notifications.all_properties') }}" data-width="160px" onchange="this.form.submit()">
+                            <option value="">{{ __('notifications.all_properties') }}</option>
                             @foreach ($properties as $property)
                                 <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>
                             @endforeach

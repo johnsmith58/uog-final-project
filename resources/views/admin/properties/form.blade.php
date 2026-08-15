@@ -21,7 +21,7 @@
                     <x-form.input-text input-title="Hotline" inputName="hotline" className="col-6"
                         inputType="text" :input-value="isset($data) ? $data->hotline : null" :is-required="false" />
 
-                    <x-form.input-text input-title="Email" inputName="email" className="col-6"
+                    <x-form.input-text input-title="{{ __('default.email') }}" inputName="email" className="col-6"
                         inputType="email" :input-value="isset($data) ? $data->email : null" :is-required="false" />
 
                     <x-form.input-text input-title="Office" inputName="office" className="col-6"

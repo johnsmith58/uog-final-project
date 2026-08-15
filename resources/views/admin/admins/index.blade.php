@@ -6,9 +6,9 @@
     <div class="container md-full-container">
         <div class="row g-2 mb-7">
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Total Staff</div><div class="fs-2 fw-bold mt-2">{{ $staffStats['total'] }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Active</div><div class="fs-2 fw-bold text-success mt-2">{{ $staffStats['active'] }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.active') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $staffStats['active'] }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">On Leave</div><div class="fs-2 fw-bold text-warning mt-2">{{ $staffStats['on_leave'] }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Inactive</div><div class="fs-2 fw-bold text-secondary mt-2">{{ $staffStats['inactive'] }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.inactive') }}</div><div class="fs-2 fw-bold text-secondary mt-2">{{ $staffStats['inactive'] }}</div></div></div></div>
         </div>
         <div class="row g-5 mb-7">
             @forelse($roleStats as $role)

@@ -3,9 +3,16 @@
 @section('breadcrumb', 'Owner Portal')
 @section('breadcrumb-info', 'Notifications')
 @section('content')
-    <div class="container"><x-owner-portal-menu />
+    <div class="container">
+        {{-- <x-owner-portal-menu /> --}}
         <div class="d-flex justify-content-between align-items-center mb-6">
-            <h2>Notifications</h2>@if($unreadCount)
+        <div class="row items-center">
+            <div class="col">
+                <h2 class="text-xl font-semibold">{{ __('notifications.notifications') }}</h2>
+            </div>
+        </div>
+            
+            @if($unreadCount)
                 <form method="POST" action="{{ route('owner.notifications.read') }}">@csrf<button class="btn btn-link">Mark all
             read</button></form>@endif
         </div><x-flash-message />
@@ -17,7 +24,8 @@
                         <div>
                             <div class="fw-bold">{{ $notification->title }}</div>
                             <div class="text-muted">
-                                {{ $notification->body ?? $notification->content ?? 'You have a new notification.' }}</div>
+                                {{ $notification->body ?? $notification->content ?? 'You have a new notification.' }}
+                            </div>
                         </div>
                     </div>
                     <div class="text-end text-muted fs-7">

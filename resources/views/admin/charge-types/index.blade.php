@@ -35,8 +35,8 @@
         <div class="d-flex justify-content-between align-items-center mb-5">
             <form method="GET" class="d-flex align-items-center gap-2">
                 <select name="property_id" class="form-select form-select-solid min-w-200px" data-control="select2"
-                    data-placeholder="All properties" data-width="220px" onchange="this.form.submit()">
-                    <option value="">All properties</option>
+                    data-placeholder="{{ __('notifications.all_properties') }}" data-width="220px" onchange="this.form.submit()">
+                    <option value="">{{ __('notifications.all_properties') }}</option>
                     @foreach ($properties as $property)
                         <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>
                             {{ $property->name }}
@@ -59,7 +59,7 @@
                             <h4 class="mb-0">{{ $chargeType->name }}</h4><span
                                 class="badge badge-light-info">{{ $chargeType->property?->name ?? 'All properties' }}</span><span
                                 class="badge badge-light-primary">{{ $chargeType->category }}</span>@if (!$chargeType->is_active)<span
-                                class="badge badge-light-secondary">Inactive</span>@endif
+                                class="badge badge-light-secondary">{{ __('default.inactive') }}</span>@endif
                         </div>
                         <div class="text-muted mt-1">{{ $chargeType->description ?: 'No description provided.' }}</div>
                         <div class="d-flex flex-wrap gap-4 mt-3 fs-7">
@@ -95,7 +95,7 @@
                             <label class="form-label required">{{ __('default.property') }}</label>
                             <select class="form-select form-select-solid" name="property_id" required
                                 data-control="select2">
-                                <option value="">Select property</option>
+                                <option value="">{{ __('notifications.select_property') }}</option>
                                 @foreach ($properties as $property)
                                     <option value="{{ $property->id }}" @selected(old('property_id') === $property->id)>
                                         {{ $property->name }}

@@ -51,7 +51,7 @@
         @if ($isDraftBtnHide == false)
             <button class="btn btn-warning btn-sm"onclick="handleSaveClick(this)" data-submit="draft" type="button"
                 data-icon='<i class="bi bi-file-earmark-post"></i> Draft'>
-                <i class="bi bi-file-earmark-post"></i> Draft
+                <i class="bi bi-file-earmark-post"></i> {{ __('notifications.draft') }}
             </button>
         @endif
         @if ($isBackBtnHide == false)

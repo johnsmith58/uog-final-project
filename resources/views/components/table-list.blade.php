@@ -245,7 +245,7 @@
             <div class="modal-content">
                 <div class="modal-header bg-primary !p-4">
                     <h5 class="modal-title text-white">{{ __('default.import') }}</h5>
-                    <div class="btn btn-icon btn-sm ms-2 " data-bs-dismiss="modal" aria-label="Close">
+                    <div class="btn btn-icon btn-sm ms-2 " data-bs-dismiss="modal" aria-label="{{ __('default.close') }}">
                         <i class="bi bi-x-lg text-white hover:!text-slate-600"></i>
                     </div>
                 </div>

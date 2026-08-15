@@ -4,7 +4,7 @@
         <input type="text" placeholder="From Date" autocomplete="off" name="from_date" value="{{ $fromDate }}" class="form-control date-filter-input" />
     </div>
     <div class="input-group ms-2">
-        <span class="input-group-text">To</span>
+        <span class="input-group-text">{{ __('default.to') }}</span>
         <input type="text" name="to_date" placeholder="To Date" autocomplete="off" value="{{ $toDate }}" class="form-control date-filter-input to-date-filter-input" />
     </div>
 </div>

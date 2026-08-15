@@ -37,7 +37,7 @@
 
     <div class="col-lg-3">
         <div class="card mb-5">
-            <div class="card-header"><h3 class="card-title">Profile Photo</h3></div>
+            <div class="card-header"><h3 class="card-title">{{ __('ui.profile_photo') }}</h3></div>
             <div class="card-body">
                 <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="$data->profile_img_src" :is-landscape="true" />
                 <div class="text-muted fs-7 mt-4">Accepted formats: JPG, PNG or GIF. Maximum size: 2 MB.</div>

@@ -70,7 +70,7 @@
                         <!--begin::Heading-->
                         <!--begin::Input group=-->
                         <div class="fv-row mb-10">
-                            <label class="form-label fw-bolder text-dark fs-6">Email</label>
+                            <label class="form-label fw-bolder text-dark fs-6">{{ __('default.email') }}</label>
                             <input class="form-control form-control-lg form-control-solid" type="email" placeholder=""  name="email" value="{{ old('email', $request->email) }}" />
                         </div>
                         <!--end::Input group=-->
@@ -79,7 +79,7 @@
                             <!--begin::Wrapper-->
                             <div class="mb-1">
                                 <!--begin::Label-->
-                                <label class="form-label fw-bolder text-dark fs-6">Password</label>
+                                <label class="form-label fw-bolder text-dark fs-6">{{ __('default.password') }}</label>
                                 <!--end::Label-->
                                 <!--begin::Input wrapper-->
                                 <div class="position-relative mb-3">
@@ -116,7 +116,7 @@
                         <!--end::Input group=-->
                         <!--begin::Input group=-->
                         <div class="fv-row mb-10">
-                            <label class="form-label fw-bolder text-dark fs-6">Confirm Password</label>
+                            <label class="form-label fw-bolder text-dark fs-6">{{ __('default.confirm_password') }}</label>
                             <input class="form-control form-control-lg form-control-solid @error('password_confirmation') is-invalid @enderror" type="password"
                                 placeholder="" name="password_confirmation" autocomplete="off" />
                             @error('password_confirmation')

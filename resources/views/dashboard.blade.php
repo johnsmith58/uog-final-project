@@ -58,7 +58,7 @@
                                             <th class="text-end min-w-125px sorting_disabled" rowspan="1" colspan="1"
                                                 style="width: 125px;">Patient</th>
                                             <th class="text-end min-w-100px sorting_disabled" rowspan="1" colspan="1"
-                                                style="width: 100px;">Total</th>
+                                                style="width: 100px;">{{ __('ui.total') }}</th>
                                         </tr>
                                         <!--end::Table row-->
                                     </thead>
@@ -262,7 +262,7 @@
                                 data-placeholder="Select an option" data-hide-search="true"
                                 onchange="selectChange(this, 'bookingRecord')">
                                 <option></option>
-                                <option value="this_month" selected>This month</option>
+                                <option value="this_month" selected>{{ __('default.this_month') }}</option>
                                 <option value="past_7_days">Past 7 Days</option>
                                 <option value="past_14_days">Past 14 Days</option>
                                 <option value="past_1_month">Past 1 Month</option>
@@ -288,7 +288,7 @@
                                 data-placeholder="Select an option" data-hide-search="true"
                                 onchange="selectChange(this, 'saleByDoctor')">
                                 <option></option>
-                                <option value="this_month" selected>This month</option>
+                                <option value="this_month" selected>{{ __('default.this_month') }}</option>
                                 <option value="past_7_days">Past 7 Days</option>
                                 <option value="past_14_days">Past 14 Days</option>
                                 <option value="past_1_month">Past 1 Month</option>

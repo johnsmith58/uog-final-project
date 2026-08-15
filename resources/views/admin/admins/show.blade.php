@@ -36,7 +36,7 @@
                     </div>
                     
                     <div class="row mb-7">
-                        <label class="col-lg-4 fw-semibold text-muted">Assigned Properties</label>
+                        <label class="col-lg-4 fw-semibold text-muted">{{ __('ui.assigned_properties') }}</label>
                         <div class="col-lg-8 d-flex flex-wrap gap-2">
                             @forelse($admin->assignedProperties as $property)
                                 <a href="{{ route('admin.properties.show', $property) }}" class="badge badge-light-primary fs-7">{{ $property->name }}</a>

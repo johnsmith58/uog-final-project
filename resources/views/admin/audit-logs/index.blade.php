@@ -33,7 +33,7 @@
             :list="$lists"
             :list-headers="$tbHeaders"
             route-name="admin.settings.audit-logs"
-            title="Audit Log"
+            title="{{ __('default.audit_log') }}"
             :disable-action="false"
             :disable-addNew="false"
             :disable-search="false"

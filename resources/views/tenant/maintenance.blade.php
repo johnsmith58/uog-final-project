@@ -12,23 +12,20 @@
 <div class="container">
     <x-tenant-portal-menu />
     <div class="d-flex justify-content-between align-items-center mb-6">
-        <h2 class="mb-0">Maintenance Requests</h2>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#maintenance-request-modal">
+        <h2 class="mb-0">{{ __('default.maintenance_requests') }}</h2>
+        <button class="btn btn-light-primary" data-bs-toggle="modal" data-bs-target="#maintenance-request-modal">
             <i class="bi bi-plus-lg"></i> New Request
         </button>
     </div>
 
-    <x-flash-common-errors />
-    <x-flash-message />
-
-    <div class="row g-5 mb-6">
+    <div class="row g-2 mb-2">
         <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Open</div><div class="fs-2 fw-bold text-warning">{{ $counts['open'] }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">In Progress</div><div class="fs-2 fw-bold text-primary">{{ $counts['inProgress'] }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Completed</div><div class="fs-2 fw-bold text-success">{{ $counts['completed'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">{{ __('default.in_progress') }}</div><div class="fs-2 fw-bold text-primary">{{ $counts['inProgress'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">{{ __('default.completed') }}</div><div class="fs-2 fw-bold text-success">{{ $counts['completed'] }}</div></div></div></div>
     </div>
 
     @forelse($requests as $maintenanceRequest)
-        <div class="card mb-4">
+        <div class="card mb-2">
             <div class="card-body">
                 <div class="d-flex justify-content-between gap-4">
                     <div>
@@ -59,7 +56,7 @@
             </div>
         </div>
     @empty
-        <div class="card"><div class="card-body text-center text-muted py-10">No maintenance requests found.</div></div>
+        <div class="card"><div class="card-body text-center text-muted py-10">{{ __('ui.no_maintenance_requests_found') }}</div></div>
     @endforelse
 
     @if($requests->hasPages())
@@ -75,16 +72,16 @@
             <div class="modal-body">
                 <div class="alert alert-info py-3">Submitting a request for your leased unit.</div>
                 <div class="row">
-                    <div class="col-md-6 mb-4"><label class="form-label required">Unit</label><select name="unit_id" class="form-select" required>@foreach($units as $unit)<option value="{{ $unit->id }}">{{ $unit->code }}</option>@endforeach</select></div>
-                    <div class="col-md-6 mb-4"><label class="form-label required">Category</label><select name="maintenance_request_category_id" class="form-select" required>@foreach($categories as $category)<option value="{{ $category->id }}">{{ $category->name }}</option>@endforeach</select></div>
+                    <div class="col-md-6 mb-4"><label class="form-label required">{{ __('default.unit') }}</label><select name="unit_id" class="form-select" required>@foreach($units as $unit)<option value="{{ $unit->id }}">{{ $unit->code }}</option>@endforeach</select></div>
+                    <div class="col-md-6 mb-4"><label class="form-label required">{{ __('default.category') }}</label><select name="maintenance_request_category_id" class="form-select" required>@foreach($categories as $category)<option value="{{ $category->id }}">{{ $category->name }}</option>@endforeach</select></div>
                 </div>
-                <div class="row"><div class="col-md-6 mb-4"><label class="form-label required">Priority</label><select name="priority" class="form-select" required>@foreach(\App\Enums\MaintenanceRequestPriorityEnum::cases() as $priority)<option value="{{ $priority->value }}">{{ $priority->label() }}</option>@endforeach</select></div></div>
-                <div class="mb-4"><label class="form-label required">Title</label><input name="title" class="form-control" placeholder="e.g. Leaking faucet in bathroom" value="{{ old('title') }}" required></div>
-                <div class="mb-4"><label class="form-label required">Description</label><textarea name="description" class="form-control" rows="4" placeholder="Describe the problem in detail — when it started, how severe it is, etc." required>{{ old('description') }}</textarea></div>
+                <div class="row"><div class="col-md-6 mb-4"><label class="form-label required">{{ __('default.priority') }}</label><select name="priority" class="form-select" required>@foreach(\App\Enums\MaintenanceRequestPriorityEnum::cases() as $priority)<option value="{{ $priority->value }}">{{ $priority->label() }}</option>@endforeach</select></div></div>
+                <div class="mb-4"><label class="form-label required">{{ __('default.title') }}</label><input name="title" class="form-control" placeholder="e.g. Leaking faucet in bathroom" value="{{ old('title') }}" required></div>
+                <div class="mb-4"><label class="form-label required">{{ __('default.description') }}</label><textarea name="description" class="form-control" rows="4" placeholder="Describe the problem in detail — when it started, how severe it is, etc." required>{{ old('description') }}</textarea></div>
                 <div class="mb-4"><label class="form-label">Photo <span class="text-muted">(optional)</span></label><input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png,.webp"><div class="form-text">JPG, PNG, or WEBP up to 5 MB.</div></div>
                 <div><label class="form-label">Preferred Schedule</label><input type="date" name="preferred_schedule" class="form-control" value="{{ old('preferred_schedule') }}"></div>
             </div>
-            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary"><i class="bi bi-send"></i> Submit Request</button></div>
+            <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">{{ __('default.cancel') }}</button><button class="btn btn-primary"><i class="bi bi-send"></i> Submit Request</button></div>
         </form>
     </div>
 </div>

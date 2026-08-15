@@ -26,7 +26,7 @@
         @if ($disableEdit)
             <a href="{{ route($routeName . '.edit', $id) }}"
                 class="btn btn-icon btn-light-primary btn-active-primary btn-sm w-35px h-35px"
-                aria-label="Edit" title="Edit">
+                aria-label="{{ __('default.edit') }}" title="{{ __('default.edit') }}">
                 <i class="bi bi-pencil-square fs-5"></i>
             </a>
         @endif

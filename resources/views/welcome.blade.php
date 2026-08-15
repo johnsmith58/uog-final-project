@@ -84,14 +84,14 @@
                                     {{ $request->request_date?->format('d M Y') }}</div>
                             </div><span
                                 class="badge badge-light-{{ $maintenanceStyles[$request->status->value] ?? 'secondary' }}">{{ $request->status->label() }}</span>
-                    </div>@empty<div class="text-center text-muted py-10">No open maintenance requests.</div>@endforelse
+                    </div>@empty<div class="text-center text-muted py-10">{{ __('default.no_open_maintenance_requests') }}</div>@endforelse
                     </div>
                 </div>
             </div>
             <div class="col-xl-6">
                 <div class="card h-100">
                     <div class="card-header">
-                        <h3 class="card-title">Recent Invoices</h3>
+                        <h3 class="card-title">{{ __('default.recent_invoices') }}</h3>
                     </div>
                     <div class="card-body pt-3">@forelse($recentInvoices as $invoice)
                         <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
@@ -104,14 +104,14 @@
                                 <div class="fw-bold">{{ $currency }}{{ number_format($invoice->amount) }}</div><span
                                     class="badge badge-light-{{ $invoiceStyles[$invoice->payment?->status?->value] ?? 'secondary' }}">{{ $invoice->payment?->status?->label() ?? 'Pending' }}</span>
                             </div>
-                    </div>@empty<div class="text-center text-muted py-10">No invoices found.</div>@endforelse
+                    </div>@empty<div class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</div>@endforelse
                     </div>
                 </div>
             </div>
         </div>
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">Property Overview</h3>
+                <h3 class="card-title">{{ __('default.property_overview') }}</h3>
             </div>
             <div class="card-body">
                 <div class="row g-5">
@@ -124,12 +124,12 @@
                                 <div class="text-muted fs-7 mb-4">{{ $propertyOccupied }} occupied · {{ $propertyTotal }} units
                                 </div>
                                 <div class="d-flex justify-content-between fs-7 mb-2">
-                                    <span>Occupancy</span><span>{{ $propertyRate }}%</span></div>
+                                    <span>{{ __('default.occupancy') }}</span><span>{{ $propertyRate }}%</span></div>
                                 <div class="progress h-8px">
                                     <div class="progress-bar bg-success" style="width:{{ $propertyRate }}%"></div>
                                 </div>
                             </div>
-                    </div>@empty<div class="text-center text-muted">No properties found.</div>@endforelse
+                    </div>@empty<div class="text-center text-muted">{{ __('default.no_properties_found') }}</div>@endforelse
                 </div>
             </div>
         </div>

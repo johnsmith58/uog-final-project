@@ -20,11 +20,11 @@
             <table class="table table-row-bordered align-middle">
                 <thead>
                     <tr class="text-muted fw-semibold fs-7 text-uppercase">
-                        <th class="ps-5">Description</th>
+                        <th class="ps-5">{{ __('default.description') }}</th>
                         <th>Month</th>
-                        <th>Amount</th>
-                        <th>Due Date</th>
-                        <th>Status</th>
+                        <th>{{ __('default.amount') }}</th>
+                        <th>{{ __('default.due_date') }}</th>
+                        <th>{{ __('default.status') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -38,7 +38,7 @@
                             <td><span class="badge badge-light-success">Paid</span></td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="text-center text-muted py-10">No invoices found.</td></tr>
+                        <tr><td colspan="5" class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>

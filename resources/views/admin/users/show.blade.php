@@ -20,7 +20,7 @@
             :permission="'user'">
 
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Profile Image</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.profile_image') }}</label>
                 <div class="col-lg-8">
                     @if (isset($user->profile_img_src))
                         <div class="w-[125px] h-[125px] rounded-full bg-slate-100 border-2 border-slate-300 mb-5">
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Phone Number</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.phone_number') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6 flex flex-row items-center">
                         {{ $user->phone_number ?? '--' }}
@@ -75,25 +75,25 @@
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Date of Birth</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.date_of_birth') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">{{ $user->dob?->format('d M Y') ?? '--' }}</span>
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Gender</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.gender') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">{{ $user->gender->name ?? '--' }}</span>
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Identification Number</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.identification_number') }}</label>
                 <div class="col-lg-8 fv-row">
                     <span class="fw-bold text-gray-800 fs-6">{{ $user->identification_number ?? '--' }}</span>
                 </div>
             </div>
             <div class="row mb-7">
-                <label class="col-lg-4 fw-semibold text-muted">Status</label>
+                <label class="col-lg-4 fw-semibold text-muted">{{ __('default.status') }}</label>
                 <div class="col-lg-8 fv-row">
                     <x-badge :status="$user->is_active" :value="['unlock', 'lock']" />
                 </div>
@@ -125,7 +125,7 @@
                     <table class="table table-row-dashed table-row-gray-300 gy-7">
                         <thead>
                             <tr class="fw-bolder fs-6 text-gray-800">
-                                <th>Name</th>
+                                <th>{{ __('default.name') }}</th>
                                 <th>Relationship Type</th>
                             </tr>
                         </thead>
@@ -223,7 +223,7 @@
         <div class="card mb-xl-5">
             <div class="card-header cursor-pointer">
                 <div class="card-title m-0">
-                    <h3 class="fw-bold m-0">Invoices</h3>
+                    <h3 class="fw-bold m-0">{{ __('default.invoices') }}</h3>
                 </div>
 
                 <div class="justify-content-end pt-5">
@@ -290,8 +290,8 @@
                                                     <thead class="table-light">
                                                         <tr>
                                                             <th>ID</th>
-                                                            <th>Name</th>
-                                                            <th>Description</th>
+                                                            <th>{{ __('default.name') }}</th>
+                                                            <th>{{ __('default.description') }}</th>
                                                             <th>Qty</th>
                                                             <th>Price</th>
                                                             <th>Disc</th>
@@ -332,7 +332,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr style="border-bottom: 1px solid #dee2e6 !important;">
-                                                            <td colspan="6" class="text-end"><strong>Total</strong>
+                                                            <td colspan="6" class="text-end"><strong>{{ __('ui.total') }}</strong>
                                                             </td>
                                                             <td colspan="2">
                                                                 <strong>
@@ -365,7 +365,7 @@
 
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="{{ __('default.close') }}">
                         <span class="svg-icon svg-icon-2x"></span>
                     </div>
                     <!--end::Close-->
@@ -374,7 +374,7 @@
                 <div class="modal-body">
                     <p class="text-gray-800 text-2xl mb-5 font-bold">{{ $user->name }}</p>
 
-                    <p class="text-gray-800 text-md border-b-2 mb-2">Profile Image</p>
+                    <p class="text-gray-800 text-md border-b-2 mb-2">{{ __('default.profile_image') }}</p>
                     <div class="w-full h-full rounded-md bg-slate-100 border-2 border-slate-300">
                         <img class="w-full h-full rounded-md"
                             src="{{ $user->profile_img_src ? asset($user->profile_img_src) : asset('backend/media/svg/avatars/placeholder.webp') }}"
@@ -383,7 +383,7 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{ __('default.close') }}</button>
                 </div>
             </div>
         </div>

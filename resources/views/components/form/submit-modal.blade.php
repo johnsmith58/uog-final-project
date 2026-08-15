@@ -13,7 +13,7 @@
 
                     <!--begin::Close-->
                     <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
-                        aria-label="Close">
+                        aria-label="{{ __('default.close') }}">
                         <i class="ki-duotone ki-cross fs-1"><span class="path1"></span><span class="path2"></span></i>
                     </div>
                     <!--end::Close-->
@@ -24,7 +24,7 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">{{ __('default.close') }}</button>
                     <button type="button" class="btn btn-primary modal-btn-submit">{{ $submitBtnTxt }}</button>
                 </div>
             </div>

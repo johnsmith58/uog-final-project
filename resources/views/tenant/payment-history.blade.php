@@ -11,18 +11,18 @@
 @endphp
 <div class="container">
     <x-tenant-portal-menu />
-    <h2 class="mb-6">Payment History</h2>
+    <h2 class="mb-6">{{ __('portal.payment_history') }}</h2>
 
-    <div class="row g-5 mb-6">
+    <div class="row g-2 mb-2">
         <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Total Paid</div><div class="fs-2 fw-bold text-success">{{ $currency }}{{ number_format($summary['totalPaid']) }}</div></div></div></div>
         <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Payments Made</div><div class="fs-2 fw-bold">{{ $summary['paymentsMade'] }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Verified</div><div class="fs-2 fw-bold text-primary">{{ $summary['verified'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">{{ __('default.verified') }}</div><div class="fs-2 fw-bold text-primary">{{ $summary['verified'] }}</div></div></div></div>
     </div>
 
     <div class="card">
         <div class="table-responsive">
             <table class="table table-row-bordered align-middle">
-                <thead><tr class="text-muted fw-semibold fs-7 text-uppercase"><th class="ps-5">Invoice</th><th>Amount</th><th>Method</th><th>Paid Date</th><th>Evidence</th><th>Status</th></tr></thead>
+                <thead><tr class="text-muted fw-semibold fs-7 text-uppercase"><th class="ps-5">{{ __('default.invoice') }}</th><th>{{ __('default.amount') }}</th><th>{{ __('ui.method') }}</th><th>{{ __('ui.paid_date') }}</th><th>{{ __('default.evidence') }}</th><th>{{ __('default.status') }}</th></tr></thead>
                 <tbody>
                     @forelse($payments as $payment)
                         <tr>
@@ -34,7 +34,7 @@
                             <td><span class="badge badge-light-{{ $styles[$payment->status->value] ?? 'secondary' }}">{{ $payment->status->label() }}</span></td>
                         </tr>
                     @empty
-                        <tr><td colspan="6" class="text-center text-muted py-10">No payment history found.</td></tr>
+                        <tr><td colspan="6" class="text-center text-muted py-10">{{ __('ui.no_payment_history_found') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>

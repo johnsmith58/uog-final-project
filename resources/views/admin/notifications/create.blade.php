@@ -61,7 +61,7 @@
                                     @checked(in_array($owner->id, old('recipient_ids', [])))>
                             </label>
                         @empty
-                            <div class="text-muted p-4">No property owners are available.</div>
+                            <div class="text-muted p-4">{{ __('ui.no_property_owners_available') }}</div>
                         @endforelse
                     </div>
                 </div>

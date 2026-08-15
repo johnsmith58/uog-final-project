@@ -9,7 +9,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="filterModalLabel"><span><i class="fa-solid fa-filter"></i></span> Filter
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('default.close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-5">
@@ -44,7 +44,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" id="resetDateRangeButton">Clear</button>
+                    <button type="button" class="btn btn-secondary" id="resetDateRangeButton">{{ __('room_owners.clear') }}</button>
                     <button type="button" class="btn btn-primary">Apply</button>
                 </div>
             </div>

@@ -16,7 +16,7 @@
         <div class="col-md-4">
             <div class="card bg-light-warning">
                 <div class="card-body">
-                    <div class="text-uppercase fs-7">Awaiting Review</div>
+                    <div class="text-uppercase fs-7">{{ __('ui.awaiting_review') }}</div>
                     <div class="fs-2 fw-bold">{{ $summary['pending_count'] }}</div>
                     <span>{{ $currency }}{{ number_format($summary['pending_amount'], 2) }} total</span>
                 </div>
@@ -25,16 +25,16 @@
         <div class="col-md-4">
             <div class="card bg-light-success">
                 <div class="card-body">
-                    <div class="text-uppercase fs-7">Verified</div>
-                    <div class="fs-2 fw-bold">{{ $summary['verified_count'] }}</div><span>Invoices created</span>
+                    <div class="text-uppercase fs-7">{{ __('default.verified') }}</div>
+                    <div class="fs-2 fw-bold">{{ $summary['verified_count'] }}</div><span>{{ __('ui.invoices_created') }}</span>
                 </div>
             </div>
         </div>
         <div class="col-md-4">
             <div class="card bg-light-danger">
                 <div class="card-body">
-                    <div class="text-uppercase fs-7">Rejected</div>
-                    <div class="fs-2 fw-bold">{{ $summary['rejected_count'] }}</div><span>Returned to owner</span>
+                    <div class="text-uppercase fs-7">{{ __('default.rejected') }}</div>
+                    <div class="fs-2 fw-bold">{{ $summary['rejected_count'] }}</div><span>{{ __('ui.returned_to_owner') }}</span>
                 </div>
             </div>
         </div>
@@ -63,7 +63,7 @@
                                 <div class="text-muted fst-italic mt-2">“{{ $payment->remark }}”</div>@endif
                     </div>
                 </div>
-                <div class="text-end"><span class="badge badge-light-warning">Pending Review</span>@if($evidence)<a
+                <div class="text-end"><span class="badge badge-light-warning">{{ __('ui.pending_review') }}</span>@if($evidence)<a
                     class="d-block text-primary mt-3" target="_blank" href="{{ asset($evidence->file_path) }}"><i
                 class="bi bi-download"></i> {{ $evidence->original_name ?? 'View evidence' }}</a>@endif
                 </div>
@@ -78,18 +78,18 @@
                     <input type="hidden" name="status" value="">
                     <button type="button" class="btn btn-sm btn-success payment-review-action"
                         data-status="verify">
-                        <i class="bi bi-check2-circle"></i> Verify & Create Invoice
+                        <i class="bi bi-check2-circle"></i> {{ __('ui.verify_create_invoice') }}
                     </button>
                     <button type="button" class="btn btn-sm btn-light-danger payment-review-action"
                         data-status="reject">
-                        <i class="bi bi-x-circle"></i> Reject Payment
+                        <i class="bi bi-x-circle"></i> {{ __('ui.reject_payment') }}
                     </button>
                 </form>
             </div>
         </div>
     </div>
     @empty <div class="card">
-        <div class="card-body text-center py-12 text-muted">No payments are waiting for review.</div>
+        <div class="card-body text-center py-12 text-muted">{{ __('ui.no_payments_waiting') }}</div>
     </div>@endforelse
     @if($pendingPayments->hasPages())
     <div class="d-flex justify-content-end">{{ $pendingPayments->links('pagination::bootstrap-4') }}</div>@endif

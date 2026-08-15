@@ -41,9 +41,9 @@
                     <form method="GET" action="{{ route('admin.invoices.index') }}" class="d-flex align-items-center gap-2">
                         @if ($selectedStatus)<input type="hidden" name="status" value="{{ $selectedStatus }}">@endif
                         <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px"
-                            data-control="select2" data-placeholder="All properties" data-width="220px"
-                            onchange="this.form.submit()"><option value="">All properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach</select>
-                        <label for="invoice-per-page" class="text-muted fs-7">Per page</label>
+                            data-control="select2" data-placeholder="{{ __('notifications.all_properties') }}" data-width="220px"
+                            onchange="this.form.submit()"><option value="">{{ __('notifications.all_properties') }}</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach</select>
+                        <label for="invoice-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
                         <select id="invoice-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">
                             @foreach ([10, 25, 50] as $option)<option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>@endforeach
                         </select>
@@ -89,7 +89,7 @@
 
                             <div class="modal fade" id="invoice-modal-{{ $invoice->id }}" tabindex="-1" aria-hidden="true">
                                 <div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
-                                    <div class="modal-header"><h3 class="modal-title">{{ __('default.invoice_details') }} — {{ $invoice->invoice_no }}</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+                                    <div class="modal-header"><h3 class="modal-title">{{ __('default.invoice_details') }} — {{ $invoice->invoice_no }}</h3><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('default.close') }}"></button></div>
                                     <div class="modal-body">
                                         <div class="row">
                                             <div class="col-md-6">
@@ -117,7 +117,7 @@
                                 </div></div>
                             </div>
                         @empty
-                            <tr><td colspan="9" class="text-center text-muted py-12">No invoices found.</td></tr>
+                            <tr><td colspan="9" class="text-center text-muted py-12">{{ __('default.no_invoices_found') }}</td></tr>
                         @endforelse
                     </tbody>
                 </table>

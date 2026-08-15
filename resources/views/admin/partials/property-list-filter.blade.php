@@ -1,7 +1,7 @@
 <div class="ms-3 min-w-200px">
     <select name="property_id" class="form-select form-select-solid" data-control="select2"
-        data-placeholder="All properties" data-allow-clear="true" data-width="220px"
-        aria-label="Filter by property" onchange="this.form.submit()">
+        data-placeholder="{{ __('notifications.all_properties') }}" data-allow-clear="true" data-width="220px"
+        aria-label="{{ __('ui.filter_by_property') }}" onchange="this.form.submit()">
         <option value=""></option>
         @foreach ($properties as $property)
             <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>

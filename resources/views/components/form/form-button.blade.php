@@ -14,7 +14,7 @@
         </button>
         <button class="btn btn-secondary btn-sm cancel" type="button"
             onclick="window.location.href='{{ $backRoute }}'">
-            <i class="fa fa-times" aria-hidden="true"></i> Cancel
+            <i class="fa fa-times" aria-hidden="true"></i> {{ __('default.cancel') }}
         </button>
     </div>
 </div>

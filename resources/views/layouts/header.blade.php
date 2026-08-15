@@ -10,7 +10,7 @@
 @endphp
 <div id="kt_header" style="" class="header align-items-stretch">
     <div class="container-fluid d-flex align-items-stretch justify-content-between">
-        <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show aside menu">
+        <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="{{ __('ui.show_aside_menu') }}">
             <div class="btn btn-icon btn-active-light-primary w-30px h-30px w-md-40px h-md-40px"
                 id="kt_aside_mobile_toggle">
                 <span class="svg-icon svg-icon-1">
@@ -184,7 +184,7 @@
                         <button type="button" class="menu-link px-5 w-100 border-0 bg-transparent text-start"
                             data-theme-toggle aria-pressed="false">
                             <i class="bi bi-sun-fill fs-4 me-3" data-theme-icon></i>
-                            <span data-theme-label>Light mode</span>
+                            <span data-theme-label>{{ __('ui.light_mode') }}</span>
                         </button>
                     </div>
                     <!--end::Theme menu item-->

@@ -12,14 +12,14 @@
     <x-tenant-portal-menu />
     <h2 class="mb-6">Contact &amp; Support</h2>
 
-    <div class="row g-5">
+    <div class="row g-2">
         <div class="col-lg-6">
             <div class="card h-100">
                 <div class="card-header"><div><h3 class="card-title">{{ $property?->name ?? 'Property Management' }}</h3>@if($unit)<div class="text-muted fs-7 mt-1">Unit {{ $unit->code }}</div>@endif</div></div>
                 <div class="card-body">
                     @if ($property)
                         <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span class="symbol-label bg-light"><i class="bi bi-telephone text-primary"></i></span></span><div><div class="text-muted fs-7">Hotline</div><div class="fw-semibold">@if($property->hotline)<a href="tel:{{ $property->hotline }}">{{ $property->hotline }}</a>@else — @endif</div></div></div>
-                        <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span class="symbol-label bg-light"><i class="bi bi-envelope text-primary"></i></span></span><div><div class="text-muted fs-7">Email</div><div class="fw-semibold">@if($property->email)<a href="mailto:{{ $property->email }}">{{ $property->email }}</a>@else — @endif</div></div></div>
+                        <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span class="symbol-label bg-light"><i class="bi bi-envelope text-primary"></i></span></span><div><div class="text-muted fs-7">{{ __('default.email') }}</div><div class="fw-semibold">@if($property->email)<a href="mailto:{{ $property->email }}">{{ $property->email }}</a>@else — @endif</div></div></div>
                         <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span class="symbol-label bg-light"><i class="bi bi-geo-alt text-primary"></i></span></span><div><div class="text-muted fs-7">Office</div><div class="fw-semibold">{{ $property->office ?: $property->address ?: '—' }}</div></div></div>
                         <div class="d-flex align-items-center gap-4"><span class="symbol symbol-40px"><span class="symbol-label bg-light"><i class="bi bi-clock text-primary"></i></span></span><div><div class="text-muted fs-7">Hours</div><div class="fw-semibold">{{ $property->hours ?: '—' }}</div></div></div>
                     @else

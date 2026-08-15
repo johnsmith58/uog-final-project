@@ -22,21 +22,21 @@
         </div>
         <div class="col-md-6 col-xl-3">
             <div class="card bg-light-warning">
-                <div class="card-body"><span>Pending Payment</span>
+                <div class="card-body"><span>{{ __('portal.pending_payment') }}</span>
                     <div class="fs-2 fw-bold">{{ $summary['pending'] }}</div>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
             <div class="card bg-light-info">
-                <div class="card-body"><span>Under Review</span>
+                <div class="card-body"><span>{{ __('ui.under_review') }}</span>
                     <div class="fs-2 fw-bold">{{ $summary['under_review'] }}</div>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-3">
             <div class="card bg-light-success">
-                <div class="card-body"><span>Invoice Created</span>
+                <div class="card-body"><span>{{ __('ui.invoice_created') }}</span>
                     <div class="fs-2 fw-bold">{{ $summary['invoiced'] }}</div>
                 </div>
             </div>
@@ -55,13 +55,13 @@
             <table class="table table-row-bordered align-middle gy-4 mb-0">
                 <thead class="text-uppercase text-gray-600 fw-semibold bg-light">
                     <tr>
-                        <th class="ps-5">Charge</th>
-                        <th>Owner</th>
-                        <th>Unit</th>
+                        <th class="ps-5">{{ __('ui.charge') }}</th>
+                        <th>{{ __('room_owners.owner') }}</th>
+                        <th>{{ __('default.unit') }}</th>
                         <th>Period</th>
-                        <th>Amount</th>
-                        <th>Due Date</th>
-                        <th>Status</th>
+                        <th>{{ __('default.amount') }}</th>
+                        <th>{{ __('default.due_date') }}</th>
+                        <th>{{ __('default.status') }}</th>
                     </tr>
                 </thead>
                 <tbody>@forelse($charges as $charge)
@@ -78,7 +78,7 @@
                                 class="badge badge-light-{{ $charge->status->value === 'paid' ? 'success' : ($charge->status->value === 'overdue' ? 'danger' : 'warning') }}">{{ $charge->status->label() }}</span>
                         </td>
                 </tr>@empty<tr>
-                        <td colspan="7" class="text-center text-muted py-10">No generated charges found.</td>
+                        <td colspan="7" class="text-center text-muted py-10">{{ __('ui.no_generated_charges_found') }}</td>
                     </tr>@endforelse
                 </tbody>
             </table>

@@ -28,7 +28,7 @@
             </div>
             <form method="GET" action="{{ route('admin.payments.index') }}" class="d-flex align-items-center gap-2">
                 @if ($selectedStatus)<input type="hidden" name="status" value="{{ $selectedStatus }}">@endif
-                <label for="payment-per-page" class="text-muted fs-7">Per page</label>
+                <label for="payment-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
                 <select id="payment-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">@foreach ([10, 25, 50] as $option)<option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>@endforeach</select>
             </form>
         </div></div>
@@ -49,11 +49,11 @@
                             @if ($payment->status === App\Enums\PaymentStatusEnum::PENDING)
                                 <button class="payment-status-update-btn custom-card custom-verify-card inline-flex items-center" data-status="verify" data-id="{{ $payment->id }}">
                                     <i class="bi bi-check2-circle fs-4 me-1" style="color: #389e0d;"></i>
-                                    <span>Verify</span>
+                                    <span>{{ __('default.verify') }}</span>
                                 </button>
                                 <button class="payment-status-update-btn custom-card custom-reject-card inline-flex items-center" data-status="reject" data-id="{{ $payment->id }}">
                                     <i class="bi bi-x-circle fs-4 me-1 text-red-500"></i>
-                                    <span>Reject</span>
+                                    <span>{{ __('default.reject') }}</span>
                                 </button>
                             @else
                                 <span class="text-muted">—</span>
@@ -61,7 +61,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="text-center text-muted py-12">No payments found.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-12">{{ __('ui.no_payments_found') }}</td></tr>
                 @endforelse
             </tbody>
         </table></div>

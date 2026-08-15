@@ -11,7 +11,7 @@
                     <div class="col-6 mb-5">
                         <label class="form-label required" for="unit-property">{{ __('default.property') }}</label>
                         <select name="property_id" id="unit-property" class="form-select form-select-solid" required>
-                            <option value="">Select property</option>
+                            <option value="">{{ __('notifications.select_property') }}</option>
                             @foreach ($properties as $property)
                                 <option value="{{ $property['id'] }}" @selected(old('property_id', isset($data) ? $data->property_id : null) === $property['id'])>{{ $property['name'] }}</option>
                             @endforeach
@@ -21,7 +21,7 @@
                     <div class="col-6 mb-5">
                         <label class="form-label required" for="unit-building">{{ __('default.building') }}</label>
                         <select name="building_id" id="unit-building" class="form-select form-select-solid" required disabled>
-                            <option value="">Select building</option>
+                            <option value="">{{ __('room_owners.select_building') }}</option>
                             @foreach ($buildings as $building)
                                 <option value="{{ $building['id'] }}" data-property-id="{{ $building['property_id'] }}" @selected(old('building_id', isset($data) ? $data->building_id : null) === $building['id'])>
                                     {{ $building['name'] }} ({{ $building['code'] }})

@@ -46,12 +46,12 @@
                             <input type="hidden" name="status" value="{{ $selectedStatus }}">
                         @endif
                         <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px"
-                            data-control="select2" data-placeholder="All properties" data-width="220px"
+                            data-control="select2" data-placeholder="{{ __('notifications.all_properties') }}" data-width="220px"
                             onchange="this.form.submit()">
-                            <option value="">All properties</option>
+                            <option value="">{{ __('notifications.all_properties') }}</option>
                             @foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach
                         </select>
-                        <label for="maintenance-request-per-page" class="text-muted fs-7">Per page</label>
+                        <label for="maintenance-request-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
                         <select id="maintenance-request-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">
                             @foreach ([12, 24, 48] as $option)
                                 <option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>
@@ -114,13 +114,13 @@
                         @method('PATCH')
                         <div class="modal-header">
                             <h3 class="modal-title">{{ __('default.update_request') }}</h3>
-                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('default.close') }}"></button>
                         </div>
                         <div class="modal-body">
                             <div class="mb-5">
                                 <label class="form-label required">{{ __('default.assign_staff') }}</label>
                                 <select name="assigned_user_id" class="form-select form-select-solid" data-control="select2" data-dropdown-parent="#maintenance-request-modal-{{ $maintenanceRequest->id }}">
-                                    <option value="">Not assigned</option>
+                                    <option value="">{{ __('ui.not_assigned') }}</option>
                                     @foreach ($staffMembers as $staff)
                                         <option value="{{ $staff->id }}" @selected($maintenanceRequest->assigned_user_id === $staff->id)>
                                             {{ $staff->name }} ({{ $staff->staff_id }})
@@ -150,7 +150,7 @@
             </div>@endcan
         @empty
             <div class="card">
-                <div class="card-body text-center py-15 text-gray-500">No maintenance requests found.</div>
+                <div class="card-body text-center py-15 text-gray-500">{{ __('ui.no_maintenance_requests_found') }}</div>
             </div>
         @endforelse
 

@@ -12,7 +12,7 @@
                     <h5 class="modal-title">
                         <span><i class="fa-solid fa-arrow-down-wide-short"></i></span> Sort
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ __('default.close') }}"></button>
                 </div>
                 <div class="modal-body">
                     <div class="grid grid-cols-2">
@@ -40,7 +40,7 @@
                                                     name="filter-sorty-by-column"
                                                     form=""
                                                 >
-                                                <label class="form-check-label text-base" for="dateAsc">Ascending</label>
+                                                <label class="form-check-label text-base" for="dateAsc">{{ __('ui.ascending') }}</label>
                                             </div>
                                             <div class="form-check mt-3">
                                                 <input type="radio"
@@ -54,7 +54,7 @@
                                                     name="filter-sorty-by-column"
                                                     form=""
                                                 >
-                                                <label class="form-check-label text-base" for="dateDesc">Descending</label>
+                                                <label class="form-check-label text-base" for="dateDesc">{{ __('ui.descending') }}</label>
                                             </div>
                                         @else
                                             <div class="text-gray-600 text-base mb-2">{{ $header['title'] }}</div>
@@ -96,7 +96,7 @@
 
                 <!-- Footer Buttons -->
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-light" id="clearSortButton">Reset</button>
+                    <button type="button" class="btn btn-light" id="clearSortButton">{{ __('ui.reset') }}</button>
                     <button type="button" class="btn btn-primary" id="applySortButton">Apply Now</button>
                 </div>
             </div>

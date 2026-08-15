@@ -7,7 +7,7 @@
 
             <input class="form-control form-control-solid form-input-date-component" name="{{ $inputName }}"
                 value="{{ old($inputName) ?? ($inputValue ? $inputValue->format($phpFormat) : '') }}"
-                placeholder="Select date" id="" @if($isRequired) required @endif />
+                placeholder="{{ __('ui.select_date') }}" id="" @if($isRequired) required @endif />
 
             <div class="fv-plugins-message-container invalid-feedback">
                 @error($inputName)

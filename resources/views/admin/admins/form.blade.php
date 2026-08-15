@@ -58,7 +58,7 @@
         <div class="card mb-3">
             <div class="card-header">
                 <h3 class="card-title">
-                    Employment Information
+                    {{ __('default.employment_information') }}
                 </h3>
             </div>
             
@@ -90,7 +90,7 @@
             </div>
             
             <div class="card-body">
-                <div class="alert alert-light-info py-3 mb-5">System login is available only for System Admin, Property Manager, and Assistant Property Manager staff roles.</div>
+                <div class="alert alert-light-info py-3 mb-5">{{ __('ui.staff_login_role_notice') }}</div>
                 <div class="row">
 
                     <x-form.input-text :input-title="__('default.username')" inputName="username" className="col-12" inputType="text"
@@ -119,10 +119,10 @@
     </div>
     <div class="col-12 col-xl-3 staff-form-sidebar">
         <div class="card mb-5">
-            <div class="card-header"><h3 class="card-title">Profile Photo</h3></div>
+            <div class="card-header"><h3 class="card-title">{{ __('ui.profile_photo') }}</h3></div>
             <div class="card-body">
                 <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="isset($data) ? $data->profile_img_src : null" :is-landscape="true" />
-                <div class="text-muted fs-7 mt-4">Accepted formats: JPG, PNG or GIF. Maximum size: 2 MB.</div>
+                <div class="text-muted fs-7 mt-4">{{ __('ui.accepted_image_formats') }}</div>
             </div>
         </div>
         <div class="card">
@@ -147,10 +147,10 @@
         <div class="card mt-3 d-none" id="assigned-properties-card">
             <div class="card-header align-items-center">
                 <div>
-                    <h3 class="card-title mb-1">Assigned Properties</h3>
-                    <div class="text-muted fs-7">Choose the properties this staff member can manage.</div>
+                    <h3 class="card-title mb-1">{{ __('ui.assigned_properties') }}</h3>
+                    <div class="text-muted fs-7">{{ __('ui.choose_staff_properties') }}</div>
                 </div>
-                <span class="badge badge-light-primary" id="assigned-properties-count">0 selected</span>
+                <span class="badge badge-light-primary" id="assigned-properties-count">{{ __('ui.selected_count', ['count' => 0]) }}</span>
             </div>
             <div class="card-body">
                 @php($selectedProperties = (array) old('property_ids', isset($data) ? $data->assignedProperties->pluck('id')->all() : []))
@@ -166,7 +166,7 @@
                     @empty
                         <div class="assigned-property-empty">
                             <i class="bi bi-buildings"></i>
-                            <span>No properties are available to assign.</span>
+                            <span>{{ __('ui.no_properties_to_assign') }}</span>
                         </div>
                     @endforelse
                 </div>
@@ -192,7 +192,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function updateAssignedPropertyCount() {
         const selectedCount = propertiesCard.querySelectorAll('input[name="property_ids[]"]:checked').length;
-        propertyCount.textContent = `${selectedCount} selected`;
+        propertyCount.textContent = @json(__('ui.selected_count', ['count' => '__COUNT__'])).replace('__COUNT__', selectedCount);
     }
 
     function updateSystemAccountVisibility() {

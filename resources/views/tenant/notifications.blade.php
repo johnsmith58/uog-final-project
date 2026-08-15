@@ -20,7 +20,7 @@
 <div class="container">
     <x-tenant-portal-menu />
     <div class="d-flex justify-content-between align-items-center mb-6">
-        <h2 class="mb-0">Notifications</h2>
+        <h2 class="mb-0">{{ __('notifications.notifications') }}</h2>
         @if($unreadCount)
             <form method="POST" action="{{ route('tenant.notifications.read') }}">@csrf<button class="btn btn-link">Mark all read</button></form>
         @endif

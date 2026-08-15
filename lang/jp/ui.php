@@ -1,0 +1,25 @@
+<?php
+
+return [
+    'profile_photo' => 'プロフィール写真', 'accepted_image_formats' => 'JPG、PNG、GIF形式（最大2MB）に対応しています。',
+    'assigned_properties' => '担当物件', 'choose_staff_properties' => 'このスタッフが管理できる物件を選択してください。', 'no_properties_to_assign' => '割り当て可能な物件がありません。',
+    'all_properties' => 'すべての物件', 'filter_by_property' => '物件で絞り込む', 'per_page' => '表示件数', 'records' => '件', 'method' => '方法',
+    'paid_date' => '支払日', 'reference' => '参照番号', 'view' => '表示', 'view_evidence' => '証明書類を表示', 'not_assigned' => '未割り当て', 'staff_member' => 'スタッフ',
+    'security_deposit' => '保証金', 'maintenance_fee' => '管理費', 'unit_details' => '部屋詳細', 'unit_number' => '部屋番号', 'owner_information' => '所有者情報',
+    'invoice_charge' => '請求書 / 請求項目', 'issued' => '発行日', 'total' => '合計', 'healthy' => '良好', 'moderate' => '普通', 'low' => '低い',
+    'ready_to_lease' => '賃貸可能', 'unavailable' => '利用不可', 'currently_running' => '現在有効', 'needs_immediate_attention' => '早急な対応が必要',
+    'plan_renewals' => '更新を計画', 'active_lease_deposits' => '有効契約の保証金', 'awaiting_review' => '審査待ち', 'pending_review' => '審査中',
+    'invoices_created' => '請求書作成済み', 'returned_to_owner' => '所有者へ返却', 'verify_create_invoice' => '承認して請求書を作成', 'reject_payment' => '支払いを却下',
+    'no_payments_waiting' => '審査待ちの支払いはありません。', 'no_payments_found' => '支払いが見つかりません。', 'no_invoices_found' => '請求書が見つかりません。',
+    'no_charges_found' => '請求項目が見つかりません。', 'no_tenants_found' => '入居者が見つかりません。', 'no_leases_found' => '賃貸契約が見つかりません。',
+    'no_units_found' => '部屋が見つかりません。', 'no_roles_found' => '役割が見つかりません。', 'no_property_owners_found' => '物件所有者が見つかりません。',
+    'no_maintenance_requests_found' => 'メンテナンス依頼が見つかりません。', 'no_generated_charges_found' => '生成済み請求が見つかりません。',
+    'no_lease_information_found' => '賃貸情報が見つかりません。', 'no_active_lease_found' => '有効な賃貸契約がありません。', 'no_payment_history_found' => '支払い履歴がありません。',
+    'no_property_owners_available' => '選択可能な物件所有者がいません。', 'close' => '閉じる', 'reset' => 'リセット', 'select' => '選択',
+    'ascending' => '昇順', 'descending' => '降順', 'light_mode' => 'ライトモード', 'show_aside_menu' => 'サイドメニューを表示',
+    'property_management_navigation' => '物件管理ナビゲーション', 'select_date' => '日付を選択', 'under_review' => '審査中', 'invoice_created' => '請求書作成済み',
+    'awaiting_review_status' => '審査待ち', 'pay' => '支払う', 'charge' => '請求項目', 'all_charges' => 'すべての請求項目', 'charge_payments' => '請求項目の支払い',
+    'invoice_payments' => '請求書の支払い', 'payment_history' => '支払い履歴', 'rent_invoices' => '賃料請求書', 'description' => '説明', 'property' => '物件',
+    'selected_count' => ':count件選択済み',
+    'staff_login_role_notice' => 'システムログインは、システム管理者、物件管理者、物件管理アシスタントのスタッフ役割でのみ利用できます。',
+];

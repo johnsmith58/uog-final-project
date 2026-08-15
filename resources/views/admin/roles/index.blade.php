@@ -7,7 +7,7 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-7">
             <div>
-                <h3 class="mb-1">Roles & Permissions</h3><span class="text-muted">Manage staff access across the property
+                <h3 class="mb-1 text-xl font-semibold">Roles & Permissions</h3><span class="text-muted">Manage staff access across the property
                     management system.</span>
             </div>@can('create_role')<button class="btn btn-light-primary" data-bs-toggle="modal"
             data-bs-target="#create-role-modal"><i class="bi bi-plus-lg"></i>Create Role</button>@endcan
@@ -20,7 +20,7 @@
                         <div class="d-flex justify-content-between align-items-center"><span
                                 class="badge badge-light-{{ $color }} fs-7">{{ $role->name }}</span>@can('update_role')<button
                                     data-bs-toggle="modal" data-bs-target="#edit-role-{{ $role->id }}"
-                                class="btn btn-sm btn-light-primary">Edit</button>@endcan</div>
+                                class="btn btn-sm btn-light-primary">{{ __('default.edit') }}</button>@endcan</div>
                         <p class="text-muted fs-7 mt-5 mb-5">
                             {{ $role->name === 'System Admin' ? 'Full system access and administration.' : 'Assigned access to relevant property management features.' }}
                         </p>
@@ -32,7 +32,7 @@
                     </div>
                 </div>
             </div>
-        @empty<div class="col-12 text-muted">No roles found.</div>@endforelse
+        @empty<div class="col-12 text-muted">{{ __('ui.no_roles_found') }}</div>@endforelse
         </div>
         <div class="card permissions-matrix-card">
             <div class="card-header px-7 py-6">
@@ -97,7 +97,7 @@
                         </div>
                     </div>
                     <div class="modal-footer"><button type="button" class="btn btn-light"
-                            data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Create Role</button></div>
+                            data-bs-dismiss="modal">{{ __('default.cancel') }}</button><button class="btn btn-primary">Create Role</button></div>
                 </form>
             </div>
     </div>@endcan
@@ -113,7 +113,7 @@
                         <div class="modal-body">
                             <div class="mb-5"><label class="form-label required">Role Name</label><input name="name"
                                     class="form-control" value="{{ $role->name }}" required></div><label
-                                class="form-label required">Permissions</label>
+                                class="form-label required">{{ __('default.permissions') }}</label>
                             <div class="row">@foreach($permissions as $permission)
                                 <div class="col-md-6 mb-3"><label class="form-check form-check-custom form-check-solid"><input
                                             class="form-check-input" type="checkbox" name="permissions[]"
@@ -123,7 +123,7 @@
                             </div>
                         </div>
                         <div class="modal-footer"><button type="button" class="btn btn-light"
-                                data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save Role</button></div>
+                                data-bs-dismiss="modal">{{ __('default.cancel') }}</button><button class="btn btn-primary">Save Role</button></div>
                     </form>
                 </div>
             </div>

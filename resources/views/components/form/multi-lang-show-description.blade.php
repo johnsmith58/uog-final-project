@@ -21,7 +21,7 @@
 
                         <!--begin::Close-->
                         <div class="btn btn-icon btn-sm btn-active-light-primary ms-2" data-bs-dismiss="modal"
-                            aria-label="Close">
+                            aria-label="{{ __('default.close') }}">
                             <i class="bi bi-x-lg"></i>
                         </div>
                         <!--end::Close-->

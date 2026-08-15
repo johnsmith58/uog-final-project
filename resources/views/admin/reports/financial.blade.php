@@ -15,42 +15,42 @@
         <div class="col-md-6 col-xl-2">
             <div class="card h-100 bg-primary text-white">
                 <div class="card-body"><i class="bi bi-currency-dollar fs-3"></i>
-                    <h4 class="mt-3 mb-1">Financial</h4><span class="fs-7">Revenue, invoices & payments</span>
+                    <h4 class="mt-3 mb-1">{{ __('default.financial') }}</h4><span class="fs-7">{{ __('default.financial_tab_description') }}</span>
                 </div>
             </div>
         </div>
         <div class="col-md-6 col-xl-2">
             <a href="{{ route('admin.reports.occupancy.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
                 <div class="card-body"><i class="bi bi-house text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">Occupancy</h5><span class="text-muted fs-7">Unit & building occupancy</span>
+                    <h5 class="mt-3 text-gray-900">{{ __('default.occupancy') }}</h5><span class="text-muted fs-7">Unit & building occupancy</span>
                 </div>
             </a>
         </div>
         <div class="col-md-6 col-xl-2">
             <a href="{{ route('admin.reports.lease.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
                 <div class="card-body"><i class="bi bi-file-earmark-text text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">Lease</h5><span class="text-muted fs-7">Lease status & expiry</span>
+                    <h5 class="mt-3 text-gray-900">{{ __('default.lease') }}</h5><span class="text-muted fs-7">Lease status & expiry</span>
                 </div>
             </a>
         </div>
         <div class="col-md-6 col-xl-2">
             <a href="{{ route('admin.reports.maintenance.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
                 <div class="card-body"><i class="bi bi-tools text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">Maintenance</h5><span class="text-muted fs-7">Requests by status</span>
+                    <h5 class="mt-3 text-gray-900">{{ __('default.maintenance') }}</h5><span class="text-muted fs-7">Requests by status</span>
                 </div>
             </a>
         </div>
         <div class="col-md-6 col-xl-2">
             <a href="{{ route('admin.reports.tenants.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
                 <div class="card-body"><i class="bi bi-people text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">Tenants</h5><span class="text-muted fs-7">Tenant demographics & rent</span>
+                    <h5 class="mt-3 text-gray-900">{{ __('default.tenants') }}</h5><span class="text-muted fs-7">{{ __('default.tenants_tab_description') }}</span>
                 </div>
             </a>
         </div>
         <div class="col-md-6 col-xl-2">
             <a href="{{ route('admin.reports.owner-portfolio.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
                 <div class="card-body"><i class="bi bi-building text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">Owner Portfolio</h5><span class="text-muted fs-7">Owner-wise unit & revenue</span>
+                    <h5 class="mt-3 text-gray-900">{{ __('default.owner_portfolio') }}</h5><span class="text-muted fs-7">Owner-wise unit & revenue</span>
                 </div>
             </a>
         </div>
@@ -139,13 +139,13 @@
                 <thead class="text-uppercase text-gray-600 fw-semibold bg-light">
                     <tr>
                         <th class="ps-5">Invoice ID</th>
-                        <th>Description</th>
-                        <th>Unit</th>
+                        <th>{{ __('default.description') }}</th>
+                        <th>{{ __('default.unit') }}</th>
                         <th>{{ __('default.type') }}</th>
                         <th>{{ __('default.amount') }}</th>
                         <th>{{ __('default.due_date') }}</th>
                         <th>{{ __('default.status') }}</th>
-                        <th>Paid Date</th>
+                        <th>{{ __('ui.paid_date') }}</th>
                     </tr>
                 </thead>
                 <tbody>
