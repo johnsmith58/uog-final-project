@@ -79,7 +79,7 @@ return [
     'myanmar' => 'မြန်မာ',
     'remember_me' => 'ကျွန်ုပ်ကို မှတ်ထားပါ',
 
-    //menus
+    // menus
     'main' => 'အဓိက',
     'dashboard' => 'ဒက်ရှ်ဘုတ်',
     'user_management' => 'အသုံးပြုသူစီမံခန့်ခွဲမှု',
@@ -262,4 +262,12 @@ return [
     'pending_balance' => 'ကျန်ရှိငွေ',
     'joined' => 'ဝင်ရောက်သည့်ရက်',
     'reports' => 'အစီရင်ခံစာများ',
+    'financial' => 'ဘဏ္ဍာရေး', 'occupancy' => 'နေထိုင်မှု', 'maintenance' => 'ပြုပြင်ထိန်းသိမ်းမှု', 'tenants' => 'အိမ်ငှားများ', 'owner_portfolio' => 'ပိုင်ရှင်ပိုင်ဆိုင်မှု',
+    'financial_tab_description' => 'ဝင်ငွေ၊ ငွေတောင်းခံလွှာနှင့် ပေးချေမှု', 'occupancy_tab_description' => 'အခန်းနှင့် အဆောက်အအုံ နေထိုင်မှုနှုန်း',
+    'lease_tab_description' => 'ငှားရမ်းမှုအခြေအနေနှင့် သက်တမ်းကုန်ဆုံးမှု', 'maintenance_tab_description' => 'အခြေအနေနှင့် အမျိုးအစားအလိုက် တောင်းဆိုမှု',
+    'tenants_tab_description' => 'အိမ်ငှားအချက်အလက်နှင့် ငှားရမ်းခ', 'owner_portfolio_tab_description' => 'ပိုင်ရှင်အလိုက် အခန်းနှင့် ဝင်ငွေ',
+    'admin_dashboard' => 'စီမံခန့်ခွဲသူ ဒက်ရှ်ဘုတ်', 'properties' => 'အိမ်ခြံမြေများ', 'buildings' => 'အဆောက်အအုံများ', 'occupied' => 'နေထိုင်နေသည်', 'available' => 'လွတ်နေသည်',
+    'this_month' => 'ယခုလ', 'pending_payments' => 'စောင့်ဆိုင်းနေသော ပေးချေမှုများ', 'open_maintenance' => 'ဖွင့်ထားသော ပြုပြင်ထိန်းသိမ်းမှု', 'open' => 'ဖွင့်ထားသည်',
+    'recent_invoices' => 'မကြာသေးမီ ငွေတောင်းခံလွှာများ', 'property_overview' => 'အိမ်ခြံမြေအနှစ်ချုပ်', 'occupancy' => 'နေထိုင်မှု',
+    'no_open_maintenance_requests' => 'ဖွင့်ထားသော ပြုပြင်ထိန်းသိမ်းမှု မရှိပါ။', 'no_invoices_found' => 'ငွေတောင်းခံလွှာ မတွေ့ပါ။', 'no_properties_found' => 'အိမ်ခြံမြေ မတွေ့ပါ။',
 ];

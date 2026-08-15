@@ -1,7 +1,7 @@
 @extends('layouts.master')
-@section('title', 'Dashboard')
-@section('breadcrumb', 'Admin Dashboard')
-@section('breadcrumb-info', 'Admin Dashboard')
+@section('title', __('default.dashboard'))
+@section('breadcrumb', __('default.admin_dashboard'))
+@section('breadcrumb-info', __('default.admin_dashboard'))
 @section('content')
     @php
         $currency = config('system.currency', '฿');
@@ -11,12 +11,12 @@
     @endphp
     <div class="container">
         <div class="row g-5 mb-7">
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Total Units</div><div class="fs-2 fw-bold mt-2">{{ $dashboard['totalUnits'] }}</div><div class="text-muted fs-7">{{ $dashboard['occupiedUnits'] }} occupied</div></div></div></div>
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Occupancy Rate</div><div class="fs-2 fw-bold text-primary mt-2">{{ $occupancyRate }}%</div><div class="text-muted fs-7">{{ $dashboard['availableUnits'] }} available</div></div></div></div>
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Revenue Collected</div><div class="fs-2 fw-bold text-success mt-2">{{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div><div class="text-muted fs-7">This month</div></div></div></div>
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Pending Payments</div><div class="fs-2 fw-bold text-warning mt-2">{{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div><div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} overdue</div></div></div></div>
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Properties</div><div class="fs-2 fw-bold mt-2">{{ $dashboard['propertyCount'] }}</div><div class="text-muted fs-7">{{ $dashboard['buildingCount'] }} buildings</div></div></div></div>
-            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Open Maintenance</div><div class="fs-2 fw-bold text-danger mt-2">{{ $dashboard['openMaintenanceCount'] }}</div><div class="text-muted fs-7">{{ $dashboard['urgentMaintenanceCount'] }} urgent</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_units') }}</div><div class="fs-2 fw-bold mt-2">{{ $dashboard['totalUnits'] }}</div><div class="text-muted fs-7">{{ $dashboard['occupiedUnits'] }} {{ __('default.occupied') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.occupancy_rate') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ $occupancyRate }}%</div><div class="text-muted fs-7">{{ $dashboard['availableUnits'] }} {{ __('default.available') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.revenue_collected') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div><div class="text-muted fs-7">{{ __('default.this_month') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.pending_payments') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div><div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} {{ __('default.overdue') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.properties') }}</div><div class="fs-2 fw-bold mt-2">{{ $dashboard['propertyCount'] }}</div><div class="text-muted fs-7">{{ $dashboard['buildingCount'] }} {{ __('default.buildings') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.open_maintenance') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ $dashboard['openMaintenanceCount'] }}</div><div class="text-muted fs-7">{{ $dashboard['urgentMaintenanceCount'] }} {{ __('default.urgent') }}</div></div></div></div>
         </div>
         <div class="row g-5 mb-7">
             <div class="col-xl-6"><div class="card h-100"><div class="card-header"><h3 class="card-title">Open Maintenance Requests</h3><div class="card-toolbar text-muted">{{ $dashboard['openMaintenanceCount'] }} open</div></div><div class="card-body pt-3">@forelse($maintenanceRequests as $request)<div class="d-flex justify-content-between align-items-center p-4 mb-3 bg-light rounded"><div><div class="fw-bold">{{ $request->title }}</div><div class="text-muted fs-7">{{ $request->unit?->code ?? '—' }} · {{ $request->request_date?->format('d M Y') }}</div></div><span class="badge badge-light-{{ $maintenanceStyles[$request->status->value] ?? 'secondary' }}">{{ $request->status->label() }}</span></div>@empty<div class="text-center text-muted py-10">No open maintenance requests.</div>@endforelse</div></div></div>

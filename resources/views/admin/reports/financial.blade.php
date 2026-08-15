@@ -10,7 +10,8 @@
         $statusStyles = ['paid' => 'success', 'overdue' => 'danger', 'cancelled' => 'secondary', 'partially_paid' => 'info'];
 @endphp
 <div class="container">
-    <div class="row g-4 mb-7">
+    @include('admin.reports.navigation', ['active' => 'financial'])
+    <div class="d-none">
         <div class="col-md-6 col-xl-2">
             <div class="card h-100 bg-primary text-white">
                 <div class="card-body"><i class="bi bi-currency-dollar fs-3"></i>

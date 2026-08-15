@@ -80,7 +80,7 @@ return [
     'remember_me' => 'Remember Me',
     'identification_number' => 'Identification Number',
 
-    //menus
+    // menus
     'main' => 'Main',
     'dashboard' => 'Dashboard',
     'user_management' => 'User Management',
@@ -262,5 +262,13 @@ return [
     'revenue_collected' => 'Revenue Collected',
     'pending_balance' => 'Pending Balance',
     'joined' => 'Joined',
-    'reports' => 'Reports'
+    'reports' => 'Reports',
+    'financial' => 'Financial', 'occupancy' => 'Occupancy', 'maintenance' => 'Maintenance', 'tenants' => 'Tenants', 'owner_portfolio' => 'Owner Portfolio',
+    'financial_tab_description' => 'Revenue, invoices & payments', 'occupancy_tab_description' => 'Unit & building occupancy rates',
+    'lease_tab_description' => 'Lease status & expiry pipeline', 'maintenance_tab_description' => 'Requests by status & category',
+    'tenants_tab_description' => 'Tenant demographics & rent', 'owner_portfolio_tab_description' => 'Owner-wise unit & revenue data',
+    'admin_dashboard' => 'Admin Dashboard', 'properties' => 'Properties', 'buildings' => 'Buildings', 'occupied' => 'occupied', 'available' => 'available',
+    'this_month' => 'This month', 'pending_payments' => 'Pending Payments', 'open_maintenance' => 'Open Maintenance', 'open' => 'open',
+    'recent_invoices' => 'Recent Invoices', 'property_overview' => 'Property Overview', 'occupancy' => 'Occupancy',
+    'no_open_maintenance_requests' => 'No open maintenance requests.', 'no_invoices_found' => 'No invoices found.', 'no_properties_found' => 'No properties found.',
 ];

@@ -79,14 +79,14 @@ return [
     'myanmar' => 'ミャンマー',
     'remember_me' => 'ログイン状態を保持する',
 
-    //menus
+    // menus
     'main' => 'メイン',
     'dashboard' => 'ダッシュボード',
     'user_management' => 'ユーザー管理',
     'user' => 'ユーザー',
     'setting' => '設定',
     'audit_log' => '監査ログ',
-    
+
     'import_excel' => 'Excelをインポート',
     'export_excel' => 'Excelをエクスポート',
     'import' => 'インポート',
@@ -262,4 +262,12 @@ return [
     'pending_balance' => '未収残高',
     'joined' => '登録日',
     'reports' => 'レポート',
+    'financial' => '財務', 'occupancy' => '入居状況', 'maintenance' => 'メンテナンス', 'tenants' => '入居者', 'owner_portfolio' => '所有者ポートフォリオ',
+    'financial_tab_description' => '収益・請求書・支払い', 'occupancy_tab_description' => '部屋・建物の入居率',
+    'lease_tab_description' => '契約状況・満了予定', 'maintenance_tab_description' => 'ステータス・カテゴリー別依頼',
+    'tenants_tab_description' => '入居者情報・賃料', 'owner_portfolio_tab_description' => '所有者別部屋・収益データ',
+    'admin_dashboard' => '管理者ダッシュボード', 'properties' => '物件', 'buildings' => '建物', 'occupied' => '入居中', 'available' => '空室',
+    'this_month' => '今月', 'pending_payments' => '保留中の支払い', 'open_maintenance' => '未完了のメンテナンス', 'open' => '未完了',
+    'recent_invoices' => '最近の請求書', 'property_overview' => '物件概要', 'occupancy' => '入居状況',
+    'no_open_maintenance_requests' => '未完了のメンテナンス依頼はありません。', 'no_invoices_found' => '請求書が見つかりません。', 'no_properties_found' => '物件が見つかりません。',
 ];
