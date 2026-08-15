@@ -13,14 +13,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
     <!--end::Fonts-->
     <!--begin::Page Vendor Stylesheets(used by this page)-->
-    <link href="{{ asset('backend/plugins/custom/fullcalendar/fullcalendar.bundle.css') }}" rel="stylesheet"
+    <link id="theme-fullcalendar-stylesheet" href="{{ asset('backend/plugins/custom/fullcalendar/fullcalendar.bundle.css') }}" rel="stylesheet"
         type="text/css" />
     <!--end::Page Vendor Stylesheets-->
     <!--begin::Global Stylesheets Bundle(used by all pages)-->
-    <link href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('backend/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link id="theme-plugins-stylesheet" href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
+    <link id="theme-metronic-stylesheet" href="{{ asset('backend/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('backend/css/custom_style.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('backend/plugins/custom/vis-timeline/vis-timeline.bundle.css') }}" rel="stylesheet"
+    <link id="theme-vis-timeline-stylesheet" href="{{ asset('backend/plugins/custom/vis-timeline/vis-timeline.bundle.css') }}" rel="stylesheet"
         type="text/css" />
     {{--
     <link rel="stylesheet" href="{{ asset('backend/css/dataTables.bootstrap5.min.css') }}"> --}}
@@ -33,8 +33,35 @@
     <!--end::Global Stylesheets Bundle-->
     @stack('style')
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="{{ asset('backend/plugins/custom/datatables/datatables.bundle.css') }}" rel="stylesheet"
+    <link id="theme-datatables-stylesheet" href="{{ asset('backend/plugins/custom/datatables/datatables.bundle.css') }}" rel="stylesheet"
         type="text/css" />
+    <script>
+        (() => {
+            const theme = localStorage.getItem('dashboard-theme') || 'light';
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark-mode', isDark);
+
+            if (!isDark) {
+                return;
+            }
+
+            const darkStylesheets = [
+                'theme-fullcalendar-stylesheet',
+                'theme-plugins-stylesheet',
+                'theme-metronic-stylesheet',
+                'theme-vis-timeline-stylesheet',
+                'theme-datatables-stylesheet',
+            ];
+
+            darkStylesheets.forEach((id) => {
+                const stylesheet = document.getElementById(id);
+
+                if (stylesheet) {
+                    stylesheet.href = stylesheet.href.replace('.bundle.css', '.dark.bundle.css');
+                }
+            });
+        })();
+    </script>
     <script src="{{ asset('backend/plugins/custom/datatables/datatables.bundle.js') }}"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -108,6 +135,9 @@
 <body id="kt_body"
     class="header-fixed header-tablet-and-mobile-fixed toolbar-enabled toolbar-fixed aside-enabled aside-fixed"
     style="--kt-toolbar-height:55px;--kt-toolbar-height-tablet-and-mobile:55px">
+    <script>
+        document.body.classList.toggle('dark-mode', document.documentElement.classList.contains('dark-mode'));
+    </script>
     <!--begin::Main-->
     <!--begin::Root-->
     <div class="d-flex flex-column flex-root">
@@ -213,6 +243,56 @@
     <script src="{{ asset('backend/plugins/custom/tinymce/tinymce.bundle.js') }}"></script>
 
     <script src="https://cdn.jsdelivr.net/gh/mdbassit/Coloris@latest/dist/coloris.min.js"></script>
+    <script>
+        (() => {
+            const storageKey = 'dashboard-theme';
+            const stylesheetIds = [
+                'theme-fullcalendar-stylesheet',
+                'theme-plugins-stylesheet',
+                'theme-metronic-stylesheet',
+                'theme-vis-timeline-stylesheet',
+                'theme-datatables-stylesheet',
+            ];
+
+            const applyTheme = (theme) => {
+                const isDark = theme === 'dark';
+
+                document.documentElement.classList.toggle('dark-mode', isDark);
+                document.body.classList.toggle('dark-mode', isDark);
+
+                stylesheetIds.forEach((id) => {
+                    const stylesheet = document.getElementById(id);
+
+                    if (!stylesheet) {
+                        return;
+                    }
+
+                    const lightHref = stylesheet.href.replace('.dark.bundle.css', '.bundle.css');
+                    stylesheet.href = isDark
+                        ? lightHref.replace('.bundle.css', '.dark.bundle.css')
+                        : lightHref;
+                });
+
+                document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+                    toggle.setAttribute('aria-pressed', String(isDark));
+                    toggle.querySelector('[data-theme-label]').textContent = isDark ? 'Dark mode' : 'Light mode';
+                    toggle.querySelector('[data-theme-icon]').className = isDark
+                        ? 'bi bi-moon-stars-fill fs-4 me-3'
+                        : 'bi bi-sun-fill fs-4 me-3';
+                });
+            };
+
+            applyTheme(localStorage.getItem(storageKey) || 'light');
+
+            document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+                toggle.addEventListener('click', () => {
+                    const theme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+                    localStorage.setItem(storageKey, theme);
+                    applyTheme(theme);
+                });
+            });
+        })();
+    </script>
     <script>
         $('.show_confirm_delete').click(function (e) {
             e.preventDefault();

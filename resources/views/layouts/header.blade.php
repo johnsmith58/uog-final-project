@@ -180,6 +180,14 @@
                         <a href={{ route('admin.auth.user', Auth::user()->id) }} class="menu-link px-5">{{ __('default.my_profile') }}</a>
                     </div>
                     <!--end::Menu item-->
+                    <div class="menu-item px-5">
+                        <button type="button" class="menu-link px-5 w-100 border-0 bg-transparent text-start"
+                            data-theme-toggle aria-pressed="false">
+                            <i class="bi bi-sun-fill fs-4 me-3" data-theme-icon></i>
+                            <span data-theme-label>Light mode</span>
+                        </button>
+                    </div>
+                    <!--end::Theme menu item-->
                     <div class="menu-item px-5" data-kt-menu-trigger="hover" data-kt-menu-placement="left-start">
                         <a href="#" class="menu-link px-5">
                             <span class="menu-title position-relative">{{ __('default.language') }}
