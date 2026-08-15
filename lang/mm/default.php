@@ -270,4 +270,5 @@ return [
     'this_month' => 'ယခုလ', 'pending_payments' => 'စောင့်ဆိုင်းနေသော ပေးချေမှုများ', 'open_maintenance' => 'ဖွင့်ထားသော ပြုပြင်ထိန်းသိမ်းမှု', 'open' => 'ဖွင့်ထားသည်',
     'recent_invoices' => 'မကြာသေးမီ ငွေတောင်းခံလွှာများ', 'property_overview' => 'အိမ်ခြံမြေအနှစ်ချုပ်', 'occupancy' => 'နေထိုင်မှု',
     'no_open_maintenance_requests' => 'ဖွင့်ထားသော ပြုပြင်ထိန်းသိမ်းမှု မရှိပါ။', 'no_invoices_found' => 'ငွေတောင်းခံလွှာ မတွေ့ပါ။', 'no_properties_found' => 'အိမ်ခြံမြေ မတွေ့ပါ။',
+    'buildings_and_units' => 'အဆောက်အအုံများနှင့် အခန်းများ'
 ];

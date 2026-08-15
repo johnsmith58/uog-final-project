@@ -270,4 +270,5 @@ return [
     'this_month' => '今月', 'pending_payments' => '保留中の支払い', 'open_maintenance' => '未完了のメンテナンス', 'open' => '未完了',
     'recent_invoices' => '最近の請求書', 'property_overview' => '物件概要', 'occupancy' => '入居状況',
     'no_open_maintenance_requests' => '未完了のメンテナンス依頼はありません。', 'no_invoices_found' => '請求書が見つかりません。', 'no_properties_found' => '物件が見つかりません。',
+    'buildings_and_units' => '建物・住戸'
 ];
