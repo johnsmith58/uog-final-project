@@ -6,8 +6,6 @@
 
 @section('content')
     <div class="container">
-        <x-flash-common-errors />
-        <x-errors />
 
         <div class="nav nav-pills mb-7">
             <a class="btn btn-sm btn-primary"
@@ -22,27 +20,32 @@
             <div class="card-body py-5">
                 <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">Charge Payment Flow</div>
                 <div class="d-flex flex-wrap gap-3">
-                    <span class="badge badge-light-primary fs-7 p-3">1. Charge Types<br><small>Define
-                            templates</small></span>
-                    <span class="badge badge-light-warning fs-7 p-3">2. Auto-Generate<br><small>Create charges per
-                            period</small></span>
-                    <span class="badge badge-light-info fs-7 p-3">3. Owner Pays<br><small>Payment and
-                            evidence</small></span>
-                    <span class="badge badge-light-success fs-7 p-3">4. Invoice Created<br><small>Formal record
-                            issued</small></span>
+                    <span class="badge badge-light-primary fs-7 p-3">1. Charge Types Define
+                        templates</span>
+                    <span class="badge badge-light-warning fs-7 p-3">2. Auto-Generate Create charges per
+                        period</span>
+                    <span class="badge badge-light-info fs-7 p-3">3. Owner Pays Payment and
+                        evidence</span>
+                    <span class="badge badge-light-success fs-7 p-3">4. Invoice Created Formal record
+                        issued</span>
                 </div>
             </div>
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-5">
             <form method="GET" class="d-flex align-items-center gap-2">
-                <select name="property_id" class="form-select form-select-solid min-w-200px" onchange="this.form.submit()">
+                <select name="property_id" class="form-select form-select-solid min-w-200px" data-control="select2"
+                    data-placeholder="All properties" data-width="220px" onchange="this.form.submit()">
                     <option value="">All properties</option>
-                    @foreach ($properties as $property)<option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>@endforeach
+                    @foreach ($properties as $property)
+                        <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>
+                            {{ $property->name }}
+                    </option>@endforeach
                 </select>
                 <span class="text-muted text-nowrap">{{ $chargeTypes->total() }} configured</span>
             </form>
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-charge-type-modal"><i
+            <button type="button" class="btn btn-light-primary" data-bs-toggle="modal"
+                data-bs-target="#add-charge-type-modal"><i
                     class="bi bi-plus-lg"></i>{{ __('default.add_charge_type') }}</button>
         </div>
 
@@ -53,7 +56,8 @@
                                 class="bi bi-cash-stack text-primary fs-2"></i></span></div>
                     <div class="flex-grow-1">
                         <div class="d-flex align-items-center flex-wrap gap-2">
-                            <h4 class="mb-0">{{ $chargeType->name }}</h4><span class="badge badge-light-info">{{ $chargeType->property?->name ?? 'All properties' }}</span><span
+                            <h4 class="mb-0">{{ $chargeType->name }}</h4><span
+                                class="badge badge-light-info">{{ $chargeType->property?->name ?? 'All properties' }}</span><span
                                 class="badge badge-light-primary">{{ $chargeType->category }}</span>@if (!$chargeType->is_active)<span
                                 class="badge badge-light-secondary">Inactive</span>@endif
                         </div>
@@ -62,7 +66,8 @@
                             <span><strong>{{ config('system.currency', '฿') }}{{ number_format($chargeType->amount, 2) }}</strong>
                                 ·
                                 {{ $chargeType->frequency->label() }}</span><span>{{ $chargeType->basis->label() }}</span><span>{{ $chargeType->applies_to->label() }}</span><span>{{ $chargeType->charges_count }}
-                                {{ __('default.generated_charges') }}</span></div>
+                                {{ __('default.generated_charges') }}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -86,35 +91,49 @@
                 </div>
                 <div class="modal-body">
                     <div class="row g-4">
-                        <div class="col-12"><label class="form-label required">{{ __('default.property') }}</label><select
-                                class="form-select form-select-solid" name="property_id" required><option value="">Select property</option>@foreach ($properties as $property)
-                                <option value="{{ $property->id }}" @selected(old('property_id') === $property->id)>{{ $property->name }}</option>@endforeach
-                            </select></div>
-                        <div class="col-12"><label class="form-label required">{{ __('default.charge_name') }}</label><input
-                                class="form-control form-control-solid" name="name" value="{{ old('name') }}"
-                                placeholder="e.g. Monthly Parking Fee" required></div>
-                        <div class="col-md-6"><label class="form-label required">{{ __('default.category') }}</label><select
-                                class="form-select form-select-solid" name="category"
-                                required>@foreach ($categories as $category)
+                        <div class="col-12 mb-2">
+                            <label class="form-label required">{{ __('default.property') }}</label>
+                            <select class="form-select form-select-solid" name="property_id" required
+                                data-control="select2">
+                                <option value="">Select property</option>
+                                @foreach ($properties as $property)
+                                    <option value="{{ $property->id }}" @selected(old('property_id') === $property->id)>
+                                        {{ $property->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-12 mb-2">
+                            <label class="form-label required">{{ __('default.charge_name') }}</label>
+                            <input class="form-control form-control-solid" name="name" value="{{ old('name') }}"
+                                placeholder="e.g. Monthly Parking Fee" required>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label required">{{ __('default.category') }}</label>
+                            <select data-control="select2" class="form-select form-select-solid" name="category" required>
+                                @foreach ($categories as $category)
                                     <option value="{{ $category }}" @selected(old('category') === $category)>{{ $category }}
-                                </option>@endforeach
-                            </select></div>
-                        <div class="col-md-6"><label
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-2"><label
                                 class="form-label required">{{ __('default.frequency') }}</label><select
-                                class="form-select form-select-solid" name="frequency"
+                                class="form-select form-select-solid" name="frequency" data-control="select2"
                                 required>@foreach ($frequencies as $frequency)
                                 <option value="{{ $frequency->value }}">{{ $frequency->label() }}</option>@endforeach
                             </select></div>
-                        <div class="col-md-6"><label class="form-label required">{{ __('default.amount') }}
+                        <div class="col-md-6 mb-2"><label class="form-label required">{{ __('default.amount') }}
                                 ({{ config('system.currency', '฿') }})</label><input type="number" min="0" step="0.01"
                                 class="form-control form-control-solid" name="amount" value="{{ old('amount') }}" required>
                         </div>
-                        <div class="col-md-6"><label class="form-label required">{{ __('default.basis') }}</label><select
-                                class="form-select form-select-solid" name="basis" required>@foreach ($bases as $basis)
+                        <div class="col-md-6 mb-2"><label class="form-label required">{{ __('default.basis') }}</label><select
+                                class="form-select form-select-solid" data-control="select2" name="basis"
+                                required>@foreach ($bases as $basis)
                                 <option value="{{ $basis->value }}">{{ $basis->label() }}</option>@endforeach
                             </select></div>
-                        <div class="col-12"><label class="form-label required">{{ __('default.applies_to') }}</label><select
-                                class="form-select form-select-solid" name="applies_to"
+                        <div class="col-12 mb-2"><label class="form-label required">{{ __('default.applies_to') }}</label><select
+                                class="form-select form-select-solid" name="applies_to" data-control="select2"
                                 required>@foreach ($appliesToOptions as $appliesTo)
                                 <option value="{{ $appliesTo->value }}">{{ $appliesTo->label() }}</option>@endforeach
                             </select></div>

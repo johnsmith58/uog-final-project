@@ -55,11 +55,14 @@ class NotificationController extends Controller
 
     public function create(): View
     {
-        $propertyIds = auth()->user()->assignedProperties()->pluck('properties.id');
-        $restricted = auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]);
-        $owners = User::role(Role::$propertyOwner)->where('is_active', true)->when($restricted, fn ($query) => $query->forProperties($propertyIds))->orderBy('name')->get(['id', 'name']);
+        $user = auth()->user();
+        $propertyIds = $user->assignedProperties()->pluck('properties.id');
+        $restricted = $user->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]);
+        $owners = User::role(Role::$propertyOwner)->where('is_active', true)->when($restricted, fn ($query) => $query->forProperties($propertyIds))->orderBy('name')->get(['id', 'name', 'email']);
         $tenants = User::role(Role::$tenant)->where('is_active', true)->when($restricted, fn ($query) => $query->forProperties($propertyIds))->orderBy('name')->get(['id', 'name']);
-        $properties = Property::where('is_active', true)->orderBy('name')->get(['id', 'name']);
+        $properties = $user->hasRole(Role::$systemAdmin)
+            ? Property::query()->orderBy('name')->get(['id', 'name'])
+            : Property::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']);
 
         return view('admin.notifications.create', compact('owners', 'tenants', 'properties'));
     }

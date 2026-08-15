@@ -5,18 +5,6 @@
 @section('content')
 @php($currency = config('system.currency', '฿'))
 <div class="container">
-    <x-flash-common-errors /><x-errors />
-    <div class="card mb-7">
-        <div class="card-body py-5">
-            <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">Charge Payment Flow</div>
-            <div class="d-flex flex-wrap gap-3"><span class="badge badge-light-primary p-3">1. Charge
-                    Types<br><small>Define templates</small></span><span class="badge badge-light-warning p-3">2.
-                    Auto-Generate<br><small>Create instances per period</small></span><span
-                    class="badge badge-light-info p-3">3. Owner Pays<br><small>Submit payment and
-                        evidence</small></span><span class="badge badge-light-success p-3">4. Invoice
-                    Created<br><small>Formal record issued</small></span></div>
-        </div>
-    </div>
     <div class="nav nav-pills mb-7"><a class="btn btn-sm btn-light"
             href="{{ route('admin.charge-types.index') }}">{{ __('default.charge_types') }}</a><a
             class="btn btn-sm btn-primary ms-2"
@@ -24,7 +12,7 @@
             class="btn btn-sm btn-light ms-2"
             href="{{ route('admin.payment-review.index') }}">{{ __('default.payment_review') }} <span
                 class="badge badge-circle badge-light-warning ms-1">{{ $summary['under_review'] }}</span></a></div>
-    <div class="row g-5 mb-7">
+    <div class="row g-2 mb-4">
         <div class="col-md-6 col-xl-3">
             <div class="card">
                 <div class="card-body"><span class="text-muted">Total Charges</span>

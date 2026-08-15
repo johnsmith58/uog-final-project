@@ -1,5 +1,5 @@
 <td class="text-end action-td" style="white-space: nowrap;">
-    <div class="d-flex justify-content-end align-items-center gap-1">
+    <div class="d-flex justify-content-end align-items-center gap-2">
         @can("view_$permission")
         @if ($disableView)
             <a href="{{ route("$routeName.show", $id) }}"
@@ -25,19 +25,22 @@
         @can("update_$permission")
         @if ($disableEdit)
             <a href="{{ route($routeName . '.edit', $id) }}"
-                class="btn btn-icon btn-bg-primary btn-active-color-light btn-sm">
-                <i class="bi bi-pencil-square" style="color: white;"></i>
+                class="btn btn-icon btn-light-primary btn-active-primary btn-sm w-35px h-35px"
+                aria-label="Edit" title="Edit">
+                <i class="bi bi-pencil-square fs-5"></i>
             </a>
         @endif
 
         @endcan
         @canany(["delete_$permission", "del_$permission"])
         @if ($disableDelete)
-            <form action="{{ route("$routeName.destroy", $id) }}" style="display: inline;" method="POST">
+            <form action="{{ route("$routeName.destroy", $id) }}" class="d-inline-flex" method="POST">
                 @csrf
                 @method('DELETE')
-                <button class="btn btn-icon btn-bg-danger btn-active-color-light btn-sm show_confirm_delete">
-                    <i class="bi bi-trash3-fill" style="color: white;"></i>
+                <button type="submit"
+                    class="btn btn-icon btn-light-danger btn-active-danger btn-sm w-35px h-35px show_confirm_delete"
+                    aria-label="Delete" title="Delete">
+                    <i class="bi bi-trash3 fs-5"></i>
                 </button>
             </form>
         @endif

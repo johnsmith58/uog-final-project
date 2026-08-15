@@ -9,13 +9,15 @@ use Illuminate\View\Component;
 
 class InputDate extends Component
 {
-    public string $inputTitle;
+    public ?string $inputTitle;
 
     public string $inputName;
 
     public ?string $className;
 
     public ?string $format;
+
+    public string $phpFormat;
 
     public ?string $minYear;
 
@@ -31,7 +33,7 @@ class InputDate extends Component
      * Create a new component instance.
      */
     public function __construct(
-        string $inputTitle,
+        ?string $inputTitle = null,
         string $inputName,
         ?string $minYear = null,
         ?string $className = null,
@@ -47,6 +49,11 @@ class InputDate extends Component
         $this->minYear = $minYear;
         $this->maxNextYear = $maxNextYear ?? 0;
         $this->format = $format ?? 'YYYY/MM/DD';
+        $this->phpFormat = strtr($this->format, [
+            'YYYY' => 'Y',
+            'MM' => 'm',
+            'DD' => 'd',
+        ]);
         $this->inputValue = $inputValue;
         $this->isRequired = $isRequired;
         $this->allowFuture = $allowFuture;

@@ -18,7 +18,7 @@
         @can('create_notification')<a class="btn btn-primary" href="{{ route('admin.notifications.create') }}"><i class="bi bi-plus-lg"></i> {{ __('notifications.new_notification') }}</a>@endcan
     </div>
 
-    <div class="row g-5 mb-7">
+    <div class="row g-2 mb-4">
         <div class="col-md-6 col-xl-3"><div class="card bg-light-success h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('notifications.total_sent') }}</div><div class="fs-2x fw-bold text-success">{{ $stats['sent'] }}</div><div class="text-muted">{{ __('notifications.recipients_reached', ['count' => $stats['recipients']]) }}</div></div></div></div>
         <div class="col-md-6 col-xl-3"><div class="card bg-light-primary h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('notifications.scheduled') }}</div><div class="fs-2x fw-bold text-primary">{{ $stats['scheduled'] }}</div><div class="text-muted">{{ __('notifications.upcoming_deliveries') }}</div></div></div></div>
         <div class="col-md-6 col-xl-3"><div class="card bg-light-secondary h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('notifications.drafts') }}</div><div class="fs-2x fw-bold">{{ $stats['draft'] }}</div><div class="text-muted">{{ __('notifications.ready_to_send') }}</div></div></div></div>
@@ -32,7 +32,9 @@
                 <a class="btn btn-sm {{ request('status') === $value ? 'btn-primary' : 'btn-light' }} ms-1" href="{{ route('admin.notifications.index', ['status' => $value, 'property_id' => request('property_id')]) }}">{{ $label }} ({{ $stats[$value] }})</a>
             @endforeach
         </div>
-        <form class="d-flex flex-wrap gap-2"><select name="property_id" class="form-select min-w-200px" onchange="this.form.submit()"><option value="">All properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>@endforeach</select><div class="input-group w-100 w-md-350px"><span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span><input class="form-control border-start-0" name="search" value="{{ request('search') }}" placeholder="Search notifications..."></div></form>
+        <form class="d-flex flex-wrap gap-2"><select name="property_id" class="form-select min-w-200px"
+            data-control="select2" data-placeholder="All properties" data-width="220px"
+            onchange="this.form.submit()"><option value="">All properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>@endforeach</select><div class="input-group w-100 w-md-350px"><span class="input-group-text bg-white border-end-0"><i class="bi bi-search"></i></span><input class="form-control border-start-0" name="search" value="{{ request('search') }}" placeholder="Search notifications..."></div></form>
     </div>
 
     @forelse($notifications as $notification)

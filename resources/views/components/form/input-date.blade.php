@@ -1,10 +1,12 @@
 <div class="{{ $className }}">
     <div class="form-group">
+        @if($inputTitle)
         <label class="col-form-label @if($isRequired) required @endif fw-bold fs-6">{{ $inputTitle }}</label>
+        @endif
         <div class="fv-row fv-plugins-icon-container">
 
             <input class="form-control form-control-solid form-input-date-component" name="{{ $inputName }}"
-                value="{{ old($inputName) ?? ($inputValue ? $inputValue->format('Y/m/d') : '') }}"
+                value="{{ old($inputName) ?? ($inputValue ? $inputValue->format($phpFormat) : '') }}"
                 placeholder="Select date" id="" @if($isRequired) required @endif />
 
             <div class="fv-plugins-message-container invalid-feedback">

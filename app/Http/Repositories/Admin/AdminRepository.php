@@ -117,9 +117,19 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
 
     public function updateLoginUser(Model $model, array $data): Model
     {
-        $model->name = $data['name'];
+        $storeAttachmentService = new StoreAttachmentService;
 
-        $model->save();
+        if (($data['avatar_remove'] ?? false) === true || ($data['avatar_remove'] ?? null) === '1') {
+            $data['profile_img_src'] = null;
+        } elseif (isset($data['profile_img_src']) && $data['profile_img_src'] instanceof UploadedFile) {
+            $data['profile_img_src'] = $storeAttachmentService->storeFile($data['profile_img_src'], 'profiles-imgs');
+        } elseif (! isset($data['profile_img_src']) && isset($data['profile_img_src_current'])) {
+            $data['profile_img_src'] = $data['profile_img_src_current'];
+        }
+
+        unset($data['profile_img_src_current'], $data['avatar_remove']);
+
+        $model->fill($data)->save();
 
         return $model;
     }

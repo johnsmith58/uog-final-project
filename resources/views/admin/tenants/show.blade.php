@@ -7,15 +7,16 @@
 
         <div class="row">
             <div class="col-9">
-                <x-detail-view :model="$admin" :form-title="__('default.tenant_detail')" edit-route="admin.tenants.edit" :id="$admin->id"
-                    :permission="'tenant'">
+                <x-detail-view :model="$admin" :form-title="__('default.tenant_detail')" edit-route="admin.tenants.edit"
+                    :id="$admin->id" :permission="'tenant'">
                     <div class="row mb-7">
                         <label class="col-lg-4 fw-bold text-gray-800">{{ __('default.basic_information') }}</label>
                     </div>
 
                     <x-label-text :title="__('default.username')" :value="$admin->username" />
                     <x-label-text :title="__('default.name')" :value="$admin->name" />
-                    <x-label-text :title="__('default.date_of_birth')" :value="$admin->dob?->format(config('system.date_format'))" />
+                    <x-label-text :title="__('default.date_of_birth')"
+                        :value="$admin->dob?->format(config('system.date_format'))" />
                     <x-label-text :title="__('default.gender')" :value="$admin->gender?->label()" />
                     <x-label-text :title="__('default.nationality')" :value="$admin->nationality" />
                     <x-label-text :title="__('default.identification_number')" :value="$admin->identification_number" />
@@ -34,10 +35,18 @@
 
                 </x-detail-view>
             </div>
-            <div class="col-3">
+            <div class="col-lg-3">
                 <div class="card card-flush">
                     <div class="card-body text-center">
-                        <img class="rounded-2 h-200px w-full object-cover" src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                        <div class="symbol symbol-150px symbol-circle mb-5">
+                            <img src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}"
+                                alt="{{ $admin->name }} profile photo" class="object-cover" />
+                        </div>
+                        <div class="fw-bold fs-4 text-gray-900">{{ $admin->name }}</div>
+                        <div class="text-muted mt-1">{{ $admin->position?->name ?? 'Staff member' }}</div>
+                        @if($admin->employment_status)
+                            <span class="badge badge-light-primary mt-4">{{ $admin->employment_status->label() }}</span>
+                        @endif
                     </div>
                 </div>
             </div>

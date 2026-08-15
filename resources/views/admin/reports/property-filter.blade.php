@@ -1,6 +1,10 @@
-<select name="property_id" class="form-select form-select-solid min-w-200px">
-    <option value="">All accessible properties</option>
-    @foreach($reportProperties as $property)
-        <option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>
-    @endforeach
-</select>
+<x-form.input-select
+    :is-plain-text="false"
+    :input-title="''"
+    inputName="property_id"
+    className="w-100"
+    optionKey="name"
+    :options="$reportProperties->toArray()"
+    :input-value="isset($selectedPropertyId) ? $selectedPropertyId : null"
+    :is-required="false"
+/>

@@ -4,7 +4,7 @@
 @section('breadcrumb-info', 'Staff List')
 @section('content')
     <div class="container md-full-container">
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-7">
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Total Staff</div><div class="fs-2 fw-bold mt-2">{{ $staffStats['total'] }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">Active</div><div class="fs-2 fw-bold text-success mt-2">{{ $staffStats['active'] }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">On Leave</div><div class="fs-2 fw-bold text-warning mt-2">{{ $staffStats['on_leave'] }}</div></div></div></div>
@@ -12,7 +12,21 @@
         </div>
         <div class="row g-5 mb-7">
             @forelse($roleStats as $role)
-                <div class="col-md-6 col-xl-4"><div class="card h-100"><div class="card-body d-flex align-items-center gap-4"><span class="symbol symbol-45px"><span class="symbol-label bg-light-primary text-primary"><i class="bi bi-shield-check fs-3"></i></span></span><div><div class="fw-bold fs-5">{{ $role['name'] }}</div><div class="text-muted fs-7">{{ $role['total'] }} staff · {{ $role['active'] }} active</div></div></div></div></div>
+                <div class="col-md-6 col-xl-4 mb-2">
+                    <div class="card h-100">
+                        <div class="card-body d-flex align-items-center gap-4">
+                            <span class="symbol symbol-45px">
+                                <span class="symbol-label bg-light-primary text-primary">
+                                    <i class="bi bi-shield-check fs-3"></i>
+                                </span>
+                            </span>
+                            <div>
+                                <div class="fw-bold fs-5">{{ $role['name'] }}</div>
+                                <div class="text-muted fs-7">{{ $role['total'] }} staff · {{ $role['active'] }} active</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             @empty
                 <div class="col-12 text-muted">No staff roles found.</div>
             @endforelse

@@ -5,16 +5,6 @@
 @section('content')
 @php($currency = config('system.currency', '฿'))
 <div class="container">
-    <x-flash-common-errors /><x-errors />
-    <div class="card mb-7">
-        <div class="card-body py-5">
-            <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">Charge Payment Flow</div>
-            <div class="d-flex flex-wrap gap-3"><span class="badge badge-light-primary p-3">1. Charge Types</span><span
-                    class="badge badge-light-warning p-3">2. Auto-Generate</span><span
-                    class="badge badge-light-info p-3">3. Owner Pays</span><span
-                    class="badge badge-light-success p-3">4. Admin Reviews & Invoice Created</span></div>
-        </div>
-    </div>
     <div class="nav nav-pills mb-7"><a class="btn btn-sm btn-light"
             href="{{ route('admin.charge-types.index') }}">{{ __('default.charge_types') }}</a><a
             class="btn btn-sm btn-light ms-2"
@@ -22,7 +12,7 @@
             class="btn btn-sm btn-primary ms-2"
             href="{{ route('admin.payment-review.index') }}">{{ __('default.payment_review') }} <span
                 class="badge badge-circle badge-light-warning ms-1">{{ $summary['pending_count'] }}</span></a></div>
-    <div class="row g-5 mb-7">
+    <div class="row g-2 mb-4">
         <div class="col-md-4">
             <div class="card bg-light-warning">
                 <div class="card-body">
@@ -79,15 +69,22 @@
                 </div>
             </div>
             <div class="border-top mt-5 pt-4">
-                <form method="POST" action="{{ route('admin.payments.update') }}" class="d-inline-flex gap-2">@csrf
-                    @method('PATCH')<input type="hidden" name="payment_id" value="{{ $payment->id }}"><input
-                        type="hidden" name="redirect_to" value="payment-review"><button name="status" value="verify"
-                        class="btn btn-sm btn-success"
-                        onclick="return confirm('Verify this payment and create an invoice?')"><i
-                            class="bi bi-check2-circle"></i> Verify & Create Invoice</button><button name="status"
-                        value="reject" class="btn btn-sm btn-light-danger"
-                        onclick="return confirm('Reject this payment?')"><i class="bi bi-x-circle"></i> Reject
-                        Payment</button></form>
+                <form method="POST" action="{{ route('admin.payments.update') }}"
+                    class="d-inline-flex flex-wrap gap-2 payment-review-action-form">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="payment_id" value="{{ $payment->id }}">
+                    <input type="hidden" name="redirect_to" value="payment-review">
+                    <input type="hidden" name="status" value="">
+                    <button type="button" class="btn btn-sm btn-success payment-review-action"
+                        data-status="verify">
+                        <i class="bi bi-check2-circle"></i> Verify & Create Invoice
+                    </button>
+                    <button type="button" class="btn btn-sm btn-light-danger payment-review-action"
+                        data-status="reject">
+                        <i class="bi bi-x-circle"></i> Reject Payment
+                    </button>
+                </form>
             </div>
         </div>
     </div>
@@ -98,3 +95,44 @@
     <div class="d-flex justify-content-end">{{ $pendingPayments->links('pagination::bootstrap-4') }}</div>@endif
 </div>
 @endsection
+
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.payment-review-action').forEach(function (button) {
+                button.addEventListener('click', function () {
+                    const form = button.closest('.payment-review-action-form');
+                    const status = button.dataset.status;
+                    const isVerify = status === 'verify';
+
+                    Swal.fire({
+                        title: isVerify ? 'Verify this payment?' : 'Reject this payment?',
+                        text: isVerify
+                            ? 'The payment will be verified and an invoice will be created.'
+                            : 'The payment will be rejected and returned to the property owner.',
+                        icon: isVerify ? 'question' : 'warning',
+                        showCancelButton: true,
+                        buttonsStyling: false,
+                        reverseButtons: true,
+                        focusCancel: !isVerify,
+                        confirmButtonText: isVerify ? 'Yes, verify payment' : 'Yes, reject payment',
+                        cancelButtonText: 'Cancel',
+                        customClass: {
+                            confirmButton: isVerify ? 'btn btn-success ms-3' : 'btn btn-danger ms-3',
+                            cancelButton: 'btn btn-light'
+                        }
+                    }).then(function (result) {
+                        if (!result.isConfirmed) {
+                            return;
+                        }
+
+                        form.querySelector('input[name="status"]').value = status;
+                        button.disabled = true;
+                        button.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+                        form.submit();
+                    });
+                });
+            });
+        });
+    </script>
+@endpush

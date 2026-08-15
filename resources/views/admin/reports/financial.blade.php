@@ -56,15 +56,11 @@
         </div>
     </div>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center mb-6 gap-3">
-        <h3 class="mb-0">{{ __('default.financial_report') }}</h3>
-        <form method="GET" action="{{ route('admin.reports.financial.index', request()->only('property_id', 'start_date', 'end_date')) }}"
-            class="d-flex flex-wrap align-items-center gap-2">@include('admin.reports.property-filter')<input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}"
-                class="form-control form-control-solid"><input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" class="form-control form-control-solid"><button class="btn btn-light-primary"><i
-                    class="bi bi-arrow-clockwise"></i>{{ __('default.refresh') }}</button></form>
-    </div>
+    <x-report-filter-card :title="__('default.financial_report')" subtitle="Track revenue, invoices and payment performance"
+        icon="bi-currency-dollar" :route="route('admin.reports.financial.index')" :start-date="$startDate"
+        :end-date="$endDate" :report-properties="$reportProperties" :selected-property-id="$selectedPropertyId" />
 
-    <div class="row g-5 mb-7">
+    <div class="row g-2 mb-4">
         <div class="col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
@@ -108,7 +104,7 @@
         </div>
     </div>
 
-    <div class="row g-5 mb-7">
+    <div class="row g-2 mb-2">
         <div class="col-xl-8">
             <div class="card h-100">
                 <div class="card-header">
@@ -127,7 +123,7 @@
         </div>
     </div>
 
-    <div class="card mb-7">
+    <div class="card mb-2">
         <div class="card-header">
             <h3 class="card-title">{{ __('default.revenue_by_property') }}</h3>
         </div>

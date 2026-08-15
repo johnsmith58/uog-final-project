@@ -83,7 +83,9 @@ class RoleController extends Controller
 
         $this->createFlash();
 
-        return redirect()->route("admin.roles.show", $role->id);
+        // return redirect()->route("admin.roles.show", $role->id);
+
+        return redirect()->back();
     }
 
     public function show(Role $role)
@@ -104,7 +106,9 @@ class RoleController extends Controller
 
         $this->updateFlash();
 
-        return redirect()->route("admin.roles.show", $role->id);
+        // return redirect()->route("admin.roles.show", $role->id);
+
+        return redirect()->back();
     }
 
     public function togglePermission(Request $request, Role $role, Permission $permission)

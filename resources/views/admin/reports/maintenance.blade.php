@@ -26,29 +26,23 @@
             <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.owner-portfolio.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-building text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Owner Portfolio</h5><span class="text-muted fs-7">Owner-wise unit & revenue data</span></div></a></div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-6 gap-3">
-            <h3 class="mb-0">{{ __('default.maintenance_report') }}</h3>
-            <form method="GET" action="{{ route('admin.reports.maintenance.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="d-flex flex-wrap gap-2">
-                @include('admin.reports.property-filter')
-                <input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}" class="form-control form-control-solid" aria-label="Start date">
-                <input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" min="{{ $startDate->format('Y-m-d') }}" class="form-control form-control-solid" aria-label="End date">
-                <button class="btn btn-light-primary"><i class="bi bi-arrow-clockwise"></i>{{ __('default.refresh') }}</button>
-            </form>
-        </div>
+        <x-report-filter-card :title="__('default.maintenance_report')" subtitle="Monitor maintenance requests, priorities and completion trends"
+            icon="bi-tools" :route="route('admin.reports.maintenance.index')" :start-date="$startDate"
+            :end-date="$endDate" :report-properties="$reportProperties" :selected-property-id="$selectedPropertyId" />
 
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-4">
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_requests') }}</div><div class="fs-2 fw-bold mt-2">{{ $requests->count() }}</div><div class="text-muted fs-7">All time</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.open_requests') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $openRequests->count() }}</div><div class="text-muted fs-7">{{ $pendingCount }} pending · {{ $inProgressCount }} in progress</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.completed') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $completedCount }}</div><div class="text-muted fs-7">Resolved</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.urgent') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ $urgentCount }}</div><div class="text-muted fs-7">Needs immediate action</div></div></div></div>
         </div>
 
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-4">
             <div class="col-xl-4"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.by_priority') }}</h3></div><div class="card-body"><div style="height:250px"><canvas id="maintenance-priority-chart"></canvas></div></div></div></div>
             <div class="col-xl-8"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.monthly_requests_vs_completions') }}</h3></div><div class="card-body"><div style="height:250px"><canvas id="maintenance-trend-chart"></canvas></div></div></div></div>
         </div>
 
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-2">
             <div class="col-xl-6"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.requests_by_category') }}</h3></div><div class="card-body"><div style="height:240px"><canvas id="maintenance-category-chart"></canvas></div></div></div></div>
             <div class="col-xl-6"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.submitted_by') }}</h3></div><div class="card-body"><div style="height:240px"><canvas id="maintenance-submitter-chart"></canvas></div></div></div></div>
         </div>

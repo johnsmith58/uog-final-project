@@ -55,10 +55,17 @@
 
                 </x-detail-view>
             </div>
-            <div class="col-3">
+            <div class="col-lg-3">
                 <div class="card card-flush">
                     <div class="card-body text-center">
-                        <img class="rounded-2 h-200px w-full object-cover" src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="">
+                        <div class="symbol symbol-150px symbol-circle mb-5">
+                            <img src="{{ asset($admin->profile_img_src ?? 'backend/media/svg/avatars/blank.svg') }}" alt="{{ $admin->name }} profile photo" class="object-cover" />
+                        </div>
+                        <div class="fw-bold fs-4 text-gray-900">{{ $admin->name }}</div>
+                        <div class="text-muted mt-1">{{ $admin->position?->name ?? 'Staff member' }}</div>
+                        @if($admin->employment_status)
+                            <span class="badge badge-light-primary mt-4">{{ $admin->employment_status->label() }}</span>
+                        @endif
                     </div>
                 </div>
             </div>

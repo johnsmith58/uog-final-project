@@ -7,39 +7,55 @@
         <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.leases" :title="__('default.lease_list')"
             :model-name="'Lease'" :permission="'lease'" :is-disable-bulk-actions="!auth()->user()->can('delete_lease')" :disable-export-excel="true" :disable-import-excel="true">
             <x-slot name="customFilters">
-                <select name="property_id" class="form-select form-select-solid ms-3 min-w-200px" onchange="this.form.submit()">
-                    <option value="">All properties</option>
-                    @foreach ($properties as $property)
-                        <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>
-                    @endforeach
-                </select>
-                <select name="lease_status" class="form-select form-select-solid ms-3 min-w-150px"
-                    onchange="this.form.submit()">
-                    <option value="">{{ __('default.all_statuses') }}</option>
-                    @foreach ($leaseStatuses as $status)
-                        <option value="{{ $status }}" @selected(request('lease_status') === $status)>{{ ucfirst($status) }}
-                        </option>
-                    @endforeach
-                </select>
-                <select name="tenant_id" class="form-select form-select-solid ms-3 min-w-200px"
-                    onchange="this.form.submit()">
-                    <option value="">{{ __('default.all_tenants') }}</option>
-                    @foreach ($tenants as $tenant)
-                        <option value="{{ $tenant['id'] }}" @selected(request('tenant_id') === $tenant['id'])>
-                            {{ $tenant['name'] }}</option>
-                    @endforeach
-                </select>
-                <select name="unit_id" class="form-select form-select-solid ms-3 min-w-150px" onchange="this.form.submit()">
-                    <option value="">{{ __('default.all_units') }}</option>
-                    @foreach ($units as $unit)
-                        <option value="{{ $unit['id'] }}" @selected(request('unit_id') === $unit['id'])>{{ $unit['code'] }}
-                        </option>
-                    @endforeach
-                </select>
-                @if (request()->filled('property_id') || request()->filled('lease_status') || request()->filled('tenant_id') || request()->filled('unit_id'))
-                    <a href="{{ route('admin.leases.index', request()->only('page', 'per_page', 'order_by', 'sort_by')) }}"
-                        class="btn btn-sm btn-light ms-3">{{ __('default.clear_filters') }}</a>
-                @endif
+                <div class="row">
+                    <div class="col">
+                        <select name="property_id" class="form-select form-select-solid ms-3 min-w-160px" data-control="select2"
+                            data-placeholder="All properties" data-width="160px" onchange="this.form.submit()">
+                            <option value="">All properties</option>
+                            @foreach ($properties as $property)
+                                <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col">
+                        <select name="lease_status" class="form-select form-select-solid ms-3 min-w-150px" data-control="select2"
+                            data-placeholder="{{ __('default.all_statuses') }}" data-width="180px" data-hide-search="true"
+                            onchange="this.form.submit()">
+                            <option value="">{{ __('default.all_statuses') }}</option>
+                            @foreach ($leaseStatuses as $status)
+                                <option value="{{ $status }}" @selected(request('lease_status') === $status)>{{ ucfirst($status) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col">
+                        <select name="tenant_id" class="form-select form-select-solid ms-3 min-w-140px" data-control="select2"
+                            data-placeholder="{{ __('default.all_tenants') }}" data-width="160px"
+                            onchange="this.form.submit()">
+                            <option value="">{{ __('default.all_tenants') }}</option>
+                            @foreach ($tenants as $tenant)
+                                <option value="{{ $tenant['id'] }}" @selected(request('tenant_id') === $tenant['id'])>
+                                    {{ $tenant['name'] }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col">
+                        <select name="unit_id" class="form-select form-select-solid ms-3 min-w-120px" data-control="select2"
+                            data-placeholder="{{ __('default.all_units') }}" data-width="160px" onchange="this.form.submit()">
+                            <option value="">{{ __('default.all_units') }}</option>
+                            @foreach ($units as $unit)
+                                <option value="{{ $unit['id'] }}" @selected(request('unit_id') === $unit['id'])>{{ $unit['code'] }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col">
+                        @if (request()->filled('property_id') || request()->filled('lease_status') || request()->filled('tenant_id') || request()->filled('unit_id'))
+                            <a href="{{ route('admin.leases.index', request()->only('page', 'per_page', 'order_by', 'sort_by')) }}"
+                                class="btn btn-sm btn-light ms-3">{{ __('default.clear_filters') }}</a>
+                        @endif
+                    </div>
+                </div>
             </x-slot>
             <x-slot name="tbody">
                 @foreach ($lists as $lease)

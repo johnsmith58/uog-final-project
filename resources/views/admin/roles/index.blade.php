@@ -9,37 +9,40 @@
             <div>
                 <h3 class="mb-1">Roles & Permissions</h3><span class="text-muted">Manage staff access across the property
                     management system.</span>
-            </div>@can('create_role')<button class="btn btn-primary" data-bs-toggle="modal"
+            </div>@can('create_role')<button class="btn btn-light-primary" data-bs-toggle="modal"
             data-bs-target="#create-role-modal"><i class="bi bi-plus-lg"></i>Create Role</button>@endcan
         </div>
-        <x-flash-common-errors /><x-flash-message />
-        <div class="row g-5 mb-7">@forelse($roles as $role)@php $color = $colors[$loop->index % count($colors)]; @endphp
-            <div class="col-md-6 col-xl-4">
+        <div class="row g-2 mb-7">
+            @forelse($roles as $role)@php $color = $colors[$loop->index % count($colors)]; @endphp
+            <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center"><span
-                                class="badge badge-light-{{ $color }} fs-7">{{ $role->name }}</span>@can('update_role')<button data-bs-toggle="modal" data-bs-target="#edit-role-{{ $role->id }}" class="btn btn-sm btn-light-primary">Edit</button>@endcan</div>
+                                class="badge badge-light-{{ $color }} fs-7">{{ $role->name }}</span>@can('update_role')<button
+                                    data-bs-toggle="modal" data-bs-target="#edit-role-{{ $role->id }}"
+                                class="btn btn-sm btn-light-primary">Edit</button>@endcan</div>
                         <p class="text-muted fs-7 mt-5 mb-5">
                             {{ $role->name === 'System Admin' ? 'Full system access and administration.' : 'Assigned access to relevant property management features.' }}
                         </p>
                         <div class="d-flex justify-content-between border-top pt-4 text-muted fs-7">
                             <span>{{ $role->users_count }}
                                 member{{ $role->users_count === 1 ? '' : 's' }}</span><span>{{ $role->permissions->count() }}
-                                permissions</span></div>
+                                permissions</span>
+                        </div>
                     </div>
                 </div>
             </div>
         @empty<div class="col-12 text-muted">No roles found.</div>@endforelse
         </div>
-        <div class="card">
-            <div class="card-header">
+        <div class="card permissions-matrix-card">
+            <div class="card-header px-7 py-6">
                 <div>
                     <h3 class="card-title">Permissions Matrix</h3><span class="text-muted fs-7">Role access by
                         permission.</span>
                 </div>
             </div>
-            <div class="table-responsive">
-                <table class="table table-row-bordered align-middle">
+            <div class="table-responsive px-7 pt-4 pb-7">
+                <table class="table table-row-bordered align-middle mb-0">
                     <thead>
                         <tr>
                             <th class="ps-5">Permission</th>@foreach($roles as $role)
@@ -51,15 +54,22 @@
                     <tbody>@foreach($permissionGroups as $group => $groupPermissions)
                         <tr class="bg-light">
                             <td colspan="{{ $roles->count() + 1 }}" class="ps-5 fw-bold text-uppercase text-muted fs-8">
-                                {{ $group }}</td>
+                                {{ $group }}
+                            </td>
                         </tr>@foreach($groupPermissions as $permission)
                             <tr>
                                 <td class="ps-5 font-monospace">{{ str($permission->name)->replace('_', ' › ') }}</td>
                                 @foreach($roles as $role)
-                                    <td class="text-center">@can('update_role')<input class="form-check-input permission-toggle" type="checkbox" data-url="{{ route('admin.roles.permissions.toggle', [$role, $permission]) }}" @checked($role->permissions->contains('name', $permission->name))>@else @if($role->permissions->contains('name', $permission->name))<i class="bi bi-check-circle-fill text-success"></i>@else<i class="bi bi-x-circle text-muted"></i>@endif @endcan</td>
+                                    <td class="text-center">@can('update_role')<input class="form-check-input permission-toggle"
+                                        type="checkbox"
+                                        data-url="{{ route('admin.roles.permissions.toggle', [$role, $permission]) }}"
+                                    @checked($role->permissions->contains('name', $permission->name))>@else
+                                                @if($role->permissions->contains('name', $permission->name))<i
+                                                class="bi bi-check-circle-fill text-success"></i>@else<i
+                                            class="bi bi-x-circle text-muted"></i>@endif @endcan</td>
                                 @endforeach
-                    </tr>
-                    @endforeach
+                            </tr>
+                        @endforeach
                     @endforeach
                     </tbody>
                 </table>
@@ -92,16 +102,40 @@
             </div>
     </div>@endcan
     @can('update_role')
-    @foreach($roles as $role)<div class="modal fade" id="edit-role-{{ $role->id }}" tabindex="-1"><div class="modal-dialog modal-lg"><form method="POST" action="{{ route('admin.roles.update', $role) }}" class="modal-content">@csrf @method('PUT')<div class="modal-header"><h3 class="modal-title">Edit Role</h3><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="mb-5"><label class="form-label required">Role Name</label><input name="name" class="form-control" value="{{ $role->name }}" required></div><label class="form-label required">Permissions</label><div class="row">@foreach($permissions as $permission)<div class="col-md-6 mb-3"><label class="form-check form-check-custom form-check-solid"><input class="form-check-input" type="checkbox" name="permissions[]" value="{{ $permission->name }}" @checked($role->permissions->contains('name', $permission->name))><span class="form-check-label font-monospace">{{ str($permission->name)->replace('_', ' › ') }}</span></label></div>@endforeach</div></div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save Role</button></div></form></div></div>
-    @endforeach
+        @foreach($roles as $role)
+            <div class="modal fade" id="edit-role-{{ $role->id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <form method="POST" action="{{ route('admin.roles.update', $role) }}" class="modal-content">@csrf @method('PUT')
+                        <div class="modal-header">
+                            <h3 class="modal-title">Edit Role</h3><button type="button" class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-5"><label class="form-label required">Role Name</label><input name="name"
+                                    class="form-control" value="{{ $role->name }}" required></div><label
+                                class="form-label required">Permissions</label>
+                            <div class="row">@foreach($permissions as $permission)
+                                <div class="col-md-6 mb-3"><label class="form-check form-check-custom form-check-solid"><input
+                                            class="form-check-input" type="checkbox" name="permissions[]"
+                                            value="{{ $permission->name }}" @checked($role->permissions->contains('name', $permission->name))><span
+                                            class="form-check-label font-monospace">{{ str($permission->name)->replace('_', ' › ') }}</span></label>
+                            </div>@endforeach
+                            </div>
+                        </div>
+                        <div class="modal-footer"><button type="button" class="btn btn-light"
+                                data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary">Save Role</button></div>
+                    </form>
+                </div>
+            </div>
+        @endforeach
     @endcan
 @endsection
 @push('scripts')
-<script>
-document.querySelectorAll('.permission-toggle').forEach((input) => input.addEventListener('change', async () => {
-    const previous = !input.checked;
-    const response = await fetch(input.dataset.url, {method: 'PATCH', headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content}, body: JSON.stringify({granted: input.checked ? 1 : 0})});
-    if (!response.ok) { input.checked = previous; alert('Unable to update this permission.'); }
-}));
-</script>
+    <script>
+        document.querySelectorAll('.permission-toggle').forEach((input) => input.addEventListener('change', async () => {
+            const previous = !input.checked;
+            const response = await fetch(input.dataset.url, { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content }, body: JSON.stringify({ granted: input.checked ? 1 : 0 }) });
+            if (!response.ok) { input.checked = previous; alert('Unable to update this permission.'); }
+        }));
+    </script>
 @endpush

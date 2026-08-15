@@ -2,13 +2,13 @@
 
 <x-errors />
 
-<div class="row pb-6 align-items-center" style="position: sticky; top: 5rem; z-index: 99; background:#f5f8fa; padding-top: 10px">
+<div class="row pb-6 align-items-center form-page-header" style="position: sticky; top: 5rem; z-index: 99; padding-top: 10px">
     @csrf
     <div class="col-auto me-auto">
         @if ($formTitle)
             <div style="width: 100%; height: 100%; justify-content: flex-start; align-items: center; gap: 20px; display: inline-flex">
                 <div>
-                    <span style="color: #464E5F; font-size: 24px; font-family: Poppins; font-weight: 600; word-wrap: break-word">{!! $formTitle !!} </span>
+                    <span class="form-page-header-title" style="font-size: 24px; font-family: Poppins; font-weight: 600; word-wrap: break-word">{!! $formTitle !!} </span>
                 </div>
                 @isset($customBadge)
                 {!! $customBadge !!}

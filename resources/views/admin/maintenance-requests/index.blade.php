@@ -16,10 +16,8 @@
     @endphp
 
     <div class="container">
-        <x-flash-common-errors />
-        <x-errors />
 
-        <div class="row g-5 mb-8 mt-3">
+        <div class="row g-2 mb-2 mt-3">
             @foreach (App\Enums\MaintenanceRequestStatusEnum::cases() as $status)
                 @php($style = $statusStyles[$status->value])
                 <div class="col-md-6 col-xl">
@@ -33,7 +31,7 @@
             @endforeach
         </div>
 
-        <div class="card mb-7">
+        <div class="card mb-4">
             <div class="card-body" style="padding: 1rem !important;">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div class="nav nav-pills gap-2">
@@ -47,7 +45,9 @@
                         @if ($selectedStatus)
                             <input type="hidden" name="status" value="{{ $selectedStatus }}">
                         @endif
-                        <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px" onchange="this.form.submit()">
+                        <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px"
+                            data-control="select2" data-placeholder="All properties" data-width="220px"
+                            onchange="this.form.submit()">
                             <option value="">All properties</option>
                             @foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach
                         </select>
@@ -64,7 +64,7 @@
 
         @forelse ($requests as $maintenanceRequest)
             @php($style = $statusStyles[$maintenanceRequest->status->value])
-            <div class="card mb-5">
+            <div class="card mb-2">
                 <div class="card-body p-7">
                     <div class="d-flex align-items-start gap-4">
                         <i class="bi {{ $style['icon'] }} fs-2 {{ $style['class'] }} mt-1"></i>
@@ -130,7 +130,7 @@
                             </div>
                             <div class="mb-5">
                                 <label class="form-label required">{{ __('default.status') }}</label>
-                                <select name="status" class="form-select form-select-solid">
+                                <select name="status" class="form-select form-select-solid" data-control="select2">
                                     @foreach (App\Enums\MaintenanceRequestStatusEnum::cases() as $status)
                                         <option value="{{ $status->value }}" @selected($maintenanceRequest->status === $status)>{{ $status->label() }}</option>
                                     @endforeach

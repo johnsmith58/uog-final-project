@@ -12,14 +12,14 @@
             <a class="btn btn-sm btn-primary ms-2" href="{{ route('admin.payments.index') }}">{{ __('default.payments') }}</a>
         </div>
 
-        <div class="row g-5 mb-8">
+        <div class="row g-2 mb-4">
             <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.total_billed') }}</div><div class="fs-2 fw-bold mt-2">{{ $currency }}{{ number_format($summary['total_billed'], 2) }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.collected') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $currency }}{{ number_format($summary['collected'], 2) }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.pending') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $currency }}{{ number_format($summary['pending'], 2) }}</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.overdue') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ $currency }}{{ number_format($summary['overdue'], 2) }}</div></div></div></div>
         </div>
 
-        <div class="card mb-7"><div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-3" style="padding: 1rem !important;">
+        <div class="card mb-4"><div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-3" style="padding: 1rem !important;">
             <div class="nav nav-pills gap-2">
                 <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.payments.index', ['per_page' => $perPage]) }}">{{ __('default.all') }}</a>
                 @foreach (App\Enums\PaymentStatusEnum::cases() as $status)

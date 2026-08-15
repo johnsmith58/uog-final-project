@@ -23,23 +23,18 @@
             <div class="col-md-6 col-xl-2"><a href="{{ route('admin.reports.owner-portfolio.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none"><div class="card-body"><i class="bi bi-building text-primary fs-3"></i><h5 class="mt-3 text-gray-900">Owner Portfolio</h5><span class="text-muted fs-7">Owner-wise unit & revenue data</span></div></a></div>
         </div>
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-6 gap-3">
-            <h3 class="mb-0">{{ __('default.tenants_report') }}</h3>
-            <form method="GET" action="{{ route('admin.reports.tenants.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="d-flex flex-wrap gap-2">
-                @include('admin.reports.property-filter')
-                <input type="date" name="start_date" value="{{ $startDate->format('Y-m-d') }}" class="form-control form-control-solid"><input type="date" name="end_date" value="{{ $endDate->format('Y-m-d') }}" class="form-control form-control-solid">
-                <button class="btn btn-light-primary"><i class="bi bi-arrow-clockwise"></i>{{ __('default.refresh') }}</button>
-            </form>
-        </div>
+        <x-report-filter-card :title="__('default.tenants_report')" subtitle="Explore tenant demographics, leases and rental activity"
+            icon="bi-people" :route="route('admin.reports.tenants.index')" :start-date="$startDate"
+            :end-date="$endDate" :report-properties="$reportProperties" :selected-property-id="$selectedPropertyId" />
 
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-4">
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_tenants') }}</div><div class="fs-2 fw-bold mt-2">{{ $tenants->count() }}</div><div class="text-muted fs-7">Registered</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.active_tenants') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $activeTenantCount }}</div><div class="text-muted fs-7">Currently leasing</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.nationalities') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ $nationalityData->count() }}</div><div class="text-muted fs-7">Diverse resident base</div></div></div></div>
             <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.average_monthly_rent') }}</div><div class="fs-2 fw-bold text-info mt-2">{{ $currency }}{{ number_format($averageRent) }}</div><div class="text-muted fs-7">Active leases</div></div></div></div>
         </div>
 
-        <div class="row g-5 mb-7">
+        <div class="row g-2 mb-2">
             <div class="col-xl-4"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.tenants_by_nationality') }}</h3></div><div class="card-body"><div style="height:250px"><canvas id="tenant-nationality-chart"></canvas></div></div></div></div>
             <div class="col-xl-8"><div class="card h-100"><div class="card-header"><h3 class="card-title">{{ __('default.tenant_rent_distribution') }}</h3></div><div class="card-body"><div style="height:250px"><canvas id="tenant-rent-chart"></canvas></div></div></div></div>
         </div>

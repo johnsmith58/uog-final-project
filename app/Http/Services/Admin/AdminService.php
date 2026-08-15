@@ -58,13 +58,15 @@ class AdminService implements AdminServiceInterface
     public function updateLoginUser(Model $model, array $data): Model|bool
     {
         try {
-            if ($data['oldpassword']) {
+            if (filled($data['oldpassword'] ?? null)) {
                 if (Hash::check($data['oldpassword'], $model->password)) {
                     $model->password = Hash::make($data['newpassword']);
                 } else {
                     return false;
                 }
             }
+
+            unset($data['oldpassword'], $data['newpassword'], $data['newpassword_confirmation']);
 
             return $this->repository->updateLoginUser($model, $data);
         } catch (Exception $e) {
