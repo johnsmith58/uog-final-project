@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeFrequencyEnum;
 use App\Models\Property;
@@ -25,7 +24,6 @@ class ChargeTypeRequest extends FormRequest
             'frequency' => ['required', new Enum(ChargeFrequencyEnum::class)],
             'amount' => ['required', 'numeric', 'min:0'],
             'basis' => ['required', new Enum(ChargeBasisEnum::class)],
-            'applies_to' => ['required', new Enum(ChargeAppliesToEnum::class)],
             'description' => ['nullable', 'string'],
         ];
     }

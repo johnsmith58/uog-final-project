@@ -191,7 +191,14 @@ return [
                     'default_params' => null,
                     'svg_icon' => '<i class="bi bi-bar-chart-line"></i>',
                     'permissions' => ['view_report'],
-                    'tags' => ['reports/financial'],
+                    'tags' => [
+                        'reports/financial',
+                        'reports/occupancy',
+                        'reports/lease',
+                        'reports/maintenance',
+                        'reports/tenants',
+                        'reports/owner-portfolio'
+                    ],
                     'menus' => [],
                 ],
             ],

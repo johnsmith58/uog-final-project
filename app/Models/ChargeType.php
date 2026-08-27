@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeFrequencyEnum;
 use App\Models\Traits\ScopedToAssignedProperties;
@@ -20,7 +19,6 @@ class ChargeType extends BaseModel
         'frequency',
         'amount',
         'basis',
-        'applies_to',
         'description',
         'is_active',
     ];
@@ -30,7 +28,6 @@ class ChargeType extends BaseModel
         return [
             'frequency' => ChargeFrequencyEnum::class,
             'basis' => ChargeBasisEnum::class,
-            'applies_to' => ChargeAppliesToEnum::class,
             'amount' => 'decimal:2',
             'is_active' => 'boolean',
         ];

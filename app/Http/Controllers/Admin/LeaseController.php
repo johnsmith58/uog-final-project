@@ -9,6 +9,7 @@ use App\Http\Interfaces\Repositories\Admin\LeaseRepositoryInterface;
 use App\Http\Interfaces\Services\Admin\LeaseServiceInterface;
 use App\Http\Requests\Admin\LeaseRequest;
 use App\Http\Requests\Admin\ListParamRequest;
+use App\Models\Building;
 use App\Models\Lease;
 use App\Models\Property;
 use App\Models\Role;
@@ -42,10 +43,11 @@ class LeaseController extends Controller
     {
         $tenants = $this->tenants();
         $units = Unit::query()->orderBy('code')->get()->toArray();
+        $buildings = Building::query()->orderBy('name')->get(['id', 'property_id', 'name', 'code'])->toArray();
         $properties = Property::query()->orderBy('name')->get(['id', 'name'])->toArray();
         $leaseStatuses = LeaseStatusEnum::values();
 
-        return view('admin.leases.create', compact('tenants', 'units', 'properties', 'leaseStatuses'));
+        return view('admin.leases.create', compact('tenants', 'units', 'buildings', 'properties', 'leaseStatuses'));
     }
 
     public function store(LeaseRequest $request)
@@ -67,10 +69,11 @@ class LeaseController extends Controller
     {
         $tenants = $this->tenants();
         $units = Unit::query()->orderBy('code')->get()->toArray();
+        $buildings = Building::query()->orderBy('name')->get(['id', 'property_id', 'name', 'code'])->toArray();
         $properties = Property::query()->orderBy('name')->get(['id', 'name'])->toArray();
         $leaseStatuses = LeaseStatusEnum::values();
 
-        return view('admin.leases.edit', compact('lease', 'tenants', 'units', 'properties', 'leaseStatuses'));
+        return view('admin.leases.edit', compact('lease', 'tenants', 'units', 'buildings', 'properties', 'leaseStatuses'));
     }
 
     public function update(LeaseRequest $request, Lease $lease)

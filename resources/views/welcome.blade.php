@@ -13,58 +13,76 @@
         <div class="row g-2 mb-2">
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.total_units') }}</div>
-                        <div class="fs-2 fw-bold mt-2">{{ $dashboard['totalUnits'] }}</div>
-                        <div class="text-muted fs-7">{{ $dashboard['occupiedUnits'] }} {{ __('default.occupied') }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-4 mb-2">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.occupancy_rate') }}</div>
-                        <div class="fs-2 fw-bold text-primary mt-2">{{ $occupancyRate }}%</div>
-                        <div class="text-muted fs-7">{{ $dashboard['availableUnits'] }} {{ __('default.available') }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-4 mb-2">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.revenue_collected') }}</div>
-                        <div class="fs-2 fw-bold text-success mt-2">
-                            {{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div>
-                        <div class="text-muted fs-7">{{ __('default.this_month') }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-4 mb-2">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.pending_payments') }}</div>
-                        <div class="fs-2 fw-bold text-warning mt-2">
-                            {{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div>
-                        <div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} {{ __('default.overdue') }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-4 mb-2">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.properties') }}</div>
-                        <div class="fs-2 fw-bold mt-2">{{ $dashboard['propertyCount'] }}</div>
-                        <div class="text-muted fs-7">{{ $dashboard['buildingCount'] }} {{ __('default.buildings') }}</div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-xl-4 mb-2">
-                <div class="card h-100">
-                    <div class="card-body">
-                        <div class="text-uppercase font-medium fs-7">{{ __('default.open_maintenance') }}</div>
-                        <div class="fs-2 fw-bold text-danger mt-2">{{ $dashboard['openMaintenanceCount'] }}</div>
-                        <div class="text-muted fs-7">{{ $dashboard['urgentMaintenanceCount'] }} {{ __('default.urgent') }}
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.total_units') }}</div>
+                            <div class="fs-2 fw-bold mt-2">{{ $dashboard['totalUnits'] }}</div>
+                            <div class="text-muted fs-7">{{ $dashboard['occupiedUnits'] }} {{ __('default.occupied') }}</div>
                         </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-primary"><i class="bi bi-grid-3x3-gap-fill fs-2 text-primary"></i></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-2">
+                <div class="card h-100">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.occupancy_rate') }}</div>
+                            <div class="fs-2 fw-bold text-primary mt-2">{{ $occupancyRate }}%</div>
+                            <div class="text-muted fs-7">{{ $dashboard['availableUnits'] }} {{ __('default.available') }}</div>
+                        </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-info"><i class="bi bi-pie-chart-fill fs-2 text-info"></i></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-2">
+                <div class="card h-100">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.revenue_collected') }}</div>
+                            <div class="fs-2 fw-bold text-success mt-2">
+                                {{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div>
+                            <div class="text-muted fs-7">{{ __('default.this_month') }}</div>
+                        </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-success"><i class="bi bi-cash-stack fs-2 text-success"></i></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-2">
+                <div class="card h-100">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.pending_payments') }}</div>
+                            <div class="fs-2 fw-bold text-warning mt-2">
+                                {{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div>
+                            <div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} {{ __('default.overdue') }}</div>
+                        </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-warning"><i class="bi bi-hourglass-split fs-2 text-warning"></i></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-2">
+                <div class="card h-100">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.properties') }}</div>
+                            <div class="fs-2 fw-bold mt-2">{{ $dashboard['propertyCount'] }}</div>
+                            <div class="text-muted fs-7">{{ $dashboard['buildingCount'] }} {{ __('default.buildings') }}</div>
+                        </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-primary"><i class="bi bi-buildings-fill fs-2 text-primary"></i></span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-xl-4 mb-2">
+                <div class="card h-100">
+                    <div class="card-body d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="text-uppercase font-medium fs-7">{{ __('default.open_maintenance') }}</div>
+                            <div class="fs-2 fw-bold text-danger mt-2">{{ $dashboard['openMaintenanceCount'] }}</div>
+                            <div class="text-muted fs-7">{{ $dashboard['urgentMaintenanceCount'] }} {{ __('default.urgent') }}
+                            </div>
+                        </div>
+                        <div class="symbol symbol-50px"><span class="symbol-label bg-light-danger"><i class="bi bi-tools fs-2 text-danger"></i></span></div>
                     </div>
                 </div>
             </div>

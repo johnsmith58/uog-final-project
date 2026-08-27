@@ -17,16 +17,16 @@
         </div>
 
         <div class="card mb-7">
-            <div class="card-body py-5">
+            <div class="card-body">
                 <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">Charge Payment Flow</div>
                 <div class="d-flex flex-wrap gap-3">
-                    <span class="badge badge-light-primary fs-7 p-3">1. Charge Types Define
+                    <span class="badge badge-light-primary fs-8 p-3">1. Charge Types Define
                         templates</span>
-                    <span class="badge badge-light-warning fs-7 p-3">2. Auto-Generate Create charges per
+                    <span class="badge badge-light-warning fs-8 p-3">2. Auto-Generate Create charges per
                         period</span>
-                    <span class="badge badge-light-info fs-7 p-3">3. Owner Pays Payment and
+                    <span class="badge badge-light-info fs-8 p-3">3. Owner Pays Payment and
                         evidence</span>
-                    <span class="badge badge-light-success fs-7 p-3">4. Invoice Created Formal record
+                    <span class="badge badge-light-success fs-8 p-3">4. Invoice Created Formal record
                         issued</span>
                 </div>
             </div>
@@ -65,7 +65,7 @@
                         <div class="d-flex flex-wrap gap-4 mt-3 fs-7">
                             <span><strong>{{ config('system.currency', '฿') }}{{ number_format($chargeType->amount, 2) }}</strong>
                                 ·
-                                {{ $chargeType->frequency->label() }}</span><span>{{ $chargeType->basis->label() }}</span><span>{{ $chargeType->applies_to->label() }}</span><span>{{ $chargeType->charges_count }}
+                                {{ $chargeType->frequency->label() }}</span><span>{{ $chargeType->basis->label() }}</span><span>{{ $chargeType->charges_count }}
                                 {{ __('default.generated_charges') }}</span>
                         </div>
                     </div>
@@ -131,11 +131,6 @@
                                 class="form-select form-select-solid" data-control="select2" name="basis"
                                 required>@foreach ($bases as $basis)
                                 <option value="{{ $basis->value }}">{{ $basis->label() }}</option>@endforeach
-                            </select></div>
-                        <div class="col-12 mb-2"><label class="form-label required">{{ __('default.applies_to') }}</label><select
-                                class="form-select form-select-solid" name="applies_to" data-control="select2"
-                                required>@foreach ($appliesToOptions as $appliesTo)
-                                <option value="{{ $appliesTo->value }}">{{ $appliesTo->label() }}</option>@endforeach
                             </select></div>
                         <div class="col-12"><label class="form-label">{{ __('default.description') }}</label><textarea
                                 class="form-control form-control-solid" name="description" rows="3"

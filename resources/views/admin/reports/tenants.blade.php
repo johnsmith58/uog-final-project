@@ -28,10 +28,10 @@
             :end-date="$endDate" :report-properties="$reportProperties" :selected-property-id="$selectedPropertyId" />
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_tenants') }}</div><div class="fs-2 fw-bold mt-2">{{ $tenants->count() }}</div><div class="text-muted fs-7">{{ __('default.registered') }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.active_tenants') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $activeTenantCount }}</div><div class="text-muted fs-7">Currently leasing</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.nationalities') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ $nationalityData->count() }}</div><div class="text-muted fs-7">Diverse resident base</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.average_monthly_rent') }}</div><div class="fs-2 fw-bold text-info mt-2">{{ $currency }}{{ number_format($averageRent) }}</div><div class="text-muted fs-7">Active leases</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.total_tenants') }}</div><div class="fs-2 fw-bold mt-2">{{ $tenants->count() }}</div><div class="text-muted fs-7">{{ __('default.registered') }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.active_tenants') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $activeTenantCount }}</div><div class="text-muted fs-7">Currently leasing</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.nationalities') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ $nationalityData->count() }}</div><div class="text-muted fs-7">Diverse resident base</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.average_monthly_rent') }}</div><div class="fs-2 fw-bold text-info mt-2">{{ $currency }}{{ number_format($averageRent) }}</div><div class="text-muted fs-7">Active leases</div></div></div></div>
         </div>
 
         <div class="row g-2 mb-2">
@@ -41,7 +41,7 @@
 
         <div class="card">
             <div class="card-header"><h3 class="card-title">{{ __('default.tenant_register') }}</h3></div>
-            <div class="table-responsive"><table class="table table-row-bordered align-middle gy-4 mb-0"><thead class="text-uppercase text-gray-600 fw-semibold bg-light"><tr><th class="ps-5">{{ __('default.tenant') }}</th><th>{{ __('default.nationality') }}</th><th>{{ __('default.occupation') }}</th><th>Phone</th><th>{{ __('default.unit') }}</th><th>{{ __('default.lease_status') }}</th><th>{{ __('default.monthly_rent_fee') }}</th><th>{{ __('default.registered') }}</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-row-bordered align-middle gy-4 mb-0 gy-7 gs-7"><thead class="text-uppercase text-gray-600 fw-semibold bg-light"><tr><th class="ps-5">{{ __('default.tenant') }}</th><th>{{ __('default.nationality') }}</th><th>{{ __('default.occupation') }}</th><th>Phone</th><th>{{ __('default.unit') }}</th><th>{{ __('default.lease_status') }}</th><th>{{ __('default.monthly_rent_fee') }}</th><th>{{ __('default.registered') }}</th></tr></thead><tbody>
                 @forelse($tenantRegister as $tenant)
                     @php
                         $lease = $tenant->leases->firstWhere('lease_status', \App\Enums\LeaseStatusEnum::ACTIVE) ?? $tenant->leases->sortByDesc('end_date')->first();

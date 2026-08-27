@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\LeaseStatusEnum;
+use App\Models\Building;
 use App\Models\Role;
 use App\Models\Unit;
 use App\Models\User;
@@ -20,6 +21,7 @@ class LeaseRequest extends FormRequest
     {
         return [
             'property_id' => ['required', 'uuid', 'exists:properties,id'],
+            'building_id' => ['required', 'uuid', 'exists:buildings,id'],
             'user_id' => ['required', 'uuid', 'exists:users,id'],
             'unit_id' => ['required', 'uuid', 'exists:units,id'],
             'lease_status' => ['required', new Enum(LeaseStatusEnum::class)],
@@ -41,8 +43,16 @@ class LeaseRequest extends FormRequest
             if ($this->unit_id && $this->property_id && ! Unit::query()
                 ->whereKey($this->unit_id)
                 ->where('property_id', $this->property_id)
+                ->where('building_id', $this->building_id)
                 ->exists()) {
-                $validator->errors()->add('unit_id', 'The selected unit does not belong to the selected property.');
+                $validator->errors()->add('unit_id', 'The selected unit does not belong to the selected property and building.');
+            }
+
+            if ($this->building_id && $this->property_id && ! Building::query()
+                ->whereKey($this->building_id)
+                ->where('property_id', $this->property_id)
+                ->exists()) {
+                $validator->errors()->add('building_id', 'The selected building does not belong to the selected property.');
             }
         }];
     }

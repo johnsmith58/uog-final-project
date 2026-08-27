@@ -11,50 +11,6 @@
 @endphp
 <div class="container">
     @include('admin.reports.navigation', ['active' => 'financial'])
-    <div class="d-none">
-        <div class="col-md-6 col-xl-2">
-            <div class="card h-100 bg-primary text-white">
-                <div class="card-body"><i class="bi bi-currency-dollar fs-3"></i>
-                    <h4 class="mt-3 mb-1">{{ __('default.financial') }}</h4><span class="fs-7">{{ __('default.financial_tab_description') }}</span>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 col-xl-2">
-            <a href="{{ route('admin.reports.occupancy.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
-                <div class="card-body"><i class="bi bi-house text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">{{ __('default.occupancy') }}</h5><span class="text-muted fs-7">Unit & building occupancy</span>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-6 col-xl-2">
-            <a href="{{ route('admin.reports.lease.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
-                <div class="card-body"><i class="bi bi-file-earmark-text text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">{{ __('default.lease') }}</h5><span class="text-muted fs-7">Lease status & expiry</span>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-6 col-xl-2">
-            <a href="{{ route('admin.reports.maintenance.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
-                <div class="card-body"><i class="bi bi-tools text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">{{ __('default.maintenance') }}</h5><span class="text-muted fs-7">Requests by status</span>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-6 col-xl-2">
-            <a href="{{ route('admin.reports.tenants.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
-                <div class="card-body"><i class="bi bi-people text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">{{ __('default.tenants') }}</h5><span class="text-muted fs-7">{{ __('default.tenants_tab_description') }}</span>
-                </div>
-            </a>
-        </div>
-        <div class="col-md-6 col-xl-2">
-            <a href="{{ route('admin.reports.owner-portfolio.index', request()->only('property_id', 'start_date', 'end_date')) }}" class="card h-100 text-decoration-none">
-                <div class="card-body"><i class="bi bi-building text-primary fs-3"></i>
-                    <h5 class="mt-3 text-gray-900">{{ __('default.owner_portfolio') }}</h5><span class="text-muted fs-7">Owner-wise unit & revenue</span>
-                </div>
-            </a>
-        </div>
-    </div>
 
     <x-report-filter-card :title="__('default.financial_report')" subtitle="Track revenue, invoices and payment performance"
         icon="bi-currency-dollar" :route="route('admin.reports.financial.index')" :start-date="$startDate"
@@ -64,7 +20,7 @@
         <div class="col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase text-muted fs-7">{{ __('default.total_billed') }}</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.total_billed') }}</div>
                     <div class="fs-2 fw-bold mt-2">{{ $currency }}{{ number_format($summary['total_billed'], 2) }}</div>
                     <div class="text-muted fs-7">All charges this month</div>
                 </div>
@@ -73,7 +29,7 @@
         <div class="col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase text-muted fs-7">{{ __('default.collected') }}</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.collected') }}</div>
                     <div class="fs-2 fw-bold text-success mt-2">
                         {{ $currency }}{{ number_format($summary['collected'], 2) }}</div>
                     <div class="text-muted fs-7">
@@ -85,7 +41,7 @@
         <div class="col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase text-muted fs-7">{{ __('default.pending') }}</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.pending') }}</div>
                     <div class="fs-2 fw-bold text-warning mt-2">
                         {{ $currency }}{{ number_format($summary['pending'], 2) }}</div>
                     <div class="text-muted fs-7">Outstanding balance</div>
@@ -95,7 +51,7 @@
         <div class="col-md-6 col-xl-3">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase text-muted fs-7">{{ __('default.overdue') }}</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.overdue') }}</div>
                     <div class="fs-2 fw-bold text-danger mt-2">
                         {{ $currency }}{{ number_format($summary['overdue'], 2) }}</div>
                     <div class="text-muted fs-7">Past-due balance</div>
@@ -135,8 +91,8 @@
             <h3 class="card-title">{{ __('default.invoice_detail_report') }}</h3>
         </div>
         <div class="table-responsive">
-            <table class="table table-row-bordered align-middle gy-4 mb-0">
-                <thead class="text-uppercase text-gray-600 fw-semibold bg-light">
+            <table class="table table-row-bordered align-middle gy-4 mb-0 gy-7 gs-7">
+                <thead class="text-uppercase text-gray-600 fw-semibold bg-light ">
                     <tr>
                         <th class="ps-5">Invoice ID</th>
                         <th>{{ __('default.description') }}</th>

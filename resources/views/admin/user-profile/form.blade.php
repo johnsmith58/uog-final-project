@@ -39,7 +39,7 @@
         <div class="card mb-5">
             <div class="card-header"><h3 class="card-title">{{ __('ui.profile_photo') }}</h3></div>
             <div class="card-body">
-                <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="$data->profile_img_src" :is-landscape="true" />
+                <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="$data->profile_img_src" :is-landscape="false" />
                 <div class="text-muted fs-7 mt-4">{{ __('ui.accepted_image_formats') }}</div>
             </div>
         </div>

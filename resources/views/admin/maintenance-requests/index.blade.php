@@ -23,7 +23,7 @@
                 <div class="col-md-6 col-xl">
                     <a href="{{ route('admin.maintenance-requests.index', ['status' => $status->value, 'property_id' => $selectedPropertyId]) }}" class="card h-100 border-0 text-decoration-none">
                         <div class="card-body py-6">
-                            <div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ $status->label() }}</div>
+                            <div class="text-uppercase fw-bold fs-6">{{ $status->label() }}</div>
                             <div class="fs-1 fw-bold mt-3 {{ $style['class'] }}">{{ $counts[$status->value] }}</div>
                         </div>
                     </a>

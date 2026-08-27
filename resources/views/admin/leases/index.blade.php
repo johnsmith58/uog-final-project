@@ -9,8 +9,8 @@
             <x-slot name="customFilters">
                 <div class="row">
                     <div class="col">
-                        <select name="property_id" class="form-select form-select-solid ms-3 min-w-160px" data-control="select2"
-                            data-placeholder="{{ __('notifications.all_properties') }}" data-width="160px" onchange="this.form.submit()">
+                        <select name="property_id" class="form-select form-select-solid ms-3 min-w-140px" data-control="select2"
+                            data-placeholder="{{ __('notifications.all_properties') }}" data-width="140px" onchange="this.form.submit()">
                             <option value="">{{ __('notifications.all_properties') }}</option>
                             @foreach ($properties as $property)
                                 <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>
@@ -18,8 +18,8 @@
                         </select>
                     </div>
                     <div class="col">
-                        <select name="lease_status" class="form-select form-select-solid ms-3 min-w-150px" data-control="select2"
-                            data-placeholder="{{ __('default.all_statuses') }}" data-width="180px" data-hide-search="true"
+                        <select name="lease_status" class="form-select form-select-solid ms-3 min-w-130px" data-control="select2"
+                            data-placeholder="{{ __('default.all_statuses') }}" data-width="130px" data-hide-search="true"
                             onchange="this.form.submit()">
                             <option value="">{{ __('default.all_statuses') }}</option>
                             @foreach ($leaseStatuses as $status)

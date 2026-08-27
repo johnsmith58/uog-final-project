@@ -27,10 +27,10 @@
             :end-date="$endDate" :report-properties="$reportProperties" :selected-property-id="$selectedPropertyId" />
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_owners') }}</div><div class="fs-2 fw-bold mt-2">{{ $owners->count() }}</div><div class="text-muted fs-7">Registered owners</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.total_units_owned') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $ownedUnits->count() }}</div><div class="text-muted fs-7">Owner-registered units</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.unassigned_units') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $unassignedUnits }}</div><div class="text-muted fs-7">No owner registered</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase text-muted fs-7">{{ __('default.average_units_per_owner') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ number_format($averageUnits, 1) }}</div><div class="text-muted fs-7">Portfolio size</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.total_owners') }}</div><div class="fs-2 fw-bold mt-2">{{ $owners->count() }}</div><div class="text-muted fs-7">Registered owners</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.total_units_owned') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $ownedUnits->count() }}</div><div class="text-muted fs-7">Owner-registered units</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.unassigned_units') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $unassignedUnits }}</div><div class="text-muted fs-7">No owner registered</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.average_units_per_owner') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ number_format($averageUnits, 1) }}</div><div class="text-muted fs-7">Portfolio size</div></div></div></div>
         </div>
 
         <div class="row g-2 mb-2">
@@ -40,7 +40,7 @@
 
         <div class="card">
             <div class="card-header"><h3 class="card-title">{{ __('default.owner_portfolio_summary') }}</h3></div>
-            <div class="table-responsive"><table class="table table-row-bordered align-middle gy-4 mb-0"><thead class="text-uppercase text-gray-600 fw-semibold bg-light"><tr><th class="ps-5">{{ __('room_owners.owner') }}</th><th>{{ __('room_owners.contact') }}</th><th>Units</th><th>Occupied</th><th>{{ __('default.active_leases') }}</th><th>{{ __('default.revenue_collected') }}</th><th>{{ __('default.pending_balance') }}</th><th>{{ __('default.joined') }}</th></tr></thead><tbody>
+            <div class="table-responsive"><table class="table table-row-bordered align-middle gy-4 mb-0 gy-7 gs-7"><thead class="text-uppercase text-gray-600 fw-semibold bg-light"><tr><th class="ps-5">{{ __('room_owners.owner') }}</th><th>{{ __('room_owners.contact') }}</th><th>Units</th><th>Occupied</th><th>{{ __('default.active_leases') }}</th><th>{{ __('default.revenue_collected') }}</th><th>{{ __('default.pending_balance') }}</th><th>{{ __('default.joined') }}</th></tr></thead><tbody>
                 @forelse($ownerRegister as $owner)
                     @php
                         $units = $owner->unitOwners->pluck('unit')->filter()->unique('id')->values();

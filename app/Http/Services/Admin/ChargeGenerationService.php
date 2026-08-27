@@ -2,6 +2,7 @@
 
 namespace App\Http\Services\Admin;
 
+use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeStatusEnum;
 use App\Models\Charge;
@@ -13,16 +14,22 @@ use Illuminate\Support\Str;
 
 class ChargeGenerationService
 {
-    public function generate(string $billingMonth, array $chargeTypeIds): int
+    public function generate(string $billingMonth, array $chargeTypeIds, array $target = []): int
     {
-        return DB::transaction(function () use ($billingMonth, $chargeTypeIds): int {
+        return DB::transaction(function () use ($billingMonth, $chargeTypeIds, $target): int {
             $period = Carbon::createFromFormat('Y-m', $billingMonth)->startOfMonth();
             $types = ChargeType::query()->where('is_active', true)->whereIn('id', $chargeTypeIds)->get();
             $owners = UnitOwner::query()->with('unit')->get();
+            $applyType = ChargeAppliesToEnum::from($target['apply_type']);
             $createdCount = 0;
 
             foreach ($types as $type) {
-                $eligibleOwners = $type->property_id ? $owners->where('property_id', $type->property_id) : $owners;
+                $eligibleOwners = match ($applyType) {
+                    ChargeAppliesToEnum::ALL_UNITS => $owners->where('property_id', $target['property_id'] ?? null),
+                    ChargeAppliesToEnum::PROPERTY => $owners->where('property_id', $target['property_id'] ?? null),
+                    ChargeAppliesToEnum::BUILDING => $owners->where('building_id', $target['building_id'] ?? null),
+                    ChargeAppliesToEnum::SELECTED_UNITS => $owners->where('unit_id', $target['unit_id'] ?? null),
+                };
                 foreach ($eligibleOwners as $owner) {
                     if (! $owner->unit) {
                         continue;

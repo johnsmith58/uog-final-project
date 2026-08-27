@@ -8,8 +8,8 @@ enum ChargeAppliesToEnum: string
 {
     use EnumLabelTrait;
 
-    case ALL_UNITS = 'all_units';
-    case PROPERTY = 'property';
+    // case PROPERTY = 'property';
     case BUILDING = 'building';
+    case ALL_UNITS = 'all_units';
     case SELECTED_UNITS = 'selected_units';
 }

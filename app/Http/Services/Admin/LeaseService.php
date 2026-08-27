@@ -18,7 +18,7 @@ class LeaseService implements LeaseServiceInterface
 
     public function store(array $data): Model
     {
-        unset($data['property_id']);
+        unset($data['property_id'], $data['building_id']);
 
         return DB::transaction(function () use ($data): Lease {
             $this->ensureUnitCanBeLeased($data['unit_id'], $data['lease_status']);
@@ -31,7 +31,7 @@ class LeaseService implements LeaseServiceInterface
 
     public function update(Model $model, array $data): Model
     {
-        unset($data['property_id']);
+        unset($data['property_id'], $data['building_id']);
 
         return DB::transaction(function () use ($model, $data): Lease {
             $previousUnitId = $model->unit_id;

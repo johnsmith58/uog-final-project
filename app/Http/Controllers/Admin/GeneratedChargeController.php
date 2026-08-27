@@ -6,8 +6,11 @@ use App\Enums\ChargeStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\GenerateChargesRequest;
 use App\Http\Services\Admin\ChargeGenerationService;
+use App\Models\Building;
 use App\Models\Charge;
 use App\Models\ChargeType;
+use App\Models\Property;
+use App\Models\Unit;
 
 class GeneratedChargeController extends Controller
 {
@@ -24,6 +27,9 @@ class GeneratedChargeController extends Controller
             ->paginate($perPage)
             ->withQueryString();
         $chargeTypes = ChargeType::query()->where('is_active', true)->orderBy('name')->get();
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
+        $buildings = Building::query()->orderBy('name')->get(['id', 'property_id', 'name', 'code']);
+        $units = Unit::query()->orderBy('code')->get(['id', 'property_id', 'building_id', 'code']);
         $summary = [
             'total' => Charge::query()->count(),
             'pending' => Charge::query()->where('status', ChargeStatusEnum::PENDING)->count(),
@@ -31,12 +37,16 @@ class GeneratedChargeController extends Controller
             'invoiced' => Charge::query()->whereHas('payments.invoice')->count(),
         ];
 
-        return view('admin.generated-charges.index', compact('charges', 'chargeTypes', 'summary', 'selectedStatus', 'perPage'));
+        return view('admin.generated-charges.index', compact('charges', 'chargeTypes', 'properties', 'buildings', 'units', 'summary', 'selectedStatus', 'perPage'));
     }
 
     public function store(GenerateChargesRequest $request)
     {
-        $count = $this->chargeGenerationService->generate($request->billing_month, $request->charge_type_ids);
+        $count = $this->chargeGenerationService->generate(
+            $request->billing_month,
+            $request->charge_type_ids,
+            $request->safe()->only(['apply_type', 'property_id', 'building_id', 'unit_id']),
+        );
 
         return redirect()->route('admin.generated-charges.index')
             ->with('alert-success', "{$count} charges generated. Existing charges for the same billing period were skipped.");

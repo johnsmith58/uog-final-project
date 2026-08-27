@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeFrequencyEnum;
 use App\Http\Controllers\Controller;
@@ -19,13 +18,12 @@ class ChargeTypeController extends Controller
             ->withCount('charges')
             ->when(request()->filled('property_id'), fn ($query) => $query->where('property_id', request('property_id')))
             ->latest()->paginate(12)->withQueryString();
-        $properties = Property::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']);
+        $properties = Property::query()->orderBy('name')->get(['id', 'name']);
         $frequencies = ChargeFrequencyEnum::cases();
         $bases = ChargeBasisEnum::cases();
-        $appliesToOptions = ChargeAppliesToEnum::cases();
         $categories = ['Parking', 'Maintenance', 'Utility', 'Insurance', 'Service', 'Rent', 'Penalty', 'Other'];
 
-        return view('admin.charge-types.index', compact('chargeTypes', 'frequencies', 'bases', 'appliesToOptions', 'categories', 'properties'));
+        return view('admin.charge-types.index', compact('chargeTypes', 'frequencies', 'bases', 'categories', 'properties'));
     }
 
     public function store(ChargeTypeRequest $request)
