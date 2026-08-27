@@ -2,10 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use App\Models\PaymentEvidence;
-use Illuminate\Support\Str;
 use App\Models\Payment;
+use App\Models\PaymentEvidence;
 use Illuminate\Database\Seeder;
 
 class PaymentEvidenceSeeder extends Seeder
@@ -31,9 +29,9 @@ class PaymentEvidenceSeeder extends Seeder
             for ($i = 0; $i < $evidenceCount; $i++) {
 
                 $img = fake()->randomElement([
-                    'storage/payment-evidence/payment-evidence-1.jpeg',
-                    'storage/payment-evidence/payment-evidence-2.png',
-                    'storage/payment-evidence/payment-evidence-3.jpg'
+                    'sample/payment-evidence/payment-evidence-1.jpeg',
+                    'sample/payment-evidence/payment-evidence-2.png',
+                    'sample/payment-evidence/payment-evidence-3.jpg',
                 ]);
 
                 PaymentEvidence::create([
@@ -44,7 +42,7 @@ class PaymentEvidenceSeeder extends Seeder
                         'bank-receipt',
                         'transfer-confirmation',
                         'mobile-payment-receipt',
-                    ]) . '.jpeg',
+                    ]).'.jpeg',
                     'file_size' => fake()->numberBetween(
                         100000,
                         3000000

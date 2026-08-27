@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Enums\UnitStatusEnum;
 use App\Models\Building;
 use App\Models\Unit;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class UnitSeeder extends Seeder
@@ -29,18 +28,17 @@ class UnitSeeder extends Seeder
                         'three_bedroom',
                     ]);
 
-                    Unit::create([
+                    $code = sprintf(
+                        '%s-%s-%02d%02d',
+                        $building->property->code,
+                        $building->code,
+                        $floor,
+                        $room
+                    );
+
+                    Unit::updateOrCreate(['code' => $code], [
                         'property_id' => $building->property_id,
                         'building_id' => $building->id,
-
-                        'code' => sprintf(
-                            '%s-%s-%02d%02d',
-                            $building->property->code,
-                            $building->code,
-                            $floor,
-                            $room
-                        ),
-
                         'floor' => $floor,
                         'unit_type' => $unitType,
                         'area' => fake()->randomFloat(2, 500, 1800),

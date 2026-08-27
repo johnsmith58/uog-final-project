@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -14,9 +13,8 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        //office account
-        $users = [
-            //office
+        // office account
+        $officeRoles = [
             'System Admin',
             'Property Manager',
             'Assistant Property Manager',
@@ -27,28 +25,28 @@ class UserSeeder extends Seeder
             'Cleaner',
             'Customer Service Officer',
             'Technician',
-
-            //customer
-            'Landlord',
-            'Tenant'
         ];
 
-        foreach($users as $index => $user)
-        {
+        foreach ($officeRoles as $index => $role) {
             User::factory()->create([
-                "username" => strtolower(str_replace(' ', '_', $user)),
-                "password" => Hash::make("password"),
-                "profile_img_src" => "storage/profiles-imgs/profile-" . ($index + 1) . ".jpg"
-            ])->assignRole($user);
+                'name' => $role,
+                'username' => strtolower(str_replace(' ', '_', $role)),
+                'password' => Hash::make('password'),
+                'profile_img_src' => 'sample/profiles-imgs/profile-'.($index + 1).'.jpg',
+            ])->assignRole($role);
         }
 
+        foreach (['Landlord', 'Tenant'] as $roleIndex => $role) {
+            for ($account = 1; $account <= 5; $account++) {
+                $profileNumber = (($roleIndex * 5 + $account + count($officeRoles) - 1) % 12) + 1;
 
-        //Property Manager
-        // $superAdmin = User::factory()->create([
-        //     "username" => "staff_user",
-        //     "password" => Hash::make("password")
-        // ]);
-
-        // $superAdmin->assignRole('Staff');
+                User::factory()->create([
+                    'name' => $role.' '.$account,
+                    'username' => strtolower($role).'_'.$account,
+                    'password' => Hash::make('password'),
+                    'profile_img_src' => 'sample/profiles-imgs/profile-'.$profileNumber.'.jpg',
+                ])->assignRole($role);
+            }
+        }
     }
 }

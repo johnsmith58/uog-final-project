@@ -11,7 +11,7 @@ class StaffPropertySeeder extends Seeder
 {
     public function run(): void
     {
-        $propertyIds = Property::query()->orderBy('name')->limit(2)->pluck('id');
+        $propertyIds = Property::query()->orderBy('name')->pluck('id');
 
         User::role([Role::$propertyManager, Role::$assistantPropertyManager])
             ->each(fn (User $staff) => $staff->assignedProperties()->syncWithoutDetaching($propertyIds));

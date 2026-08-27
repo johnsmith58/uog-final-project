@@ -8,7 +8,7 @@
         <div class="d-flex justify-content-between align-items-center mb-6">
         <div class="row items-center">
             <div class="col">
-                <h2 class="text-xl font-semibold">{{ __('notifications.notifications') }}</h2>
+                <h2 class="mb-6 fs-5 font-semibold">{{ __('notifications.notifications') }}</h2>
             </div>
         </div>
             

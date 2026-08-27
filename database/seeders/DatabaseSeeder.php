@@ -4,7 +4,6 @@ namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\File;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,15 +12,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $source = public_path('sample');
-        $destination = storage_path('app/public');
-
-        if (! File::exists($source)) {
-            return;
-        }
-
-        File::copyDirectory($source, $destination);
-
         $this->call([
             PositionSeeder::class,
             DepartmentSeeder::class,

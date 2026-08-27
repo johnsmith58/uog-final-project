@@ -7,7 +7,7 @@
     $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress' => 'primary']; @endphp
     <div class="container">
         <div class="mb-7">
-            <h2 class="fw-bold fs-5">{{ __('portal.welcome_back', ['name' => $owner->name]) }}</h2><span
+            <h2 class="mb-2 fs-5 font-semibold">{{ __('portal.welcome_back', ['name' => $owner->name]) }}</h2><span
                 class="text-muted">{{ __('portal.portfolio_overview') }}</span>
         </div>
         <div class="row g-2 mb-4">

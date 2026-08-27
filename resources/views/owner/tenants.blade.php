@@ -7,7 +7,7 @@
 
         <div class="row items-center mb-4">
             <div class="col">
-                <h2 class="text-xl font-semibold">{{ __('default.current_tenants') }}</h2>
+                <h2 class="mb-6 fs-5 font-semibold">{{ __('default.current_tenants') }}</h2>
             </div>
         </div>
         @forelse($leases as $lease)

@@ -10,7 +10,7 @@
 
         <div class="row items-center">
             <div class="col">
-                <h2 class="text-xl font-semibold">{{ __('portal.charges_invoices') }}</h2>
+                <h2 class="mb-6 fs-5 font-semibold">{{ __('portal.charges_invoices') }}</h2>
             </div>
             <div class="col">
                 <x-owner-property-filter :owner-properties="$ownerProperties" :selected-property-id="$selectedPropertyId" />
