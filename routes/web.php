@@ -34,11 +34,15 @@ use UniSharp\LaravelFilemanager\Lfm;
 require __DIR__.'/auth.php';
 
 Route::get('common/locale', [CommonController::class, 'updateLocale'])->name('common.update-locale');
+Route::get('profile/{authId}', [UserProfileController::class, 'loginUser'])->middleware(['auth', 'locale'])->name('profile.show');
+Route::get('profile/{authId}/edit', [UserProfileController::class, 'editLoginUser'])->middleware(['auth', 'locale'])->name('profile.edit');
+Route::patch('profile/{authId}', [UserProfileController::class, 'updateLoginUser'])->middleware(['auth', 'locale'])->name('profile.update');
 Route::get('owner/dashboard', [OwnerDashboardController::class, 'index'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.dashboard');
 Route::get('owner/units', [OwnerDashboardController::class, 'units'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.units');
 Route::get('owner/tenants', [OwnerDashboardController::class, 'tenants'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.tenants');
 Route::get('owner/leases', [OwnerDashboardController::class, 'leases'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.leases');
 Route::get('owner/charges', [OwnerDashboardController::class, 'charges'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.charges');
+Route::post('owner/charges/payment', [OwnerDashboardController::class, 'submitPayment'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.charges.payment');
 Route::get('owner/maintenance', [OwnerDashboardController::class, 'maintenance'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.maintenance');
 Route::post('owner/maintenance', [OwnerDashboardController::class, 'storeMaintenance'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.maintenance.store');
 Route::get('owner/payment-history', [OwnerDashboardController::class, 'paymentHistory'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.payment-history');

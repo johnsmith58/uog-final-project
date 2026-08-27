@@ -46,13 +46,13 @@
                         <div class="col-md-3">
                             <div class="bg-light p-4 rounded">
                                 <div class="text-muted fs-7">{{ __('portal.monthly_rent') }}</div>
-                                <div class="fw-bold">{{ $currency }}{{ number_format($lease->montly_rent_fee) }}</div>
+                                <div class="fw-bold">{{ formatMoney($lease->montly_rent_fee) }}</div>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="bg-light p-4 rounded">
                                 <div class="text-muted fs-7">{{ __('ui.security_deposit') }}</div>
-                                <div class="fw-bold">{{ $currency }}{{ number_format($lease->security_deposit_fee) }}</div>
+                                <div class="fw-bold">{{ formatMoney($lease->security_deposit_fee) }}</div>
                             </div>
                         </div>
                     </div>

@@ -21,7 +21,7 @@
             <div class="card h-100">
                 <div class="card-body">
                     <div class="text-uppercase fw-bold fs-7">{{ __('default.total_billed') }}</div>
-                    <div class="fs-2 fw-bold mt-2">{{ $currency }}{{ number_format($summary['total_billed'], 2) }}</div>
+                    <div class="fs-2 fw-bold mt-2">{{ formatMoney($summary['total_billed'], 2) }}</div>
                     <div class="text-muted fs-7">All charges this month</div>
                 </div>
             </div>
@@ -31,7 +31,7 @@
                 <div class="card-body">
                     <div class="text-uppercase fw-bold fs-7">{{ __('default.collected') }}</div>
                     <div class="fs-2 fw-bold text-success mt-2">
-                        {{ $currency }}{{ number_format($summary['collected'], 2) }}</div>
+                        {{ formatMoney($summary['collected'], 2) }}</div>
                     <div class="text-muted fs-7">
                         {{ $summary['total_billed'] ? round(($summary['collected'] / $summary['total_billed']) * 100) : 0 }}%
                         collection rate</div>
@@ -43,7 +43,7 @@
                 <div class="card-body">
                     <div class="text-uppercase fw-bold fs-7">{{ __('default.pending') }}</div>
                     <div class="fs-2 fw-bold text-warning mt-2">
-                        {{ $currency }}{{ number_format($summary['pending'], 2) }}</div>
+                        {{ formatMoney($summary['pending'], 2) }}</div>
                     <div class="text-muted fs-7">Outstanding balance</div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                 <div class="card-body">
                     <div class="text-uppercase fw-bold fs-7">{{ __('default.overdue') }}</div>
                     <div class="fs-2 fw-bold text-danger mt-2">
-                        {{ $currency }}{{ number_format($summary['overdue'], 2) }}</div>
+                        {{ formatMoney($summary['overdue'], 2) }}</div>
                     <div class="text-muted fs-7">Past-due balance</div>
                 </div>
             </div>
@@ -111,7 +111,7 @@
                         <td>{{ $charge->title }}</td>
                         <td>{{ $charge->unit?->code }}</td>
                         <td><span class="badge badge-light-primary">{{ $charge->chargeType?->name }}</span></td>
-                        <td class="fw-bold">{{ $currency }}{{ number_format($charge->amount, 2) }}</td>
+                        <td class="fw-bold">{{ formatMoney($charge->amount, 2) }}</td>
                         <td>{{ $charge->due_date?->format('d M Y') }}</td>
                         <td><span
                                 class="badge badge-light-{{ $statusStyles[$charge->status->value] ?? 'warning' }}">{{ $charge->status->label() }}</span>

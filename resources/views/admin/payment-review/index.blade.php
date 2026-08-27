@@ -18,7 +18,7 @@
                 <div class="card-body">
                     <div class="text-uppercase fs-7">{{ __('ui.awaiting_review') }}</div>
                     <div class="fs-2 fw-bold">{{ $summary['pending_count'] }}</div>
-                    <span>{{ $currency }}{{ number_format($summary['pending_amount'], 2) }} total</span>
+                    <span>{{ formatMoney($summary['pending_amount'], 2) }} total</span>
                 </div>
             </div>
         </div>
@@ -56,7 +56,7 @@
                         <div class="text-muted">{{ $payment->user?->name }} · Unit {{ $payment->charge?->unit?->code }}
                             · {{ $payment->charge?->billing_month?->format('Y-m') }}</div>
                         <div class="mt-2"><strong>Paid:
-                                {{ $currency }}{{ number_format($payment->amount, 2) }}</strong><span
+                                {{ formatMoney($payment->amount, 2) }}</strong><span
                                 class="ms-4">{{ $payment->payment_method_type?->label() }}</span><span
                                 class="ms-4">{{ $payment->paid_at?->format('d M Y') }}</span><span
                                 class="ms-4">{{ $payment->reference_no }}</span></div>@if($payment->remark)

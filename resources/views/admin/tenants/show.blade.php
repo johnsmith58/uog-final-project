@@ -43,10 +43,7 @@
                                 alt="{{ $admin->name }} profile photo" class="object-cover" />
                         </div>
                         <div class="fw-bold fs-4 text-gray-900">{{ $admin->name }}</div>
-                        <div class="text-muted mt-1">{{ $admin->position?->name ?? 'Staff member' }}</div>
-                        @if($admin->employment_status)
-                            <span class="badge badge-light-primary mt-4">{{ $admin->employment_status->label() }}</span>
-                        @endif
+                        <div class="text-muted mt-1">{{ __('default.tenant') }}</div>
                     </div>
                 </div>
             </div>

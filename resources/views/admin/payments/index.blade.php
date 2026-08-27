@@ -13,10 +13,10 @@
         </div>
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.total_billed') }}</div><div class="fs-2 fw-bold mt-2">{{ $currency }}{{ number_format($summary['total_billed'], 2) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.collected') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ $currency }}{{ number_format($summary['collected'], 2) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.pending') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $currency }}{{ number_format($summary['pending'], 2) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.overdue') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ $currency }}{{ number_format($summary['overdue'], 2) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.total_billed') }}</div><div class="fs-2 fw-bold mt-2">{{ formatMoney($summary['total_billed'], 2) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.collected') }}</div><div class="fs-2 fw-bold text-success mt-2">{{ formatMoney($summary['collected'], 2) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.pending') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ formatMoney($summary['pending'], 2) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card border-0"><div class="card-body py-5"><div class="text-uppercase text-gray-500 fw-semibold fs-7">{{ __('default.overdue') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ formatMoney($summary['overdue'], 2) }}</div></div></div></div>
         </div>
 
         <div class="card mb-4"><div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-3" style="padding: 1rem !important;">
@@ -40,7 +40,7 @@
                     @php($evidence = $payment->evidences->first())
                     <tr>
                         <td class="ps-7"><div class="fw-bold">{{ $payment->invoice?->invoice_no ?? $payment->payment_no }}</div><div class="text-muted text-truncate mw-175px">{{ $payment->charge?->title ?? '—' }}</div></td>
-                        <td class="fw-bold">{{ $currency }}{{ number_format($payment->amount, 2) }}</td>
+                        <td class="fw-bold">{{ formatMoney($payment->amount, 2) }}</td>
                         <td>{{ $payment->payment_method_type?->label() }}</td>
                         <td>{{ $payment->paid_at?->format('d M Y') }}</td>
                         <td>@if ($evidence)<a href="{{ asset($evidence->file_path) }}" target="_blank" class="text-primary"><i class="bi bi-download me-1"></i>{{ $evidence->original_name ?? 'View evidence' }}</a>@else <span class="text-muted">—</span> @endif</td>

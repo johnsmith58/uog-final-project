@@ -38,7 +38,7 @@
                                 <div class="fw-bold">{{ $payment->charge?->title }}</div>
                                 <div class="text-muted fs-7">{{ $payment->charge?->unit?->code }}</div>
                             </td>
-                            <td class="fw-bold">{{ $currency }}{{ number_format($payment->amount) }}</td>
+                            <td class="fw-bold">{{ formatMoney($payment->amount) }}</td>
                             <td>{{ $payment->payment_method_type?->label() }}</td>
                             <td>{{ $payment->paid_at?->format('d M Y') }}</td>
                             <td class="font-monospace">{{ $payment->reference_no ?: '—' }}</td>
@@ -75,7 +75,7 @@
                             <td class="ps-5">{{ $payment->invoice?->invoice_no }}
                                 <div class="text-muted fs-7">{{ $payment->charge?->title }}</div>
                             </td>
-                            <td class="fw-bold">{{ $currency }}{{ number_format($payment->amount) }}</td>
+                            <td class="fw-bold">{{ formatMoney($payment->amount) }}</td>
                             <td>{{ $payment->payment_method_type?->label() }}</td>
                             <td>{{ $payment->paid_at?->format('d M Y') }}</td>
                             <td>@if($payment->evidences->first())<a

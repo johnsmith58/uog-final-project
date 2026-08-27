@@ -63,7 +63,7 @@
                         </div>
                         <div class="text-muted mt-1">{{ $chargeType->description ?: 'No description provided.' }}</div>
                         <div class="d-flex flex-wrap gap-4 mt-3 fs-7">
-                            <span><strong>{{ config('system.currency', '฿') }}{{ number_format($chargeType->amount, 2) }}</strong>
+                            <span><strong>{{ formatMoney($chargeType->amount, 2) }}</strong>
                                 ·
                                 {{ $chargeType->frequency->label() }}</span><span>{{ $chargeType->basis->label() }}</span><span>{{ $chargeType->charges_count }}
                                 {{ __('default.generated_charges') }}</span>

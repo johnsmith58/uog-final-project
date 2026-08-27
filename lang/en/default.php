@@ -271,5 +271,7 @@ return [
     'this_month' => 'This month', 'pending_payments' => 'Pending Payments', 'open_maintenance' => 'Open Maintenance', 'open' => 'open',
     'recent_invoices' => 'Recent Invoices', 'property_overview' => 'Property Overview', 'occupancy' => 'Occupancy',
     'no_open_maintenance_requests' => 'No open maintenance requests.', 'no_invoices_found' => 'No invoices found.', 'no_properties_found' => 'No properties found.',
-    'buildings_and_units' => 'Buildings & Units'
+    'buildings_and_units' => 'Buildings & Units',
+    'current_tenants' => 'Current Tenants',
+    'invoices_and_payments' => 'Invoices & Payments'
 ];

@@ -9,7 +9,7 @@
 <div class="container">
     <x-tenant-portal-menu />
 
-    <h2 class="mb-6">Invoices &amp; Payments</h2>
+    <h2 class="mb-6 fs-3 fw-bold">{{ __('default.invoices_and_payments') }}</h2>
 
     <div class="card">
         <div class="card-header">
@@ -33,7 +33,7 @@
                         <tr>
                             <td class="ps-5">{{ $charge?->title ?? $invoice->invoice_no }}</td>
                             <td>{{ $charge?->billing_month?->format('Y-m') ?? $invoice->issued_at?->format('Y-m') ?? '—' }}</td>
-                            <td class="fw-bold">{{ $currency }}{{ number_format($invoice->amount) }}</td>
+                            <td class="fw-bold">{{ formatMoney($invoice->amount) }}</td>
                             <td>{{ $charge?->due_date?->format('d M Y') ?? '—' }}</td>
                             <td><span class="badge badge-light-success">Paid</span></td>
                         </tr>

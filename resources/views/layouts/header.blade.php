@@ -177,7 +177,7 @@
                     <!--end::Menu separator-->
                     <!--begin::Menu item-->
                     <div class="menu-item px-5">
-                        <a href={{ route('admin.auth.user', Auth::user()->id) }} class="menu-link px-5">{{ __('default.my_profile') }}</a>
+                        <a href="{{ route('profile.show', Auth::user()->id) }}" class="menu-link px-5">{{ __('default.my_profile') }}</a>
                     </div>
                     <!--end::Menu item-->
                     <div class="menu-item px-5">

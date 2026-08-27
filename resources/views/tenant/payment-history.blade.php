@@ -11,12 +11,12 @@
 @endphp
 <div class="container">
     <x-tenant-portal-menu />
-    <h2 class="mb-6">{{ __('portal.payment_history') }}</h2>
+    <h2 class="mb-6 fs-3 fw-bold">{{ __('portal.payment_history') }}</h2>
 
     <div class="row g-2 mb-2">
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Total Paid</div><div class="fs-2 fw-bold text-success">{{ $currency }}{{ number_format($summary['totalPaid']) }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">Payments Made</div><div class="fs-2 fw-bold">{{ $summary['paymentsMade'] }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="text-muted fs-7 text-uppercase">{{ __('default.verified') }}</div><div class="fs-2 fw-bold text-primary">{{ $summary['verified'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">Total Paid</div><div class="fs-2 fw-bold text-success">{{ formatMoney($summary['totalPaid']) }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">Payments Made</div><div class="fs-2 fw-bold">{{ $summary['paymentsMade'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">{{ __('default.verified') }}</div><div class="fs-2 fw-bold text-primary">{{ $summary['verified'] }}</div></div></div></div>
     </div>
 
     <div class="card">
@@ -27,10 +27,10 @@
                     @forelse($payments as $payment)
                         <tr>
                             <td class="ps-5">{{ $payment->charge?->title ?? $payment->invoice?->invoice_no }}</td>
-                            <td class="fw-bold">{{ $currency }}{{ number_format($payment->amount) }}</td>
+                            <td class="fw-bold">{{ formatMoney($payment->amount) }}</td>
                             <td>{{ $payment->payment_method_type?->label() ?? '—' }}</td>
                             <td>{{ $payment->paid_at?->format('d M Y') ?? '—' }}</td>
-                            <td>@if($payment->evidences->first())<a href="{{ asset('storage/' . $payment->evidences->first()->file_path) }}" target="_blank"><i class="bi bi-download"></i> {{ $payment->evidences->first()->original_name ?? 'View evidence' }}</a>@else<span class="text-muted">—</span>@endif</td>
+                            <td>@if($payment->evidences->first())<a href="{{ asset($payment->evidences->first()->file_path) }}" target="_blank" class="underline text-blue-500"><i class="bi bi-download"></i> {{ $payment->evidences->first()->original_name ?? 'View evidence' }}</a>@else<span class="text-muted">—</span>@endif</td>
                             <td><span class="badge badge-light-{{ $styles[$payment->status->value] ?? 'secondary' }}">{{ $payment->status->label() }}</span></td>
                         </tr>
                     @empty

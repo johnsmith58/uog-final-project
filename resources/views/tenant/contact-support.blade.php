@@ -10,7 +10,7 @@
 @endphp
 <div class="container">
     <x-tenant-portal-menu />
-    <h2 class="mb-6">Contact &amp; Support</h2>
+    <h2 class="mb-6 fs-3 fw-bold">Contact &amp; Support</h2>
 
     <div class="row g-2">
         <div class="col-lg-6">

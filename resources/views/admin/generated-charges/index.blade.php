@@ -72,7 +72,7 @@
                         <td>{{ $charge->user?->name }}</td>
                         <td>{{ $charge->unit?->code }}</td>
                         <td>{{ $charge->billing_month?->format('Y-m') }}</td>
-                        <td class="fw-bold">{{ $currency }}{{ number_format($charge->amount, 2) }}</td>
+                        <td class="fw-bold">{{ formatMoney($charge->amount, 2) }}</td>
                         <td>{{ $charge->due_date?->format('d M Y') }}</td>
                         <td><span
                                 class="badge badge-light-{{ $charge->status->value === 'paid' ? 'success' : ($charge->status->value === 'overdue' ? 'danger' : 'warning') }}">{{ $charge->status->label() }}</span>
@@ -149,7 +149,7 @@
                             class="form-check-input me-3" type="checkbox" name="charge_type_ids[]"
                             value="{{ $chargeType->id }}" @checked(!old('charge_type_ids') || in_array($chargeType->id, old('charge_type_ids', []), true))><span
                             class="form-check-label flex-grow-1"><strong>{{ $chargeType->name }}</strong><span
-                                class="d-block text-muted fs-7">{{ $currency }}{{ number_format($chargeType->amount, 2) }} ·
+                                class="d-block text-muted fs-7">{{ formatMoney($chargeType->amount, 2) }} ·
                                 {{ $chargeType->frequency->label() }}</span></span><span
                     class="badge badge-light-primary">{{ $chargeType->category }}</span></label>@endforeach
                     <div id="no-matching-charge-types" class="text-muted py-4">Choose an apply type to see matching charge types.</div>

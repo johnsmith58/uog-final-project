@@ -28,7 +28,7 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">Open</div>
+                        <div class="fw-bold fs-7 text-uppercase">Open</div>
                         <div class="fs-2 fw-bold text-warning">{{ $counts['open'] }}</div>
                     </div>
                 </div>
@@ -36,7 +36,7 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('default.in_progress') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('default.in_progress') }}</div>
                         <div class="fs-2 fw-bold text-primary">{{ $counts['in_progress'] }}</div>
                     </div>
                 </div>
@@ -44,7 +44,7 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('default.completed') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('default.completed') }}</div>
                         <div class="fs-2 fw-bold text-success">{{ $counts['completed'] }}</div>
                     </div>
                 </div>
@@ -52,7 +52,7 @@
             <div class="col-md-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('ui.total') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('ui.total') }}</div>
                         <div class="fs-2 fw-bold">{{ $counts['total'] }}</div>
                     </div>
                 </div>

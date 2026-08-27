@@ -82,8 +82,7 @@
                         @endif
                     </div>
 
-                    <x-form.input-switch :input-title="__('default.account_status')" inputName="is_active" className="col-12"
-                        inputType="is_active" :is-checked="isset($data) ? $data->is_active : null" />
+                    <input type="hidden" name="is_active" value="1">
 
                 </div>
             </div>

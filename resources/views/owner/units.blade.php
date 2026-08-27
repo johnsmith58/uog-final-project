@@ -43,13 +43,13 @@
                         <div class="col-md-3">
                             <div class="bg-light rounded p-4">
                                 <div class="text-muted fs-7">Rent/mo</div>
-                                <div class="fw-bold">{{ $currency }}{{ number_format($unit?->monthly_price) }}</div>
+                                <div class="fw-bold">{{ formatMoney($unit?->monthly_price) }}</div>
                             </div>
                         </div>
                         <div class="col-md-3">
                             <div class="bg-light rounded p-4">
                                 <div class="text-muted fs-7">Monthly Charges</div>
-                                <div class="fw-bold">{{ $currency }}{{ number_format($monthlyFees[$unit?->id] ?? 0) }}</div>
+                                <div class="fw-bold">{{ formatMoney($monthlyFees[$unit?->id] ?? 0) }}</div>
                             </div>
                         </div>
                     </div>@if($lease)
@@ -60,7 +60,7 @@
                                 </div>
                             </div>
                             <div class="text-end">
-                                <div class="fw-bold">{{ $currency }}{{ number_format($lease->montly_rent_fee) }}/mo</div>
+                                <div class="fw-bold">{{ formatMoney($lease->montly_rent_fee) }}/mo</div>
                             </div>
                     </div>@endif @if(($openMaintenance[$unit?->id] ?? 0) > 0)
                         <div class="text-warning mt-4"><i class="bi bi-tools"></i> {{ $openMaintenance[$unit->id] }} open

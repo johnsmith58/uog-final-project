@@ -41,7 +41,7 @@
                         <div>
                             <div class="text-uppercase font-medium fs-7">{{ __('default.revenue_collected') }}</div>
                             <div class="fs-2 fw-bold text-success mt-2">
-                                {{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div>
+                                {{ formatMoney($dashboard['revenueCollected']) }}</div>
                             <div class="text-muted fs-7">{{ __('default.this_month') }}</div>
                         </div>
                         <div class="symbol symbol-50px"><span class="symbol-label bg-light-success"><i class="bi bi-cash-stack fs-2 text-success"></i></span></div>
@@ -54,7 +54,7 @@
                         <div>
                             <div class="text-uppercase font-medium fs-7">{{ __('default.pending_payments') }}</div>
                             <div class="fs-2 fw-bold text-warning mt-2">
-                                {{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div>
+                                {{ formatMoney($dashboard['pendingPayments']) }}</div>
                             <div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} {{ __('default.overdue') }}</div>
                         </div>
                         <div class="symbol symbol-50px"><span class="symbol-label bg-light-warning"><i class="bi bi-hourglass-split fs-2 text-warning"></i></span></div>
@@ -119,7 +119,7 @@
                                     {{ $invoice->payment?->charge?->title ?? $invoice->invoice_no }}</div>
                             </div>
                             <div class="text-end">
-                                <div class="fw-bold">{{ $currency }}{{ number_format($invoice->amount) }}</div><span
+                                <div class="fw-bold">{{ formatMoney($invoice->amount) }}</div><span
                                     class="badge badge-light-{{ $invoiceStyles[$invoice->payment?->status?->value] ?? 'secondary' }}">{{ $invoice->payment?->status?->label() ?? 'Pending' }}</span>
                             </div>
                     </div>@empty<div class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</div>@endforelse

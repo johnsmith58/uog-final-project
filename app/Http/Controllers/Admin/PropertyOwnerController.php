@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ChargeStatusEnum;
-use App\Models\Charge;
 use App\Enums\EmploymentStatusEnum;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
@@ -18,6 +17,7 @@ use App\Http\Requests\Admin\ListParamRequest;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
 use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
 use App\Http\Services\Admin\PaymentVerificationService;
+use App\Models\Charge;
 use App\Models\Department;
 use App\Models\Invoice;
 use App\Models\Lease;
@@ -98,15 +98,6 @@ class PropertyOwnerController extends Controller
                 'title' => __('default.created_at'),
                 'is_sort' => true,
                 'column' => 'created_at',
-            ],
-            [
-                'title' => __('default.status'),
-                'is_sort' => false,
-            ],
-            [
-                'title' => __('default.activate'),
-                'is_sort' => false,
-                'permission' => 'activate_admin',
             ],
         ];
     }

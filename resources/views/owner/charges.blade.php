@@ -6,8 +6,8 @@
     @php $currency = config('system.currency', '฿');
     $payable = ['pending', 'overdue', 'partially_paid']; @endphp
     <div class="container">
-        
-        
+
+
         <div class="row items-center">
             <div class="col">
                 <h2 class="text-xl font-semibold">{{ __('portal.charges_invoices') }}</h2>
@@ -21,7 +21,7 @@
         @if($pending->isNotEmpty())
 
             <div class="alert alert-warning"><b>{{ $pending->count() }} charges pending payment ·
-        {{ $currency }}{{ number_format($pending->sum('balance_amount')) }} total</b></div>@endif
+        {{ formatMoney($pending->sum('balance_amount')) }} total</b></div>@endif
         <div class="card mb-6">
             <div class="card-header">
                 <h3 class="card-title">{{ __('ui.all_charges') }}</h3>
@@ -40,27 +40,29 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse($charges as $charge)@php $payment = $charge->payments->first();
-                            $pendingPayment = $payment?->status?->value === 'pending'; @endphp
+                        @forelse($charges as $charge)@php
+                            $pendingPayment = $charge->payments->contains(fn ($payment) => $payment->status?->value === 'pending');
+                            $invoicePayment = $charge->payments->first(fn ($payment) => $payment->invoice !== null);
+                        @endphp
                             <tr>
                                 <td class="ps-5">
                                     <div class="fw-bold">{{ $charge->title }}</div>
                                     <div class="text-muted fs-7">{{ $charge->chargeType?->category }}</div>
                                 </td>
                                 <td>{{ $charge->unit?->code }}</td>
-                                <td class="fw-bold">{{ $currency }}{{ number_format($charge->balance_amount) }}</td>
+                                <td class="fw-bold">{{ formatMoney($charge->balance_amount) }}</td>
                                 <td>{{ $charge->due_date?->format('d M Y') }}</td>
-                                <td>@if($pendingPayment)<span
-                                class="badge badge-light-primary">{{ __('ui.under_review') }}</span>@elseif($payment?->invoice)<span
-                                        class="badge badge-light-success">{{ __('ui.invoice_created') }}</span>@else<span
+                                <td>@if($invoicePayment)<span
+                                        class="badge badge-light-success">{{ __('ui.invoice_created') }}</span>@elseif($pendingPayment)<span
+                                class="badge badge-light-primary">{{ __('ui.under_review') }}</span>@else<span
                                         class="badge badge-light-{{ in_array($charge->status->value, $payable) ? 'warning' : 'success' }}">{{ $charge->status->label() }}</span>@endif
                                 </td>
-                                <td>@if(in_array($charge->status->value, $payable) && !$pendingPayment)<button
+                                <td>@if(in_array($charge->status->value, $payable) && !$pendingPayment && !$invoicePayment)<button
                                     class="btn btn-sm btn-light-primary pay-charge" data-id="{{ $charge->id }}"
                                     data-title="{{ $charge->title }}" data-unit="{{ $charge->unit?->code }}"
                                     data-amount="{{ number_format($charge->balance_amount) }}" data-bs-toggle="modal"
-                                data-bs-target="#pay-charge-modal">{{ __('ui.pay') }}</button>@elseif($payment?->invoice)<span
-                                        class="text-success">#{{ $payment->invoice->invoice_no }}</span>@else<span
+                                data-bs-target="#pay-charge-modal"><i class="bi bi-credit-card me-1"></i>{{ __('ui.pay') }}</button>@elseif($invoicePayment)<span
+                                        class="text-success">#{{ $invoicePayment->invoice->invoice_no }}</span>@else<span
                                         class="text-muted">{{ __('ui.awaiting_review_status') }}</span>@endif</td>
                         </tr>@empty<tr>
                             <td colspan="6" class="text-center text-muted py-10">{{ __('ui.no_charges_found') }}</td>
@@ -89,7 +91,7 @@
                         <tr>
                             <td class="ps-5">{{ $invoice->payment?->charge?->title ?? $invoice->invoice_no }}</td>
                             <td>{{ $invoice->unit?->code }}</td>
-                            <td class="fw-bold">{{ $currency }}{{ number_format($invoice->amount) }}</td>
+                            <td class="fw-bold">{{ formatMoney($invoice->amount) }}</td>
                             <td>{{ $invoice->issued_at?->format('d M Y') }}</td>
                             <td><span class="badge badge-light-success">Paid</span></td>
                     </tr>@empty<tr>
@@ -103,12 +105,10 @@
     </div>
     <div class="modal fade" id="pay-charge-modal" tabindex="-1">
         <div class="modal-dialog">
-            <form method="POST" action="{{ route('admin.property-owners.submit-payment', $owner) }}"
-                enctype="multipart/form-data" class="modal-content">@csrf<input type="hidden" name="charge_id"
-                    id="pay-charge-id">
+            <form method="POST" action="{{ route('owner.charges.payment') }}" enctype="multipart/form-data" class="modal-content">@csrf<input type="hidden" name="charge_id" id="pay-charge-id">
                 <div class="modal-header">
-                    <h3 class="modal-title">Pay Charge</h3><button type="button" class="btn-close"
-                        data-bs-dismiss="modal"></button>
+                    <h3 class="modal-title fw-bold">Pay Charge</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
                     <div class="bg-light rounded p-4 mb-5">
@@ -119,16 +119,24 @@
                     <div class="row">
                         <div class="col-6 mb-4"><label class="form-label required">Payment Date</label><input type="date"
                                 name="paid_at" class="form-control" value="{{ now()->format('Y-m-d') }}" required></div>
-                        <div class="col-6 mb-4"><label class="form-label required">{{ __('ui.method') }}</label><select
+                        <div class="col-6 mb-4">
+                            <label class="form-label required">{{ __('ui.method') }}</label>
+                            <select
                                 name="payment_method_type"
-                                class="form-select">@foreach(\App\Enums\PaymentMethodTypeEnum::cases() as $method)
-                                <option value="{{ $method->value }}">{{ $method->label() }}</option>@endforeach
-                            </select></div>
+                                class="form-select" data-control="select2">
+                                @foreach(\App\Enums\PaymentMethodTypeEnum::cases() as $method)
+                                    <option value="{{ $method->value }}">{{ $method->label() }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
                     <div class="mb-4"><label class="form-label">Reference No.</label><input name="reference_no"
                             class="form-control"></div>
                     <div class="mb-4"><label class="form-label required">Payment Slip</label><input type="file"
-                            name="evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required></div>
+                            name="evidence" id="owner-payment-evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" data-max-size="1572864" required>
+                        <div class="text-muted fs-8 mt-2">JPG, PNG or PDF. Maximum size: 1.5 MB.</div>
+                        <div class="text-danger fs-7 mt-2 d-none" id="owner-payment-evidence-error">The payment slip must not be larger than 1.5 MB.</div>
+                    </div>
                     <div><label class="form-label">Note</label><textarea name="remark" class="form-control"></textarea>
                     </div>
                 </div>
@@ -140,5 +148,14 @@
     </div>
 @endsection
 @push('scripts')
-    <script>document.querySelectorAll('.pay-charge').forEach(button => button.addEventListener('click', () => { document.querySelector('#pay-charge-id').value = button.dataset.id; document.querySelector('#pay-charge-title').textContent = button.dataset.title; document.querySelector('#pay-charge-unit').textContent = 'Unit ' + button.dataset.unit; document.querySelector('#pay-charge-amount').textContent = '{{ $currency }}' + button.dataset.amount; }));</script>
+    <script>
+        document.querySelectorAll('.pay-charge').forEach(button => button.addEventListener('click', () => { document.querySelector('#pay-charge-id').value = button.dataset.id; document.querySelector('#pay-charge-title').textContent = button.dataset.title; document.querySelector('#pay-charge-unit').textContent = 'Unit ' + button.dataset.unit; document.querySelector('#pay-charge-amount').textContent = button.dataset.amount + ' {{ config('system.currency', 'MMK') }}'; }));
+
+        document.getElementById('owner-payment-evidence').addEventListener('change', function () {
+            const error = document.getElementById('owner-payment-evidence-error');
+            const oversized = this.files.length && this.files[0].size > Number(this.dataset.maxSize);
+            error.classList.toggle('d-none', !oversized);
+            if (oversized) this.value = '';
+        });
+    </script>
 @endpush

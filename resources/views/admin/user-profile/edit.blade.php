@@ -4,9 +4,9 @@
 @section('breadcrumb-info', 'Edit profile')
 @section('content')
     <div class="container">
-        <form action="{{ route('admin.auth.user.update', $data->id) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('profile.update', $data->id) }}" method="POST" enctype="multipart/form-data">
             @method("PATCH")
-            <x-form.form-wrapper form-mode="edit" back-route="{{ route('admin.auth.user', $data->id) }}" form-title="Profile"
+            <x-form.form-wrapper form-mode="edit" back-route="{{ route('profile.show', $data->id) }}" form-title="Profile"
                 :id="$data->id">
                 @include('admin.user-profile.form', [
                     'data' => $data,

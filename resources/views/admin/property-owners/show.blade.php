@@ -499,7 +499,7 @@
                                                         @elseif($charge->payments[0]?->status->value == App\Enums\PaymentStatusEnum::PENDING->value)
                                                             @if(count($charge->payments[0]?->evidences))
                                                                 <button 
-                                                                    data-file-path="{{ asset($charge->payments[0]?->evidences[0]?->file_path) }}"
+                                                                    data-file-path="{{ asset('storage/'.$charge->payments[0]?->evidences[0]?->file_path) }}"
                                                                     data-remark="{{ $charge->payments[0]?->evidences[0]?->remark }}"
                                                                     data-paid-at="{{ $charge->payments[0]?->paid_at?->format('d, M Y') }}"
                                                                     data-payment-no="{{ $charge->payments[0]?->payment_no }}"
@@ -571,7 +571,7 @@
                     </div>
 
                     <div class="modal-body">
-                        <img class="img-fluid payment_img_src" alt="Payment Evidence" style="width: 40%; margin: 0 auto;">
+                        <img class="img-fluid payment_img_src" alt="Payment Evidence" style="width: 100%; margin: 0 auto; max-height: 600px;">
                         <p class="mt-3 mb-3 text-ml font-medium payment_remark"></p>
 
                         <div class="flex flex-col">

@@ -39,21 +39,6 @@
                         <td>{{ $item->assignedProperty?->name ?? '—' }}</td>
                         <td>{{ count($item->roles) > 0 ? ($item->roles[0]->name === \App\Models\Role::$propertyOwner ? 'Landlord' : $item->roles[0]->name) : null }}</td>
                         <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
-                        <td>
-                            <div id="status-{{ $item->id }}">
-                                <x-badge :status="$item->is_active" :value="[__('default.unlock'), __('default.lock')]" />
-                            </div>
-                        </td>
-                        @can('update_property_owner')
-                            <td>
-                                <x-form.input-switch-with-ajax :id="$item->id" :url="route('admin.common.switch-active', [
-                                    'modelName' => 'User',
-                                    'modelId' => $item->id,
-                                    'colName' => 'is_active',
-                                ])" :checked="$item->is_active" :permission="'admin'" />
-                            </td>
-                        @endcan
-
                         <x-table-action :id="$item->id" route-name="admin.property-owners" :permission="'property_owner'" />
                     </tr>
                 @endforeach

@@ -23,10 +23,10 @@
         </div>
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2x fw-bold mt-3">{{ $currency }} {{ number_format($summary['total_billed']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.collected') }}</div><div class="fs-2x fw-bold text-success mt-3">{{ $currency }} {{ number_format($summary['collected']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.pending') }}</div><div class="fs-2x fw-bold text-warning mt-3">{{ $currency }} {{ number_format($summary['pending']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.overdue') }}</div><div class="fs-2x fw-bold text-danger mt-3">{{ $currency }} {{ number_format($summary['overdue']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2x fw-bold mt-3">{{ formatMoney($summary['total_billed']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.collected') }}</div><div class="fs-2x fw-bold text-success mt-3">{{ formatMoney($summary['collected']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.pending') }}</div><div class="fs-2x fw-bold text-warning mt-3">{{ formatMoney($summary['pending']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.overdue') }}</div><div class="fs-2x fw-bold text-danger mt-3">{{ formatMoney($summary['overdue']) }}</div></div></div></div>
         </div>
 
         <div class="card mb-4">
@@ -81,7 +81,7 @@
                                 <td>{{ $invoice->unit?->property?->name ?? '—' }}</td>
                                 <td class="fw-bold">{{ $invoice->unit?->code ?? '—' }}</td>
                                 <td>{{ $invoice->user?->name ?? '—' }}</td>
-                                <td class="fw-bold">{{ $currency }}{{ number_format($invoice->amount, 2) }}</td>
+                                <td class="fw-bold">{{ formatMoney($invoice->amount, 2) }}</td>
                                 <td>{{ $charge?->due_date?->format('d M Y') ?? '—' }}</td>
                                 <td><span class="badge badge-light-{{ $badgeStyle }}">{{ $status?->label() ?? '—' }}</span></td>
                                 <td class="text-end pe-7"><button type="button" class="btn btn-icon btn-sm btn-light-primary" title="{{ __('default.view_details') }}" data-bs-toggle="modal" data-bs-target="#invoice-modal-{{ $invoice->id }}"><i class="bi bi-eye"></i></button></td>
@@ -109,7 +109,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="col-md-6"><div class="border rounded p-5 h-100"><h4 class="mb-4">{{ __('default.charge_details') }}</h4><div class="mb-3"><span class="text-muted d-block">{{ __('default.type') }}</span><strong>{{ $charge?->chargeType?->name ?? '—' }}</strong></div><div class="mb-3"><span class="text-muted d-block">{{ __('default.due_date') }}</span><strong>{{ $charge?->due_date?->format('d M Y') ?? '—' }}</strong></div><div><span class="text-muted d-block">{{ __('default.amount') }}</span><strong>{{ $currency }}{{ number_format($invoice->amount, 2) }}</strong></div></div></div>
+                                            <div class="col-md-6"><div class="border rounded p-5 h-100"><h4 class="mb-4">{{ __('default.charge_details') }}</h4><div class="mb-3"><span class="text-muted d-block">{{ __('default.type') }}</span><strong>{{ $charge?->chargeType?->name ?? '—' }}</strong></div><div class="mb-3"><span class="text-muted d-block">{{ __('default.due_date') }}</span><strong>{{ $charge?->due_date?->format('d M Y') ?? '—' }}</strong></div><div><span class="text-muted d-block">{{ __('default.amount') }}</span><strong>{{ formatMoney($invoice->amount, 2) }}</strong></div></div></div>
                                             <div class="col-12" style="margin-top: 1rem !important;"><div class="border rounded p-5"><h4 class="mb-4">{{ __('default.payment_details') }}</h4><div class="row"><div class="col-md-4"><span class="text-muted d-block">{{ __('default.payment_method') }}</span><strong>{{ $invoice->payment?->payment_method_type?->label() ?? '—' }}</strong></div><div class="col-md-4"><span class="text-muted d-block">{{ __('default.reference_no') }}</span><strong>{{ $invoice->payment?->reference_no ?? '—' }}</strong></div><div class="col-md-4"><span class="text-muted d-block">{{ __('default.paid_at') }}</span><strong>{{ $invoice->payment?->paid_at?->format(config('system.datetime_format')) ?? '—' }}</strong></div></div>@if ($invoice->remark)<div class="alert alert-info mt-5 mb-0"><strong>{{ __('default.remark') }}:</strong> {{ $invoice->remark }}</div>@endif</div></div>
                                         </div>
                                     </div>

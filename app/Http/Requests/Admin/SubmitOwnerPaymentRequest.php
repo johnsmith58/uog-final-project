@@ -8,7 +8,10 @@ use Illuminate\Validation\Rule;
 
 class SubmitOwnerPaymentRequest extends FormRequest
 {
-    public function authorize(): bool { return true; }
+    public function authorize(): bool
+    {
+        return true;
+    }
 
     public function rules(): array
     {
@@ -17,7 +20,7 @@ class SubmitOwnerPaymentRequest extends FormRequest
             'paid_at' => ['required', 'date'],
             'payment_method_type' => ['required', Rule::enum(PaymentMethodTypeEnum::class)],
             'reference_no' => ['nullable', 'string', 'max:255'],
-            'evidence' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+            'evidence' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:1536'],
             'remark' => ['nullable', 'string', 'max:2000'],
         ];
     }

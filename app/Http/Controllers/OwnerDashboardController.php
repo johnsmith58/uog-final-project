@@ -9,6 +9,7 @@ use App\Enums\NotificationStatusEnum;
 use App\Enums\PaymentStatusEnum;
 use App\Enums\UnitStatusEnum;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
+use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
 use App\Models\Charge;
 use App\Models\Invoice;
 use App\Models\Lease;
@@ -18,6 +19,8 @@ use App\Models\Notification;
 use App\Models\Payment;
 use App\Models\Property;
 use App\Models\UnitOwner;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class OwnerDashboardController extends Controller
 {
@@ -96,6 +99,51 @@ class OwnerDashboardController extends Controller
             ->with(['unit.property', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
 
         return view('owner.charges', compact('owner', 'charges', 'pending', 'invoices', 'ownerProperties', 'selectedPropertyId'));
+    }
+
+    public function submitPayment(SubmitOwnerPaymentRequest $request)
+    {
+        $owner = $request->user();
+        $charge = Charge::query()
+            ->whereKey($request->charge_id)
+            ->where('user_id', $owner->id)
+            ->firstOrFail();
+
+        abort_if($charge->balance_amount <= 0, 422, 'This charge has no amount due.');
+        abort_if(
+            $charge->payments()->where('status', PaymentStatusEnum::PENDING)->exists(),
+            422,
+            'This charge already has a payment awaiting review.'
+        );
+        abort_if(
+            $charge->payments()->whereHas('invoice')->exists(),
+            422,
+            'An invoice has already been created for this charge.'
+        );
+
+        DB::transaction(function () use ($request, $charge, $owner): void {
+            $file = $request->file('evidence');
+            $path = $file->store('payment-evidence', 'public');
+            $payment = Payment::create([
+                'payment_no' => 'PAY-'.now()->format('Ym').'-'.strtoupper(Str::random(8)),
+                'charge_id' => $charge->id,
+                'user_id' => $owner->id,
+                'amount' => $charge->balance_amount,
+                'payment_method_type' => $request->payment_method_type,
+                'reference_no' => $request->reference_no,
+                'paid_at' => $request->paid_at,
+                'status' => PaymentStatusEnum::PENDING,
+                'remark' => $request->remark,
+            ]);
+            $payment->evidences()->create([
+                'file_path' => $path,
+                'original_name' => $file->getClientOriginalName(),
+                'file_size' => $file->getSize(),
+                'remark' => $request->remark,
+            ]);
+        });
+
+        return redirect()->route('owner.charges')->with('alert-success', 'Payment evidence submitted for verification.');
     }
 
     public function maintenance()

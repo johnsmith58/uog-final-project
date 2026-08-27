@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\GenderEnum;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\UserProfileRequest;
 use App\Http\Interfaces\Services\Admin\AdminServiceInterface;
+use App\Http\Requests\Admin\UserProfileRequest;
 use Illuminate\Support\Facades\Session;
 
 class UserProfileController extends Controller
 {
-
     private AdminServiceInterface $service;
 
     public function __construct(AdminServiceInterface $service)
@@ -21,6 +20,7 @@ class UserProfileController extends Controller
     public function loginUser(string $authId)
     {
         $data = auth()->user();
+
         return view('admin.user-profile.show', compact(['data']));
     }
 
@@ -45,6 +45,6 @@ class UserProfileController extends Controller
 
         Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Profile File']));
 
-        return redirect()->route('admin.auth.user', $admin->id);
+        return redirect()->route('profile.show', $admin->id);
     }
 }

@@ -7,14 +7,14 @@
     $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress' => 'primary']; @endphp
     <div class="container">
         <div class="mb-7">
-            <h2>{{ __('portal.welcome_back', ['name' => $owner->name]) }}</h2><span
+            <h2 class="fw-bold fs-5">{{ __('portal.welcome_back', ['name' => $owner->name]) }}</h2><span
                 class="text-muted">{{ __('portal.portfolio_overview') }}</span>
         </div>
         <div class="row g-2 mb-4">
             <div class="col-md-6 col-xl-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('portal.units_owned') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('portal.units_owned') }}</div>
                         <div class="fs-2 fw-bold">{{ $stats['units'] }}</div>
                         <div class="text-muted fs-7">{{ __('portal.occupied', ['count' => $stats['occupied']]) }}</div>
                     </div>
@@ -23,7 +23,7 @@
             <div class="col-md-6 col-xl-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('portal.active_tenants') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('portal.active_tenants') }}</div>
                         <div class="fs-2 fw-bold text-success">{{ $stats['tenants'] }}</div>
                         <div class="text-muted fs-7">{{ __('portal.current_residents') }}</div>
                     </div>
@@ -32,8 +32,8 @@
             <div class="col-md-6 col-xl-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('portal.income_collected') }}</div>
-                        <div class="fs-2 fw-bold text-success">{{ $currency }}{{ number_format($stats['income']) }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('portal.income_collected') }}</div>
+                        <div class="fs-2 fw-bold text-success">{{ formatMoney($stats['income']) }}</div>
                         <div class="text-muted fs-7">{{ __('portal.this_month') }}</div>
                     </div>
                 </div>
@@ -41,10 +41,10 @@
             <div class="col-md-6 col-xl-3">
                 <div class="card">
                     <div class="card-body">
-                        <div class="text-muted fs-7 text-uppercase">{{ __('portal.pending_payments') }}</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('portal.pending_payments') }}</div>
                         <div class="fs-2 fw-bold text-warning">{{ $stats['pending'] }}</div>
                         <div class="text-muted fs-7">
-                            {{ __('portal.amount_due', ['amount' => $currency . number_format($stats['amountDue'])]) }}</div>
+                            {{ __('portal.amount_due', ['amount' => formatMoney($stats['amountDue'])]) }}</div>
                     </div>
                 </div>
             </div>
@@ -64,7 +64,7 @@
                             </div>
                             <div class="text-end">
                                 <div class="fw-bold">
-                                    {{ __('portal.per_month', ['amount' => $currency . number_format($ownership->unit?->monthly_price)]) }}
+                                    {{ __('portal.per_month', ['amount' => formatMoney($ownership->unit?->monthly_price)]) }}
                                 </div><span
                                     class="badge badge-light-{{ $ownership->unit?->unit_status === \App\Enums\UnitStatusEnum::Occupied ? 'success' : 'primary' }}">{{ $ownership->unit?->unit_status?->label() }}</span>
                             </div>
@@ -85,7 +85,7 @@
                                     {{ __('portal.due', ['date' => $charge->due_date?->format('d M Y') ?? '—']) }}</div>
                             </div>
                             <div class="text-end fw-bold text-warning">
-                                {{ $currency }}{{ number_format($charge->balance_amount) }}</div>
+                                {{ formatMoney($charge->balance_amount) }}</div>
                     </div>@empty<div class="text-muted text-center py-5">{{ __('portal.no_pending_payments') }}</div>
                         @endforelse
                     </div>
