@@ -391,6 +391,56 @@ body.auth-page {
         align-items: flex-start;
     }
 }
+
+/* Dashboard color theme */
+:root { color-scheme: light; }
+body.auth-page { color: #181c32; background: #f5f8fa; }
+.auth-brand { border-right-color: rgba(255,255,255,.18); background: radial-gradient(circle at 62% 62%,rgba(0,214,255,.24),transparent 36%),linear-gradient(145deg,#08457f 0%,#0967b4 55%,#009ef7 100%); }
+.auth-brand:before { opacity: .34; background-image: linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px); }
+.auth-brand__logo-mark { color: #009ef7; background: #fff; box-shadow: 0 12px 28px rgba(0,48,105,.24); }
+.auth-brand__logo strong,.auth-brand h1 { color: #fff; }
+.auth-brand__logo small,.auth-brand__content>p { color: rgba(255,255,255,.72); }
+.auth-brand h1 span { background: linear-gradient(90deg,#bdeaff,#fff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.auth-brand__eyebrow { border-color: rgba(255,255,255,.3); color: #fff; background: rgba(255,255,255,.12); }
+.auth-brand__features>div { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.12); box-shadow: 0 10px 25px rgba(0,50,100,.08); }
+.auth-brand__features i { color: #fff; background: rgba(255,255,255,.16); }
+.auth-brand__features strong { color: #fff; }
+.auth-brand__features small,.auth-brand__footer { color: rgba(255,255,255,.66); }
+.auth-main { background: #f5f8fa; }
+.auth-card h2 { color: #181c32; }
+.auth-card__subtitle,.auth-field label,.auth-options,.auth-back,.auth-footer-link { color: #7e8299; }
+.auth-card__icon { color: #009ef7; background: #e8f5ff; }
+.auth-input { border-color: #e4e6ef; color: #181c32; background: #fff; box-shadow: 0 4px 18px rgba(24,28,50,.04); }
+.auth-input::placeholder { color: #a1a5b7; }
+.auth-input-wrap>i,.auth-password-toggle { color: #a1a5b7; }
+.auth-input:focus { border-color: #009ef7; box-shadow: 0 0 0 3px rgba(0,158,247,.12); }
+.auth-link { color: #009ef7; }
+.auth-link:hover { color: #0077b9; }
+.auth-submit { background: linear-gradient(90deg,#087bc7,#009ef7); box-shadow: 0 12px 28px rgba(0,158,247,.24); }
+.auth-note { border-color: #dcecf7; color: #5e6278; background: #eef8ff; }
+.auth-note i { color: #009ef7; }
+.auth-alert--success { border-color: rgba(80,205,137,.4); color: #137b49; background: #e8fff3; }
+
+html.dark-mode { color-scheme: dark; }
+html.dark-mode body.auth-page { color: #edf2ff; background: #070d1d; }
+html.dark-mode .auth-brand { border-right-color: #1c2740; background: radial-gradient(circle at 58% 62%,rgba(0,158,247,.2),transparent 34%),#080f20; }
+html.dark-mode .auth-brand:before { opacity: .26; background-image: linear-gradient(rgba(79,101,146,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(79,101,146,.12) 1px,transparent 1px); }
+html.dark-mode .auth-brand__logo-mark { color: #fff; background: linear-gradient(135deg,#009ef7,#0875bd); }
+html.dark-mode .auth-brand__logo strong,html.dark-mode .auth-brand h1 { color: #f4f7ff; }
+html.dark-mode .auth-brand__logo small,html.dark-mode .auth-brand__content>p { color: #75839d; }
+html.dark-mode .auth-brand h1 span { background: linear-gradient(90deg,#009ef7,#37d5ff); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+html.dark-mode .auth-brand__features>div { border-color: #202d46; background: rgba(12,22,42,.72); }
+html.dark-mode .auth-brand__features i { color: #22b7ff; background: rgba(0,158,247,.13); }
+html.dark-mode .auth-brand__features strong { color: #e9edfa; }
+html.dark-mode .auth-brand__features small,html.dark-mode .auth-brand__footer { color: #6c7a94; }
+html.dark-mode .auth-main { background: #070d1d; }
+html.dark-mode .auth-card h2 { color: #f3f6ff; }
+html.dark-mode .auth-card__subtitle,html.dark-mode .auth-field label,html.dark-mode .auth-options,html.dark-mode .auth-back,html.dark-mode .auth-footer-link { color: #71809a; }
+html.dark-mode .auth-card__icon { color: #29baff; background: #10283d; }
+html.dark-mode .auth-input { border-color: #26344e; color: #eef2ff; background: #111d32; box-shadow: none; }
+html.dark-mode .auth-input::placeholder { color: #52617a; }
+html.dark-mode .auth-input-wrap>i,html.dark-mode .auth-password-toggle { color: #6c7b96; }
+html.dark-mode .auth-note { border-color: #202c45; color: #71809a; background: #0b1427; }
 :root {
     color-scheme: dark;
 }
