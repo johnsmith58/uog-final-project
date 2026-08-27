@@ -66,7 +66,7 @@ class PropertyOwnerExport implements FromQuery, WithHeadings, WithMapping, Shoul
         return [
             $user->staff_id,
             $user->name,
-            $user->roles->pluck('name')->implode(', '),
+            $user->roles->pluck('name')->map(fn (string $role) => $role === Role::$propertyOwner ? 'Landlord' : $role)->implode(', '),
             $user->dob?->format(config('system.date_format')),
             $user->gender?->label(),
             $user->identification_number,

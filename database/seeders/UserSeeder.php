@@ -29,7 +29,7 @@ class UserSeeder extends Seeder
             'Technician',
 
             //customer
-            'Property Owner',
+            'Landlord',
             'Tenant'
         ];
 

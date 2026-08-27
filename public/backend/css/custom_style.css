@@ -312,6 +312,14 @@ body.dark-mode .form-control::placeholder {
     color: var(--bs-gray-600);
 }
 
+body.dark-mode .form-select,
+body.dark-mode .form-select option,
+body.dark-mode .select2-container--bootstrap5 .select2-selection__rendered,
+body.dark-mode .select2-container--bootstrap5 .select2-selection__placeholder,
+body.dark-mode .select2-container--bootstrap5 .select2-results__option {
+    color: #ffffff !important;
+}
+
 body.dark-mode .menu-sub,
 body.dark-mode .modal-content,
 body.dark-mode .dropdown-menu,
@@ -816,7 +824,7 @@ body.dark-mode #myTabContent .tab-pane,
 body.dark-mode #myTabContent .card,
 body.dark-mode #myTabContent .card.bg-white,
 body.dark-mode #myTabContent .bg-white {
-    background-color: #1e1e2d !important;
+    background-color: #2b2b41 !important;
 }
 
 body.dark-mode #myTabContent .card-header,
@@ -854,6 +862,17 @@ body:not(.dark-mode) #kt_header .menu-link,
 body:not(.dark-mode) #kt_header .svg-icon,
 body:not(.dark-mode) #kt_header .btn {
     color: #ffffff !important;
+}
+
+body:not(.dark-mode) #kt_header .menu-sub .menu-link,
+body:not(.dark-mode) #kt_header .menu-sub .menu-title {
+    color: #3f4254 !important;
+}
+
+body:not(.dark-mode) #kt_header .menu-sub .menu-link:hover .menu-title,
+body:not(.dark-mode) #kt_header .menu-sub .menu-link.active .menu-title,
+body:not(.dark-mode) #kt_header .menu-sub .menu-item.here > .menu-link .menu-title {
+    color: #009ef7 !important;
 }
 
 body:not(.dark-mode) #kt_header_user_menu_toggle .menu-sub .menu-link,
@@ -920,8 +939,10 @@ body.dark-mode .aside-menu {
 
 body.dark-mode .aside.aside-dark .aside-logo,
 body.dark-mode .aside-dark .sticky-sidebar {
-    background-color: #061a36 !important;
-    border-color: #1b4679;
+    /* background-color: #061a36 !important; */
+    /* border-color: #1b4679; */
+    background-color: #0b2550 !important;
+    border-color: #0b2550;
 }
 
 body.dark-mode .aside-dark .menu .menu-item .menu-link.active,
@@ -1234,6 +1255,9 @@ body.dark-mode .ownership-remark-text {
 .assigned-property-option:has(input:checked) .assigned-property-icon {
     color: #ffffff;
     background: #3597f0;
+}
+.assigned-property-option:has(input:checked) .assigned-property-icon i {
+    color: #ffffff;
 }
 
 .assigned-property-name {

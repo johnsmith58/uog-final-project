@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('title', __('default.property_owner'))
-@section('breadcrumb', 'Property Owner')
-@section('breadcrumb-info', 'Edit Property Owner')
+@section('breadcrumb', 'Landlord')
+@section('breadcrumb-info', 'Edit Landlord')
 @section('content')
     <div class="container">
         <form action="{{ route('admin.property-owners.update', $admin->id) }}" method="POST" enctype="multipart/form-data">

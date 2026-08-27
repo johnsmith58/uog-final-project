@@ -65,7 +65,7 @@ class AdminRequest extends FormRequest
             'employment_status' => ['nullable', 'string', new Enum(EmploymentStatusEnum::class)],
             'joined_date' => ['nullable', 'date', 'before_or_equal:today'],
             'end_date' => ['nullable', 'date', 'after:joined_date'],
-            'profile_img_src' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
+            'profile_img_src' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif', 'max:1536'],
             'profile_img_src_current' => ['nullable', 'string', 'max:255'],
             'avatar_remove' => ['nullable', 'boolean'],
 

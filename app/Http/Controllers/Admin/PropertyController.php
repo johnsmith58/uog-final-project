@@ -88,7 +88,7 @@ class PropertyController extends Controller
             'units as maintenance_units_count' => function ($query) {
                 $query->where('unit_status', UnitStatusEnum::Maintenance);
             },
-        ])->firstOrFail($property->id);
+        ])->find($property->id);
 
         return view('admin.properties.show', compact(['property']));
     }

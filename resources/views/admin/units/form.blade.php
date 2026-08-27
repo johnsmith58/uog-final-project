@@ -8,6 +8,7 @@
             </div>
             <div class="card-body">
                 <div class="row">
+                        
                     <div class="col-6 mb-5">
                         <label class="form-label required" for="unit-property">{{ __('default.property') }}</label>
                         <select name="property_id" id="unit-property" class="form-select form-select-solid" required>

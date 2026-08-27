@@ -41,7 +41,7 @@ class Role extends SpatieRole
         return "name '{$this->name}'";
     }
 
-    public static $propertyOwner = 'Property Owner';
+    public static $propertyOwner = 'Landlord';
 
     public static $tenant = 'Tenant';
 
@@ -69,16 +69,16 @@ class Role extends SpatieRole
             'System Admin',
             'Property Manager',
             'Assistant Property Manager',
-            'Receptionist',
-            'Accountant',
-            'Maintenance Staff',
-            'Security Officer',
-            'Cleaner',
-            'Customer Service Officer',
-            'Technician',
+            // 'Receptionist',
+            // 'Accountant',
+            // 'Maintenance Staff',
+            // 'Security Officer',
+            // 'Cleaner',
+            // 'Customer Service Officer',
+            // 'Technician',
 
             // customer
-            'Property Owner',
+            'Landlord',
             'Tenant',
         ];
     }

@@ -127,7 +127,7 @@ class TenantController extends Controller
     {
         $role = $this->service->store($request->validated());
 
-        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Tenants']));
+        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Tenant']));
 
         return redirect()->route('admin.tenants.show', $role->id);
     }
@@ -168,7 +168,7 @@ class TenantController extends Controller
         $admin = $this->tenantQuery()->findOrFail($id);
         $admin = $this->service->update($admin, $request->validated());
 
-        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Tenants']));
+        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Tenant']));
 
         return redirect()->route('admin.tenants.show', $admin->id);
     }
@@ -178,7 +178,7 @@ class TenantController extends Controller
         $admin = $this->tenantQuery()->findOrFail($id);
         $this->service->destroy($admin);
 
-        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Tenants']));
+        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Tenant']));
 
         return redirect()->back();
     }

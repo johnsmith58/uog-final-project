@@ -18,7 +18,7 @@
     <div class="aside-logo flex-column-auto" id="kt_aside_logo">
         <!--begin::Logo-->
         <a href="{{ route($sidebarHomeRoute) }}">
-            <img alt="Logo" src="{{ asset(env('APP_LOGO')) }}" class="logo" style="width: 69%;" />
+            <img alt="Logo" src="{{ asset(env('APP_LOGO')) }}" class="logo" style="width: 99%;" />
         </a>
         <!--end::Logo-->
         <!--begin::Aside toggler-->

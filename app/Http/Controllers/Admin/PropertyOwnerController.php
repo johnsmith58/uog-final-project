@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ChargeStatusEnum;
+use App\Models\Charge;
 use App\Enums\EmploymentStatusEnum;
 use App\Enums\EmploymentTypeEnum;
 use App\Enums\GenderEnum;
@@ -144,7 +145,7 @@ class PropertyOwnerController extends Controller
     {
         $role = $this->service->store($request->validated());
 
-        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Property Owner']));
+        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Landlord']));
 
         return redirect()->route('admin.property-owners.show', $role->id);
     }
@@ -265,7 +266,7 @@ class PropertyOwnerController extends Controller
         $admin = $this->ownerQuery()->findOrFail($id);
         $admin = $this->service->update($admin, $request->validated());
 
-        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Property Owner']));
+        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Landlord']));
 
         return redirect()->route('admin.property-owners.show', $admin->id);
     }
@@ -275,7 +276,7 @@ class PropertyOwnerController extends Controller
         $admin = $this->ownerQuery()->findOrFail($id);
         $this->service->destroy($admin);
 
-        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Property Owner']));
+        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Landlord']));
 
         return redirect()->back();
     }

@@ -7,9 +7,6 @@
 @section('content')
     <div class="container">
         <x-property-management-tabs active="owners" />
-        <x-flash-common-errors />
-        <x-flash-message />
-        <x-errors />
 
         <div class="card mb-6">
             <div class="card-header">

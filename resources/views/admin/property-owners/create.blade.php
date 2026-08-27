@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('title', __('default.property_owner'))
-@section('breadcrumb', 'Property Owner')
-@section('breadcrumb-info', 'Create Property Owner')
+@section('breadcrumb', 'Landlord')
+@section('breadcrumb-info', 'Create Landlord')
 @section('content')
     <div class="container">
         <form action="{{ route('admin.property-owners.store') }}" method="POST" enctype="multipart/form-data">

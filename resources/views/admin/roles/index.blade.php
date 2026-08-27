@@ -9,25 +9,30 @@
             <div>
                 <h3 class="mb-1 text-xl font-semibold">Roles & Permissions</h3><span class="text-muted">Manage staff access across the property
                     management system.</span>
-            </div>@can('create_role')<button class="btn btn-light-primary" data-bs-toggle="modal"
-            data-bs-target="#create-role-modal"><i class="bi bi-plus-lg"></i>Create Role</button>@endcan
+            </div>
+            {{-- @can('create_role')<button class="btn btn-light-primary" data-bs-toggle="modal"
+            data-bs-target="#create-role-modal"><i class="bi bi-plus-lg"></i>Create Role</button>
+            @endcan --}}
         </div>
-        <div class="row g-2 mb-7">
+        <div class="row g-2 mb-2">
             @forelse($roles as $role)@php $color = $colors[$loop->index % count($colors)]; @endphp
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center"><span
-                                class="badge badge-light-{{ $color }} fs-7">{{ $role->name }}</span>@can('update_role')<button
-                                    data-bs-toggle="modal" data-bs-target="#edit-role-{{ $role->id }}"
-                                class="btn btn-sm btn-light-primary">{{ __('default.edit') }}</button>@endcan</div>
-                        <p class="text-muted fs-7 mt-5 mb-5">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge badge-light-{{ $color }} fs-7">{{ $role->name }}</span>
+                            @can('update_role')
+                                <button data-bs-toggle="modal" data-bs-target="#edit-role-{{ $role->id }}" class="btn btn-sm btn-light-primary">{{ __('default.edit') }}</button>
+                            @endcan
+                        </div>
+                        {{-- <p class="text-muted fs-7 mt-5 mb-5">
                             {{ $role->name === 'System Admin' ? 'Full system access and administration.' : 'Assigned access to relevant property management features.' }}
-                        </p>
-                        <div class="d-flex justify-content-between border-top pt-4 text-muted fs-7">
+                        </p> --}}
+                        <div class="d-flex justify-content-between pt-4 text-muted fs-7">
                             <span>{{ $role->users_count }}
                                 member{{ $role->users_count === 1 ? '' : 's' }}</span><span>{{ $role->permissions->count() }}
-                                permissions</span>
+                                permissions
+                            </span>
                         </div>
                     </div>
                 </div>

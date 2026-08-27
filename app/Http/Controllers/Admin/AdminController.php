@@ -142,7 +142,7 @@ class AdminController extends Controller
     {
         $role = $this->service->store($request->validated());
 
-        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'staff']));
+        Session::flash('alert-success', __('dashboard.create_success', ['attribute' => 'Staff']));
 
         return redirect()->route('admin.admins.show', $role->id);
     }
@@ -185,7 +185,7 @@ class AdminController extends Controller
         $this->authorizeStaffAccess($admin);
         $admin = $this->service->update($admin, $request->validated());
 
-        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'staff']));
+        Session::flash('alert-success', __('dashboard.update_success', ['attribute' => 'Staff']));
 
         return redirect()->route('admin.admins.show', $admin->id);
     }
@@ -195,7 +195,7 @@ class AdminController extends Controller
         $this->authorizeStaffAccess($admin);
         $this->service->destroy($admin);
 
-        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'staff']));
+        Session::flash('alert-success', __('dashboard.destroy_success', ['attribute' => 'Staff']));
 
         return redirect()->back();
     }

@@ -14,7 +14,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.total_units') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.total_units') }}</div>
                         <div class="fs-2 fw-bold mt-2">{{ $dashboard['totalUnits'] }}</div>
                         <div class="text-muted fs-7">{{ $dashboard['occupiedUnits'] }} {{ __('default.occupied') }}</div>
                     </div>
@@ -23,7 +23,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.occupancy_rate') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.occupancy_rate') }}</div>
                         <div class="fs-2 fw-bold text-primary mt-2">{{ $occupancyRate }}%</div>
                         <div class="text-muted fs-7">{{ $dashboard['availableUnits'] }} {{ __('default.available') }}</div>
                     </div>
@@ -32,7 +32,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.revenue_collected') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.revenue_collected') }}</div>
                         <div class="fs-2 fw-bold text-success mt-2">
                             {{ $currency }}{{ number_format($dashboard['revenueCollected']) }}</div>
                         <div class="text-muted fs-7">{{ __('default.this_month') }}</div>
@@ -42,7 +42,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.pending_payments') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.pending_payments') }}</div>
                         <div class="fs-2 fw-bold text-warning mt-2">
                             {{ $currency }}{{ number_format($dashboard['pendingPayments']) }}</div>
                         <div class="text-muted fs-7">{{ $dashboard['overduePayments'] }} {{ __('default.overdue') }}</div>
@@ -52,7 +52,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.properties') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.properties') }}</div>
                         <div class="fs-2 fw-bold mt-2">{{ $dashboard['propertyCount'] }}</div>
                         <div class="text-muted fs-7">{{ $dashboard['buildingCount'] }} {{ __('default.buildings') }}</div>
                     </div>
@@ -61,7 +61,7 @@
             <div class="col-md-6 col-xl-4 mb-2">
                 <div class="card h-100">
                     <div class="card-body">
-                        <div class="text-uppercase text-muted fs-7">{{ __('default.open_maintenance') }}</div>
+                        <div class="text-uppercase font-medium fs-7">{{ __('default.open_maintenance') }}</div>
                         <div class="fs-2 fw-bold text-danger mt-2">{{ $dashboard['openMaintenanceCount'] }}</div>
                         <div class="text-muted fs-7">{{ $dashboard['urgentMaintenanceCount'] }} {{ __('default.urgent') }}
                         </div>
@@ -76,7 +76,7 @@
                         <h3 class="card-title">Open Maintenance Requests</h3>
                         <div class="card-toolbar text-muted">{{ $dashboard['openMaintenanceCount'] }} open</div>
                     </div>
-                    <div class="card-body pt-3">@forelse($maintenanceRequests as $request)
+                    <div class="card-body">@forelse($maintenanceRequests as $request)
                         <div class="d-flex justify-content-between align-items-center p-4 mb-3 bg-light rounded">
                             <div>
                                 <div class="fw-bold">{{ $request->title }}</div>
@@ -93,7 +93,7 @@
                     <div class="card-header">
                         <h3 class="card-title">{{ __('default.recent_invoices') }}</h3>
                     </div>
-                    <div class="card-body pt-3">@forelse($recentInvoices as $invoice)
+                    <div class="card-body">@forelse($recentInvoices as $invoice)
                         <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
                             <div>
                                 <div class="fw-bold">{{ $invoice->unit?->code ?? '—' }}</div>
@@ -114,7 +114,7 @@
                 <h3 class="card-title">{{ __('default.property_overview') }}</h3>
             </div>
             <div class="card-body">
-                <div class="row g-5">
+                <div class="row g-5 m-0">
                     @forelse($properties as $property)@php $propertyTotal = $property->units->count();
                             $propertyOccupied = $property->units->where('unit_status', \App\Enums\UnitStatusEnum::Occupied)->count();
                         $propertyRate = $propertyTotal ? round($propertyOccupied / $propertyTotal * 100) : 0; @endphp

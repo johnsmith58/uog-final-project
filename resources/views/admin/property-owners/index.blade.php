@@ -1,7 +1,7 @@
 @extends('layouts.master')
 @section('title', __('default.property_owner'))
-@section('breadcrumb', 'Property Owner')
-@section('breadcrumb-info', 'Property Owner List')
+@section('breadcrumb', 'Landlord')
+@section('breadcrumb-info', 'Landlord List')
 @section('content')
     <div class="container md-full-container">
         <x-table-list 
@@ -37,7 +37,7 @@
                         </td>
                         <td>{{ $item->email }}</td>
                         <td>{{ $item->assignedProperty?->name ?? '—' }}</td>
-                        <td>{{ count($item->roles) > 0 ? $item->roles[0]->name : null }}</td>
+                        <td>{{ count($item->roles) > 0 ? ($item->roles[0]->name === \App\Models\Role::$propertyOwner ? 'Landlord' : $item->roles[0]->name) : null }}</td>
                         <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
                         <td>
                             <div id="status-{{ $item->id }}">

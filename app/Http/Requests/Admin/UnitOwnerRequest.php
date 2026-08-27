@@ -34,7 +34,7 @@ class UnitOwnerRequest extends FormRequest
             $userId = $this->input('user_id');
 
             if ($userId && ! User::role(Role::$propertyOwner)->whereKey($userId)->exists()) {
-                $validator->errors()->add('user_id', 'The selected user must be a property owner.');
+                $validator->errors()->add('user_id', 'The selected user must be a landlord.');
             }
 
             if ($this->unit_id && $this->building_id && $this->property_id && ! Unit::query()

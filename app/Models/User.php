@@ -116,9 +116,9 @@ class User extends Authenticatable
             'gender' => GenderEnum::class,
             'employment_type' => EmploymentTypeEnum::class,
             'employment_status' => EmploymentStatusEnum::class,
-            'dob' => 'datetime',
-            'joined_date' => 'datetime',
-            'end_date' => 'datetime',
+            'dob' => 'date',
+            'joined_date' => 'date',
+            'end_date' => 'date',
             'is_active' => 'bool',
             'del_options' => 'json',
         ];

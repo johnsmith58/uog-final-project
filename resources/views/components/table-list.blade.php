@@ -28,7 +28,7 @@
 
                             @if ($disableExportExcel)
                             <div class="d-flex justify-content-end me-3 align-items-center gap-2">
-                                <span class="btn btn-sm btn-light-primary btn-export-excel d-flex align-items-center" data-url="{{ route('admin.common.export-excel', array_merge(request()->query(), ['modelName' => $modelName])) }}">
+                                <span class="btn btn-sm btn-light-primary btn-export-excel d-flex align-items-center" data-url="{{ route('admin.common.export-excel', array_merge(request()->query(), ['modelName' => $modelName, 'source_route' => $routeName])) }}">
                                     <i class="bi bi-box-arrow-in-up"></i>
                                     {{ $exportExcelTitle }}
                                 </span>

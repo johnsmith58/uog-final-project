@@ -33,7 +33,8 @@ class RoleController extends Controller
 
     public function index(ListParamRequest $request)
     {
-        $roles = Role::query()->with('permissions')->withCount('users')->orderBy('name')->get();
+        $roles = Role::query()->whereIn('name', Role::defaultRoles())->with('permissions')->withCount('users')->orderBy('name')->get();
+
         $permissions = Permission::query()->orderBy('name')->get();
         $permissionGroups = $permissions->groupBy(fn (Permission $permission) => str($permission->name)->afterLast('_')->replace('_', ' ')->title()->toString());
 

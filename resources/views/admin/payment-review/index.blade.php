@@ -109,7 +109,7 @@
                         title: isVerify ? 'Verify this payment?' : 'Reject this payment?',
                         text: isVerify
                             ? 'The payment will be verified and an invoice will be created.'
-                            : 'The payment will be rejected and returned to the property owner.',
+                            : 'The payment will be rejected and returned to the landlord.',
                         icon: isVerify ? 'question' : 'warning',
                         showCancelButton: true,
                         buttonsStyling: false,

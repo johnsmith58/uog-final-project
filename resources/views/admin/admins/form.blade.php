@@ -90,25 +90,23 @@
             </div>
             
             <div class="card-body">
-                <div class="alert alert-light-info py-3 mb-5">{{ __('ui.staff_login_role_notice') }}</div>
+                <div class="alert alert-light-info py-3 mb-5 text-red-500">{{ __('ui.staff_login_role_notice') }}</div>
                 <div class="row">
 
                     <x-form.input-text :input-title="__('default.username')" inputName="username" className="col-12" inputType="text"
                         :input-value="isset($data) ? $data->username : null" />
 
-                    <div class="row g-0">
                         @if(isset($data))
-                            <x-form.input-text :input-title="__('default.password')" inputName="password" className="col-12 col-md-6"
+                            <x-form.input-text :input-title="__('default.password')" inputName="password" className="col-6"
                                 inputType="password" :is-required="false"/>
-                            <x-form.input-text :input-title="__('default.confirm_password')" inputName="password_confirmation" className="col-12 col-md-6"
+                            <x-form.input-text :input-title="__('default.confirm_password')" inputName="password_confirmation" className="col-6"
                                 inputType="password" :is-required="false"/>
                         @else
-                            <x-form.input-text :input-title="__('default.password')" inputName="password" className="col-12 col-md-6"
+                            <x-form.input-text :input-title="__('default.password')" inputName="password" className="col-6"
                                 inputType="password" />
-                            <x-form.input-text :input-title="__('default.confirm_password')" inputName="password_confirmation" className="col-12 col-md-6"
+                            <x-form.input-text :input-title="__('default.confirm_password')" inputName="password_confirmation" className="col-6"
                                 inputType="password" />
                         @endif
-                    </div>
 
                     <x-form.input-switch :input-title="__('default.account_status')" inputName="is_active" className="col-12"
                         inputType="is_active" :is-checked="isset($data) ? $data->is_active : null" />
@@ -121,7 +119,7 @@
         <div class="card mb-5">
             <div class="card-header"><h3 class="card-title">{{ __('ui.profile_photo') }}</h3></div>
             <div class="card-body">
-                <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="isset($data) ? $data->profile_img_src : null" :is-landscape="true" />
+                <x-form.image-profile :input-title="__('default.profile_image')" inputName="profile_img_src" className="col-12" inputType="text" :input-value="isset($data) ? $data->profile_img_src : null" :is-landscape="false" />
                 <div class="text-muted fs-7 mt-4">{{ __('ui.accepted_image_formats') }}</div>
             </div>
         </div>
@@ -137,7 +135,7 @@
                                     value="{{ $role->id }}" data-role-name="{{ $role->name }}"
                                     id="role_{{ $role->id }}" />
                                 <label class="form-check-label"
-                                    for="role_{{ $role->id }}">{{ ucfirst($role->name) }}</label>
+                                    for="role_{{ $role->id }}">{{ $role->name === \App\Models\Role::$propertyOwner ? 'Landlord' : ucfirst($role->name) }}</label>
                             </span>
                         </div>
                     @endforeach

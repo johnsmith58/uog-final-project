@@ -39,7 +39,7 @@ class AdminRepository extends BaseWebRepository implements AdminRepositoryInterf
         $query = parent::queryByRequest($request);
 
         if ($request->filled('property_id')) {
-            if ($request->routeIs('admin.admins.*')) {
+            if ($request->routeIs('admin.admins.*') || $request->query('source_route') === 'admin.admins') {
                 $query->whereHas('assignedProperties', fn (Builder $propertyQuery) => $propertyQuery->whereKey($request->property_id));
             } else {
                 $query->where('assigned_property_id', $request->property_id);

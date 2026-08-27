@@ -3,7 +3,7 @@
 return [
     'title' => 'Room Owner Registration', 'property_management' => 'Property Management',
     'property' => 'Property', 'select_property' => 'Select property', 'building' => 'Building', 'select_building' => 'Select building',
-    'unit' => 'Unit', 'select_unit' => 'Select unit', 'already_registered' => 'Already registered', 'property_owner' => 'Property Owner',
+    'unit' => 'Unit', 'select_unit' => 'Select unit', 'already_registered' => 'Already registered', 'property_owner' => 'Landlord',
     'select_owner' => 'Select owner', 'ownership_start_date' => 'Ownership Start Date', 'ownership_document' => 'Ownership Document',
     'remark' => 'Remark', 'clear' => 'Clear', 'register_owner' => 'Register Owner', 'registered_room_owners' => 'Registered Room Owners',
     'owner' => 'Owner', 'contact' => 'Contact', 'units_owned' => 'Units Owned', 'registered' => 'Registered', 'actions' => 'Actions',
