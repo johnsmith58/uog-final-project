@@ -36,7 +36,10 @@ class UnitRepository extends BaseWebRepository implements UnitRepositoryInterfac
     public function queryByRequest(Request $request): Builder
     {
         return parent::queryByRequest($request)
-            ->when($request->filled('property_id'), fn (Builder $query) => $query->where('property_id', $request->property_id));
+            ->when($request->filled('property_id'), fn (Builder $query) => $query->where('property_id', $request->property_id))
+            ->when($request->filled('building_id'), fn (Builder $query) => $query->where('building_id', $request->building_id))
+            ->when($request->filled('unit_type'), fn (Builder $query) => $query->where('unit_type', $request->unit_type))
+            ->when($request->filled('unit_status'), fn (Builder $query) => $query->where('unit_status', $request->unit_status));
     }
 
     public function store(array $data): Model

@@ -159,6 +159,7 @@ return [
     'security_deposit_fee' => 'Security Deposit Fee',
     'all_statuses' => 'All Statuses',
     'all_tenants' => 'All Tenants',
+    'all_landlords' => 'All Landlords',
     'all_units' => 'All Units',
     'clear_filters' => 'Clear Filters',
     'maintenance_requests' => 'Maintenance Requests',

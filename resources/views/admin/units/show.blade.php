@@ -4,6 +4,7 @@
 @section('breadcrumb-info', 'Unit Details')
 @section('content')
     <div class="container">
+        @php($landlord = $unit->unitOwners->first()?->propertyOwner)
 
         <x-detail-view 
             :model="$unit" 
@@ -17,6 +18,7 @@
             <x-label-text :title="__('default.unit_type')" :value="$unit->unit_type?->label()" />
             <x-label-text :title="__('default.area')" :value="$unit->area" />
             <x-label-text :title="__('default.unit_status')" :value="$unit->unit_status?->label()" />
+            <x-label-text :title="__('default.property_owner')" :value="$landlord?->name ?? '--'" :link="$landlord ? route('admin.property-owners.show', $landlord) : null" />
         </x-detail-view>
 
     </div>

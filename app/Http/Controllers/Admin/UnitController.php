@@ -8,7 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\SessionFlashTrait;
 use App\Http\Interfaces\Repositories\Admin\UnitRepositoryInterface;
 use App\Http\Interfaces\Services\Admin\UnitServiceInterface;
-use App\Http\Requests\Admin\ListParamRequest;
+use App\Http\Requests\Admin\UnitListRequest;
 use App\Http\Requests\Admin\UnitOwnerRequest;
 use App\Http\Requests\Admin\UnitRequest;
 use App\Http\Services\Admin\UnitOwnershipService;
@@ -37,11 +37,18 @@ class UnitController extends Controller
         $this->service = $service;
     }
 
-    public function index(ListParamRequest $request)
+    public function index(UnitListRequest $request)
     {
-        $lists = $this->repository->getAllByRequest($request);
+        $lists = $this->repository->getAllByRequest($request, ['property', 'building', 'unitOwners.propertyOwner']);
         $tbHeaders = $this->getListHeaders();
         $properties = Property::query()->orderBy('name')->get(['id', 'name']);
+        $buildings = Building::query()
+            ->when($request->filled('property_id'), fn ($query) => $query->where('property_id', $request->property_id))
+            ->with('property:id,name')
+            ->orderBy('name')
+            ->get(['id', 'property_id', 'name', 'code']);
+        $unitTypes = UnitTypeEnum::cases();
+        $unitStatuses = UnitStatusEnum::cases();
 
         $units = Unit::whereDoesntHave('unitOwners')->get()->toArray();
         $propertyOwners = User::role(Role::$propertyOwner)
@@ -58,7 +65,7 @@ class UnitController extends Controller
             'lists',
             'tbHeaders',
             'units',
-            'propertyOwners', 'properties',
+            'propertyOwners', 'properties', 'buildings', 'unitTypes', 'unitStatuses',
         ]));
     }
 
@@ -99,6 +106,11 @@ class UnitController extends Controller
                 'title' => __('default.unit_status'),
                 'is_sort' => true,
                 'column' => 'name',
+            ],
+            [
+                'title' => __('default.property_owner'),
+                'is_sort' => false,
+                'column' => 'landlord',
             ],
             [
                 'title' => __('default.created_at'),
@@ -159,6 +171,8 @@ class UnitController extends Controller
 
     public function show(Unit $unit)
     {
+        $unit->load(['property', 'building', 'unitOwners.propertyOwner']);
+
         return view('admin.units.show', compact(['unit']));
     }
 

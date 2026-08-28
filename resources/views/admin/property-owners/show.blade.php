@@ -79,7 +79,7 @@
         </div>
 
         <div>
-            <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6">
+            <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6 property-management-nav">
                 <li class="nav-item">
                     <a class="nav-link active" data-bs-toggle="tab" href="#profile_tab_pane">Profile</a>
                 </li>

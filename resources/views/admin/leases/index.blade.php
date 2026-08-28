@@ -7,9 +7,9 @@
         <x-table-list :list="$lists" :list-headers="$tbHeaders" route-name="admin.leases" :title="__('default.lease_list')"
             :model-name="'Lease'" :permission="'lease'" :is-disable-bulk-actions="!auth()->user()->can('delete_lease')" :disable-export-excel="true" :disable-import-excel="true">
             <x-slot name="customFilters">
-                <div class="row">
-                    <div class="col">
-                        <select name="property_id" class="form-select form-select-solid ms-3 min-w-140px" data-control="select2"
+                <div class="d-flex align-items-center flex-nowrap gap-3 ms-3 overflow-x-auto pb-2">
+                    <div class="flex-shrink-0">
+                        <select name="property_id" class="form-select form-select-solid min-w-140px" data-control="select2"
                             data-placeholder="{{ __('notifications.all_properties') }}" data-width="140px" onchange="this.form.submit()">
                             <option value="">{{ __('notifications.all_properties') }}</option>
                             @foreach ($properties as $property)
@@ -17,8 +17,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col">
-                        <select name="lease_status" class="form-select form-select-solid ms-3 min-w-130px" data-control="select2"
+                    <div class="flex-shrink-0">
+                        <select name="lease_status" class="form-select form-select-solid min-w-130px" data-control="select2"
                             data-placeholder="{{ __('default.all_statuses') }}" data-width="130px" data-hide-search="true"
                             onchange="this.form.submit()">
                             <option value="">{{ __('default.all_statuses') }}</option>
@@ -28,8 +28,8 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col">
-                        <select name="tenant_id" class="form-select form-select-solid ms-3 min-w-140px" data-control="select2"
+                    <div class="flex-shrink-0">
+                        <select name="tenant_id" class="form-select form-select-solid min-w-140px" data-control="select2"
                             data-placeholder="{{ __('default.all_tenants') }}" data-width="160px"
                             onchange="this.form.submit()">
                             <option value="">{{ __('default.all_tenants') }}</option>
@@ -39,8 +39,19 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col">
-                        <select name="unit_id" class="form-select form-select-solid ms-3 min-w-120px" data-control="select2"
+                    <div class="flex-shrink-0">
+                        <select name="landlord_id" class="form-select form-select-solid min-w-160px" data-control="select2"
+                            data-placeholder="{{ __('default.all_landlords') }}" data-width="180px" onchange="this.form.submit()">
+                            <option value="">{{ __('default.all_landlords') }}</option>
+                            @foreach ($landlords as $landlord)
+                                <option value="{{ $landlord->id }}" @selected(request('landlord_id') === $landlord->id)>
+                                    {{ $landlord->name }} ({{ $landlord->staff_id }})
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <select name="unit_id" class="form-select form-select-solid min-w-120px" data-control="select2"
                             data-placeholder="{{ __('default.all_units') }}" data-width="160px" onchange="this.form.submit()">
                             <option value="">{{ __('default.all_units') }}</option>
                             @foreach ($units as $unit)
@@ -49,10 +60,10 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col">
-                        @if (request()->filled('property_id') || request()->filled('lease_status') || request()->filled('tenant_id') || request()->filled('unit_id'))
+                    <div class="flex-shrink-0">
+                        @if (request()->filled('property_id') || request()->filled('lease_status') || request()->filled('tenant_id') || request()->filled('landlord_id') || request()->filled('unit_id'))
                             <a href="{{ route('admin.leases.index', request()->only('page', 'per_page', 'order_by', 'sort_by')) }}"
-                                class="btn btn-sm btn-light ms-3">{{ __('default.clear_filters') }}</a>
+                                class="btn btn-sm btn-light">{{ __('default.clear_filters') }}</a>
                         @endif
                     </div>
                 </div>
@@ -69,6 +80,13 @@
                         </td>
                         <td>{{ $lease->unit?->property?->name ?? '—' }}</td>
                         <td>{{ $lease->unit?->code }}</td>
+                        <td>
+                            @if ($landlord = $lease->unit?->unitOwners->first()?->propertyOwner)
+                                <a href="{{ route('admin.property-owners.show', $landlord) }}" class="underline">{{ $landlord->name }}</a>
+                            @else
+                                --
+                            @endif
+                        </td>
                         <td>
                             @php
                                 switch ($lease->lease_status->value) {

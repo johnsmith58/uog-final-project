@@ -29,14 +29,24 @@ class LeaseController extends Controller
 
     public function index(ListParamRequest $request)
     {
-        $lists = $this->repository->getAllByRequest($request, ['tenant', 'unit.property']);
+        $lists = $this->repository->getAllByRequest($request, [
+            'tenant',
+            'unit.property',
+            'unit.unitOwners.propertyOwner',
+        ]);
         $tbHeaders = $this->getListHeaders();
         $tenants = $this->tenants();
+        $landlords = User::role(Role::$propertyOwner)
+            ->whereHas('unitOwners', fn ($query) => $query
+                ->when($request->filled('property_id'), fn ($ownerQuery) => $ownerQuery->where('property_id', $request->property_id)))
+            ->when(auth()->user()->hasAnyRole([Role::$propertyManager, Role::$assistantPropertyManager]), fn ($query) => $query->forProperties(auth()->user()->assignedProperties()->pluck('properties.id')))
+            ->orderBy('name')
+            ->get(['id', 'name', 'staff_id']);
         $units = Unit::query()->orderBy('code')->get()->toArray();
         $properties = Property::query()->orderBy('name')->get(['id', 'name']);
         $leaseStatuses = LeaseStatusEnum::values();
 
-        return view('admin.leases.index', compact('lists', 'tbHeaders', 'tenants', 'units', 'properties', 'leaseStatuses'));
+        return view('admin.leases.index', compact('lists', 'tbHeaders', 'tenants', 'landlords', 'units', 'properties', 'leaseStatuses'));
     }
 
     public function create()
@@ -60,7 +70,7 @@ class LeaseController extends Controller
 
     public function show(Lease $lease)
     {
-        $lease->load(['tenant', 'unit.property', 'unit.building']);
+        $lease->load(['tenant', 'unit.property', 'unit.building', 'unit.unitOwners.propertyOwner']);
 
         return view('admin.leases.show', compact('lease'));
     }
@@ -108,6 +118,7 @@ class LeaseController extends Controller
             ['title' => __('default.tenant'), 'is_sort' => true, 'column' => 'tenant.name'],
             ['title' => __('default.property'), 'is_sort' => true, 'column' => 'unit.property.name'],
             ['title' => __('default.unit'), 'is_sort' => true, 'column' => 'unit.code'],
+            ['title' => __('default.property_owner'), 'is_sort' => false, 'column' => 'landlord'],
             ['title' => __('default.lease_status'), 'is_sort' => true, 'column' => 'lease_status'],
             ['title' => __('default.start_date'), 'is_sort' => true, 'column' => 'start_date'],
             ['title' => __('default.end_date'), 'is_sort' => true, 'column' => 'end_date'],

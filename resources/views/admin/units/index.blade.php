@@ -18,7 +18,7 @@
                     :disable-export-excel="true"
                     :disable-import-excel="true"
                 >
-                    <x-slot name="customFilters">@include('admin.partials.property-list-filter')</x-slot>
+                    <x-slot name="customFilters">@include('admin.units.partials.list-filters')</x-slot>
                     @can('create_unit')
                     <x-slot name="customButton">
                         <x-form.submit-modal btnTxt="Owner Register" title="{{ __('room_owners.title') }}"
@@ -75,6 +75,13 @@
                                         }
                                     @endphp
                                     <span class="custom-card {{ $bg }}">{{ $item->unit_status->label() }}</span>
+                                </td>
+                                <td>
+                                    @if ($landlord = $item->unitOwners->first()?->propertyOwner)
+                                        <a href="{{ route('admin.property-owners.show', $landlord) }}" class="underline">{{ $landlord->name }}</a>
+                                    @else
+                                        --
+                                    @endif
                                 </td>
                                 <td>{{ $item->created_at->format('d M Y,h:m a') }}</td>
                                 <x-table-action :id="$item->id" route-name="admin.units" :permission="'unit'" />

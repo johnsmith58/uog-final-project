@@ -158,6 +158,7 @@ return [
     'security_deposit_fee' => '敷金',
     'all_statuses' => 'すべてのステータス',
     'all_tenants' => 'すべての入居者',
+    'all_landlords' => 'すべての家主',
     'all_units' => 'すべての部屋',
     'clear_filters' => 'フィルターをクリア',
     'maintenance_requests' => 'メンテナンス依頼',

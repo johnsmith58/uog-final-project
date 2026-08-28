@@ -158,6 +158,7 @@ return [
     'security_deposit_fee' => 'အာမခံစပေါ်ငွေ',
     'all_statuses' => 'အခြေအနေအားလုံး',
     'all_tenants' => 'အိမ်ငှားအားလုံး',
+    'all_landlords' => 'အိမ်ရှင်အားလုံး',
     'all_units' => 'အခန်းအားလုံး',
     'clear_filters' => 'စစ်ထုတ်မှုများ ရှင်းရန်',
     'maintenance_requests' => 'ပြုပြင်ထိန်းသိမ်းမှု တောင်းဆိုချက်များ',
