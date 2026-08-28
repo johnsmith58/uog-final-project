@@ -5,15 +5,19 @@ namespace App\Http\Services\Admin;
 use App\Enums\ChargeAppliesToEnum;
 use App\Enums\ChargeBasisEnum;
 use App\Enums\ChargeStatusEnum;
+use App\Http\Services\PaymentNotificationService;
 use App\Models\Charge;
 use App\Models\ChargeType;
 use App\Models\UnitOwner;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class ChargeGenerationService
 {
+    public function __construct(private readonly PaymentNotificationService $notificationService) {}
+
     public function generate(string $billingMonth, array $chargeTypeIds, array $target = []): int
     {
         return DB::transaction(function () use ($billingMonth, $chargeTypeIds, $target): int {
@@ -26,7 +30,6 @@ class ChargeGenerationService
             foreach ($types as $type) {
                 $eligibleOwners = match ($applyType) {
                     ChargeAppliesToEnum::ALL_UNITS => $owners->where('property_id', $target['property_id'] ?? null),
-                    ChargeAppliesToEnum::PROPERTY => $owners->where('property_id', $target['property_id'] ?? null),
                     ChargeAppliesToEnum::BUILDING => $owners->where('building_id', $target['building_id'] ?? null),
                     ChargeAppliesToEnum::SELECTED_UNITS => $owners->where('unit_id', $target['unit_id'] ?? null),
                 };
@@ -48,7 +51,7 @@ class ChargeGenerationService
 
                     $amount = $this->calculateAmount($type, $owner->unit->area);
 
-                    Charge::create([
+                    $charge = Charge::create([
                         'user_id' => $owner->user_id,
                         'unit_id' => $owner->unit_id,
                         'charge_type_id' => $type->id,
@@ -62,6 +65,8 @@ class ChargeGenerationService
                         'balance_amount' => $amount,
                         'status' => ChargeStatusEnum::PENDING,
                     ]);
+
+                    $this->notificationService->notifyChargeCreated($charge, Auth::user());
 
                     $createdCount++;
                 }

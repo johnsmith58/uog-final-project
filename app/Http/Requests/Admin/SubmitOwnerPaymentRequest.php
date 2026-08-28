@@ -16,7 +16,10 @@ class SubmitOwnerPaymentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'charge_id' => ['required', 'exists:charges,id'],
+            'charge_id' => [
+                'required',
+                Rule::exists('charges', 'id')->where('user_id', $this->user()->id),
+            ],
             'paid_at' => ['required', 'date'],
             'payment_method_type' => ['required', Rule::enum(PaymentMethodTypeEnum::class)],
             'reference_no' => ['nullable', 'string', 'max:255'],

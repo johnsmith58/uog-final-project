@@ -7,12 +7,16 @@ use App\Enums\PaymentStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PaymentVerificationRequest;
 use App\Http\Services\Admin\PaymentVerificationService;
+use App\Http\Services\RentPaymentReviewRoutingService;
 use App\Models\Charge;
 use App\Models\Payment;
 
 class PaymentController extends Controller
 {
-    public function __construct(private readonly PaymentVerificationService $verificationService) {}
+    public function __construct(
+        private readonly PaymentVerificationService $verificationService,
+        private readonly RentPaymentReviewRoutingService $reviewRouting,
+    ) {}
 
     public function index()
     {
@@ -26,6 +30,9 @@ class PaymentController extends Controller
             ->latest('paid_at')
             ->paginate($perPage)
             ->withQueryString();
+        $reviewablePaymentIds = $payments->getCollection()
+            ->filter(fn (Payment $payment) => $this->reviewRouting->canReview(auth()->user(), $payment))
+            ->pluck('id');
 
         $summary = [
             'total_billed' => Charge::query()->sum('amount'),
@@ -34,12 +41,20 @@ class PaymentController extends Controller
             'overdue' => Charge::query()->where('status', ChargeStatusEnum::OVERDUE)->sum('balance_amount'),
         ];
 
-        return view('admin.payments.index', compact('payments', 'summary', 'selectedStatus', 'perPage'));
+        return view('admin.payments.index', compact('payments', 'summary', 'selectedStatus', 'perPage', 'reviewablePaymentIds'));
     }
 
     public function update(PaymentVerificationRequest $request)
     {
-        $payment = Payment::findOrFail($request->payment_id);
+        $payment = Payment::query()->with(['charge.chargeType', 'charge.unit.unitOwners'])->find($request->payment_id);
+
+        if (! $payment) {
+            return back()->withErrors(['payment_id' => 'The selected payment is no longer available.']);
+        }
+
+        if (! $this->reviewRouting->canReview($request->user(), $payment)) {
+            return back()->withErrors(['payment_id' => 'This rent payment must be reviewed by the unit landlord or an assigned property manager.']);
+        }
         $this->verificationService->process($payment, $request->validated('status'));
 
         if ($request->expectsJson()) {

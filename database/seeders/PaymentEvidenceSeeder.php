@@ -14,6 +14,7 @@ class PaymentEvidenceSeeder extends Seeder
     public function run(): void
     {
         $payments = Payment::query()
+            ->with('charge.chargeType')
             ->whereIn('payment_method_type', [
                 'bank_transfer',
                 'mobile_banking',
@@ -22,9 +23,9 @@ class PaymentEvidenceSeeder extends Seeder
             ->get();
 
         foreach ($payments as $payment) {
-            $evidenceCount = fake()->boolean(85)
-                ? fake()->numberBetween(1, 2)
-                : 0;
+            $evidenceCount = $payment->charge?->chargeType?->category === 'Rent'
+                ? 1
+                : (fake()->boolean(85) ? fake()->numberBetween(1, 2) : 0);
 
             for ($i = 0; $i < $evidenceCount; $i++) {
 

@@ -5,17 +5,17 @@
 @section('content')
     <div class="container">
         {{-- <x-owner-portal-menu /> --}}
-        <div class="d-flex justify-content-between align-items-center mb-6">
-        <div class="row items-center">
-            <div class="col">
-                <h2 class="mb-6 fs-5 font-semibold">{{ __('notifications.notifications') }}</h2>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div class="row items-center">
+                <div class="col">
+                    <h2 class="fs-5 font-semibold">{{ __('notifications.notifications') }}</h2>
+                </div>
             </div>
-        </div>
-            
+
             @if($unreadCount)
                 <form method="POST" action="{{ route('owner.notifications.read') }}">@csrf<button class="btn btn-link">Mark all
             read</button></form>@endif
-        </div><x-flash-message />
+        </div>
         @forelse($notifications as $notification)
             <div class="card mb-4 {{ $notification->read_at ? 'bg-light' : 'border border-warning' }}">
                 <div class="card-body d-flex justify-content-between align-items-start">

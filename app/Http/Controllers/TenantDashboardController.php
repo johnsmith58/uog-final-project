@@ -8,6 +8,8 @@ use App\Enums\MaintenanceRequestStatusEnum;
 use App\Enums\NotificationStatusEnum;
 use App\Enums\PaymentStatusEnum;
 use App\Http\Requests\Tenant\StoreMaintenanceRequest;
+use App\Http\Requests\Tenant\SubmitRentPaymentRequest;
+use App\Http\Services\PaymentNotificationService;
 use App\Models\Charge;
 use App\Models\Invoice;
 use App\Models\Lease;
@@ -16,6 +18,8 @@ use App\Models\MaintenanceRequestCategory;
 use App\Models\Notification;
 use App\Models\Payment;
 use App\Models\Unit;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class TenantDashboardController extends Controller
 {
@@ -24,11 +28,76 @@ class TenantDashboardController extends Controller
         $tenant = auth()->user();
         $lease = Lease::query()->where('user_id', $tenant->id)->where('lease_status', LeaseStatusEnum::ACTIVE)->with(['unit.property', 'unit.building', 'unit.unitOwners.propertyOwner'])->latest('start_date')->first();
         $unitId = $lease?->unit_id;
-        $pendingCharges = $unitId ? Charge::query()->where('unit_id', $unitId)->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID])->get() : collect();
+        $rentCharges = $unitId ? Charge::query()
+            ->where('user_id', $tenant->id)
+            ->where('unit_id', $unitId)
+            ->whereHas('chargeType', fn ($query) => $query->where('category', 'Rent'))
+            ->with(['chargeType', 'unit', 'payments.invoice'])
+            ->latest('billing_month')
+            ->get() : collect();
+        $pendingCharges = $rentCharges->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID]);
         $openRequests = $unitId ? MaintenanceRequest::query()->where('unit_id', $unitId)->whereIn('status', [MaintenanceRequestStatusEnum::PENDING, MaintenanceRequestStatusEnum::ASSIGNED, MaintenanceRequestStatusEnum::IN_PROGRESS])->count() : 0;
         $owner = $lease?->unit?->unitOwners->first()?->propertyOwner;
 
-        return view('tenant.dashboard', compact('tenant', 'lease', 'pendingCharges', 'openRequests', 'owner'));
+        return view('tenant.dashboard', compact('tenant', 'lease', 'rentCharges', 'pendingCharges', 'openRequests', 'owner'));
+    }
+
+    public function submitRentPayment(SubmitRentPaymentRequest $request, PaymentNotificationService $notificationService)
+    {
+        $tenant = $request->user();
+        $validated = $request->validated();
+        $charge = Charge::query()
+            ->whereKey($validated['charge_id'])
+            ->where('user_id', $tenant->id)
+            ->whereHas('chargeType', fn ($query) => $query->where('category', 'Rent'))
+            ->whereHas('unit.leases', fn ($query) => $query
+                ->where('user_id', $tenant->id)
+                ->where('lease_status', LeaseStatusEnum::ACTIVE))
+            ->first();
+
+        if (! $charge) {
+            return back()->withErrors(['charge_id' => 'The selected monthly rent charge is not available for your active lease.'])->withInput();
+        }
+
+        if (! in_array($charge->status, [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID], true)) {
+            return back()->withErrors(['charge_id' => 'This monthly rent charge is not payable.'])->withInput();
+        }
+
+        if ($charge->payments()->where('status', PaymentStatusEnum::PENDING)->exists()) {
+            return back()->withErrors(['charge_id' => 'This rent payment is already awaiting review.'])->withInput();
+        }
+
+        if ($charge->payments()->whereHas('invoice')->exists()) {
+            return back()->withErrors(['charge_id' => 'An invoice has already been created for this rent charge.'])->withInput();
+        }
+
+        $payment = DB::transaction(function () use ($request, $validated, $charge, $tenant): Payment {
+            $file = $request->file('evidence');
+            $path = $file->store('payment-evidence', 'public');
+            $payment = Payment::create([
+                'payment_no' => 'PAY-'.now()->format('Ym').'-'.strtoupper(Str::random(8)),
+                'charge_id' => $charge->id,
+                'user_id' => $tenant->id,
+                'amount' => $charge->balance_amount,
+                'payment_method_type' => $validated['payment_method_type'],
+                'reference_no' => $validated['reference_no'] ?? null,
+                'paid_at' => $validated['paid_at'],
+                'status' => PaymentStatusEnum::PENDING,
+                'remark' => $validated['remark'] ?? null,
+            ]);
+            $payment->evidences()->create([
+                'file_path' => $path,
+                'original_name' => $file->getClientOriginalName(),
+                'file_size' => $file->getSize(),
+                'remark' => $validated['remark'] ?? null,
+            ]);
+
+            return $payment;
+        });
+
+        $notificationService->notifyPaymentSubmitted($payment, $tenant);
+
+        return redirect()->route('tenant.dashboard')->with('alert-success', 'Monthly rent payment evidence submitted for review.');
     }
 
     public function lease()
@@ -49,6 +118,7 @@ class TenantDashboardController extends Controller
             ->pluck('unit_id');
 
         $invoices = Invoice::query()
+            ->where('user_id', $tenant->id)
             ->whereIn('unit_id', $unitIds)
             ->with(['unit', 'payment.charge'])
             ->latest('issued_at')
@@ -103,8 +173,9 @@ class TenantDashboardController extends Controller
         $tenant = auth()->user();
         $unitIds = Lease::query()->where('user_id', $tenant->id)->pluck('unit_id');
         $paymentQuery = Payment::query()
+            ->where('user_id', $tenant->id)
             ->whereHas('charge', fn ($query) => $query->whereIn('unit_id', $unitIds))
-            ->whereHas('invoice');
+            ->whereHas('charge.chargeType', fn ($query) => $query->where('category', 'Rent'));
 
         $payments = (clone $paymentQuery)
             ->with(['invoice', 'charge', 'evidences'])

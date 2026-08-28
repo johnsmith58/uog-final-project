@@ -46,6 +46,8 @@ Route::post('owner/charges/payment', [OwnerDashboardController::class, 'submitPa
 Route::get('owner/maintenance', [OwnerDashboardController::class, 'maintenance'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.maintenance');
 Route::post('owner/maintenance', [OwnerDashboardController::class, 'storeMaintenance'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.maintenance.store');
 Route::get('owner/payment-history', [OwnerDashboardController::class, 'paymentHistory'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.payment-history');
+Route::get('owner/rent-payments', [OwnerDashboardController::class, 'rentPayments'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.rent-payments');
+Route::patch('owner/rent-payments', [OwnerDashboardController::class, 'reviewRentPayment'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.rent-payments.review');
 Route::get('owner/notifications', [OwnerDashboardController::class, 'notifications'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.notifications');
 Route::post('owner/notifications/read', [OwnerDashboardController::class, 'markNotificationsRead'])->middleware(['auth', 'locale', 'portal.role:property_owner'])->name('owner.notifications.read');
 Route::get('tenant/dashboard', [TenantDashboardController::class, 'index'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.dashboard');
@@ -54,6 +56,7 @@ Route::get('tenant/invoices', [TenantDashboardController::class, 'invoices'])->m
 Route::get('tenant/maintenance', [TenantDashboardController::class, 'maintenance'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.maintenance');
 Route::post('tenant/maintenance', [TenantDashboardController::class, 'storeMaintenance'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.maintenance.store');
 Route::get('tenant/payment-history', [TenantDashboardController::class, 'paymentHistory'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.payment-history');
+Route::post('tenant/rent-payments', [TenantDashboardController::class, 'submitRentPayment'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.rent-payments.store');
 Route::get('tenant/contact-support', [TenantDashboardController::class, 'contactSupport'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.contact-support');
 Route::get('tenant/notifications', [TenantDashboardController::class, 'notifications'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.notifications');
 Route::post('tenant/notifications/read', [TenantDashboardController::class, 'markNotificationsRead'])->middleware(['auth', 'locale', 'portal.role:tenant'])->name('tenant.notifications.read');

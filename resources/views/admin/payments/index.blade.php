@@ -43,10 +43,10 @@
                         <td class="fw-bold">{{ formatMoney($payment->amount, 2) }}</td>
                         <td>{{ $payment->payment_method_type?->label() }}</td>
                         <td>{{ $payment->paid_at?->format('d M Y') }}</td>
-                        <td>@if ($evidence)<a href="{{ asset($evidence->file_path) }}" target="_blank" class="text-primary"><i class="bi bi-download me-1"></i>{{ $evidence->original_name ?? 'View evidence' }}</a>@else <span class="text-muted">—</span> @endif</td>
+                        <td>@if ($evidence)<a href="{{ $evidence->url }}" target="_blank" class="text-primary"><i class="bi bi-download me-1"></i>{{ $evidence->original_name ?? 'View evidence' }}</a>@else <span class="text-muted">—</span> @endif</td>
                         <td><span class="badge badge-light-{{ $payment->status->value === 'verified' ? 'success' : ($payment->status->value === 'rejected' ? 'danger' : 'warning') }}">{{ $payment->status->label() }}</span></td>
                         <td class="text-end pe-7">
-                            @if ($payment->status === App\Enums\PaymentStatusEnum::PENDING)
+                            @if ($payment->status === App\Enums\PaymentStatusEnum::PENDING && $reviewablePaymentIds->contains($payment->id))
                                 <button class="payment-status-update-btn custom-card custom-verify-card inline-flex items-center" data-status="verify" data-id="{{ $payment->id }}">
                                     <i class="bi bi-check2-circle fs-4 me-1" style="color: #389e0d;"></i>
                                     <span>{{ __('default.verify') }}</span>
@@ -55,6 +55,8 @@
                                     <i class="bi bi-x-circle fs-4 me-1 text-red-500"></i>
                                     <span>{{ __('default.reject') }}</span>
                                 </button>
+                            @elseif($payment->status === App\Enums\PaymentStatusEnum::PENDING)
+                                <span class="text-muted fs-7">Assigned reviewer only</span>
                             @else
                                 <span class="text-muted">—</span>
                             @endif

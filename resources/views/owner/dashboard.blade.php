@@ -107,5 +107,54 @@
                 </div>
             </div>
         </div>
+        <div class="card mt-6">
+            <div class="card-header">
+                <h3 class="card-title"><i class="bi bi-cash-stack text-primary me-2"></i>Submitted Tenant Rent Payments <span class="badge badge-light-warning ms-2">{{ $stats['rentPaymentsAwaitingReview'] }}</span></h3>
+                <div class="card-toolbar"><a href="{{ route('owner.rent-payments') }}" class="btn btn-sm btn-light-primary">View All & Rent Invoices <i class="bi bi-arrow-right ms-1"></i></a></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-row-bordered align-middle mb-0">
+                    <thead><tr class="text-muted text-uppercase fs-7"><th class="ps-5">Tenant</th><th>Property / Unit</th><th>Billing Month</th><th>Amount</th><th>Evidence</th><th class="text-end pe-5">Action</th></tr></thead>
+                    <tbody>
+                    @forelse($tenantRentPayments as $payment)
+                        @php($evidence = $payment->evidences->first())
+                        <tr>
+                            <td class="ps-5"><div class="fw-bold">{{ $payment->user?->name }}</div><div class="text-muted fs-8">{{ $payment->paid_at?->format('d M Y') }}</div></td>
+                            <td>{{ $payment->charge?->unit?->property?->name }}<div class="fw-bold">Unit {{ $payment->charge?->unit?->code }}</div></td>
+                            <td>{{ $payment->charge?->billing_month?->format('F Y') }}</td>
+                            <td class="fw-bold">{{ formatMoney($payment->amount) }}</td>
+                            <td>@if($evidence)<a href="{{ $evidence->url }}" target="_blank" class="btn btn-sm btn-light-primary"><i class="bi bi-eye me-1"></i>View</a>@else<span class="text-muted">—</span>@endif</td>
+                            <td class="text-end pe-5">
+                                <form method="POST" action="{{ route('owner.rent-payments.review') }}" class="d-inline-flex gap-2 dashboard-rent-review-form">
+                                    @csrf @method('PATCH')
+                                    <input type="hidden" name="payment_id" value="{{ $payment->id }}"><input type="hidden" name="status">
+                                    <button type="button" class="btn btn-sm btn-success dashboard-rent-review-action" data-status="verify"><i class="bi bi-check-circle me-1"></i>Verify</button>
+                                    <button type="button" class="btn btn-sm btn-light-danger dashboard-rent-review-action" data-status="reject"><i class="bi bi-x-circle me-1"></i>Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                    @empty<tr><td colspan="6" class="text-center text-muted py-10">No tenant rent payments are awaiting review.</td></tr>@endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.dashboard-rent-review-action').forEach(function (button) {
+        button.addEventListener('click', function () {
+            const form = button.closest('.dashboard-rent-review-form');
+            const verify = button.dataset.status === 'verify';
+            Swal.fire({title: verify ? 'Verify rent payment?' : 'Reject rent payment?', text: verify ? 'This will create a rent invoice.' : 'The tenant will be able to submit new evidence.', icon: verify ? 'question' : 'warning', showCancelButton: true, confirmButtonText: verify ? 'Verify and create invoice' : 'Reject payment', buttonsStyling: false, customClass: {confirmButton: verify ? 'btn btn-success ms-3' : 'btn btn-danger ms-3', cancelButton: 'btn btn-light'}}).then(function (result) {
+                if (!result.isConfirmed) return;
+                form.querySelector('[name="status"]').value = button.dataset.status;
+                form.submit();
+            });
+        });
+    });
+});
+</script>
+@endpush

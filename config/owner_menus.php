@@ -12,6 +12,7 @@ return [
                 ['title' => 'portal.charges_invoices', 'route' => 'owner.charges', 'default_params' => null, 'svg_icon' => '<i class="bi bi-receipt"></i>', 'permissions' => [], 'tags' => ['owner/charges'], 'menus' => []],
                 ['title' => 'portal.maintenance', 'route' => 'owner.maintenance', 'default_params' => null, 'svg_icon' => '<i class="bi bi-tools"></i>', 'permissions' => [], 'tags' => ['owner/maintenance'], 'menus' => []],
                 ['title' => 'portal.payment_history', 'route' => 'owner.payment-history', 'default_params' => null, 'svg_icon' => '<i class="bi bi-clock-history"></i>', 'permissions' => [], 'tags' => ['owner/payment-history'], 'menus' => []],
+                ['title' => 'portal.tenant_rent_payments', 'route' => 'owner.rent-payments', 'default_params' => null, 'svg_icon' => '<i class="bi bi-cash-stack"></i>', 'permissions' => [], 'tags' => ['owner/rent-payments'], 'menus' => []],
                 ['title' => 'notifications.notifications', 'route' => 'owner.notifications', 'default_params' => null, 'svg_icon' => '<i class="bi bi-bell"></i>', 'permissions' => [], 'tags' => ['owner/notifications'], 'menus' => []],
             ],
         ],

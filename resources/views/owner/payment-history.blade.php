@@ -79,7 +79,7 @@
                             <td>{{ $payment->payment_method_type?->label() }}</td>
                             <td>{{ $payment->paid_at?->format('d M Y') }}</td>
                             <td>@if($payment->evidences->first())<a
-                                href="{{ asset('storage/' . $payment->evidences->first()->file_path) }}"
+                                href="{{ $payment->evidences->first()->url }}"
                             target="_blank">{{ __('ui.view_evidence') }}</a>@else — @endif</td>
                             <td><span
                                     class="badge badge-light-{{ $styles[$payment->status->value] ?? 'secondary' }}">{{ $payment->status->label() }}</span>

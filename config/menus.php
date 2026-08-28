@@ -177,12 +177,21 @@ return [
                     'menus' => [],
                 ],
                 [
+                    'title' => 'default.payment_review',
+                    'route' => 'admin.payment-review.index',
+                    'default_params' => null,
+                    'svg_icon' => '<i class="bi bi-card-checklist"></i>',
+                    'permissions' => ['view_invoice'],
+                    'tags' => ['payment-review', 'payment-review/*'],
+                    'menus' => [],
+                ],
+                [
                     'title' => 'default.charge_types',
                     'route' => 'admin.charge-types.index',
                     'default_params' => null,
                     'svg_icon' => '<i class="bi bi-cash-coin"></i>',
                     'permissions' => ['view_charge_type'],
-                    'tags' => ['charge-types', 'charge-types/*'],
+                    'tags' => ['charge-types', 'charge-types/*', 'generated-charges'],
                     'menus' => [],
                 ],
                 [

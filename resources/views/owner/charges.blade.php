@@ -7,6 +7,13 @@
     $payable = ['pending', 'overdue', 'partially_paid']; @endphp
     <div class="container">
 
+        @if($errors->any())
+            <div class="alert alert-danger d-flex align-items-start">
+                <i class="bi bi-exclamation-triangle-fill fs-3 me-3"></i>
+                <div>{{ $errors->first() }}</div>
+            </div>
+        @endif
+
 
         <div class="row items-center">
             <div class="col">
@@ -135,6 +142,7 @@
                     <div class="mb-4"><label class="form-label required">Payment Slip</label><input type="file"
                             name="evidence" id="owner-payment-evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" data-max-size="1572864" required>
                         <div class="text-muted fs-8 mt-2">JPG, PNG or PDF. Maximum size: 1.5 MB.</div>
+                        @error('evidence')<div class="text-danger fs-7 mt-2">{{ $message }}</div>@enderror
                         <div class="text-danger fs-7 mt-2 d-none" id="owner-payment-evidence-error">The payment slip must not be larger than 1.5 MB.</div>
                     </div>
                     <div><label class="form-label">Note</label><textarea name="remark" class="form-control"></textarea>
@@ -157,5 +165,12 @@
             error.classList.toggle('d-none', !oversized);
             if (oversized) this.value = '';
         });
+
+        @if($errors->any() && old('charge_id'))
+            const failedChargeButton = document.querySelector('.pay-charge[data-id="{{ old('charge_id') }}"]');
+            if (failedChargeButton) {
+                failedChargeButton.click();
+            }
+        @endif
     </script>
 @endpush

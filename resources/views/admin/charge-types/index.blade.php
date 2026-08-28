@@ -12,8 +12,8 @@
                 href="{{ route('admin.charge-types.index') }}">{{ __('default.charge_types') }}</a>
             <a class="btn btn-sm btn-light ms-2"
                 href="{{ route('admin.generated-charges.index') }}">{{ __('default.generated_charges') }}</a>
-            <a class="btn btn-sm btn-light ms-2"
-                href="{{ route('admin.payment-review.index') }}">{{ __('default.payment_review') }}</a>
+            {{-- <a class="btn btn-sm btn-light ms-2"
+                href="{{ route('admin.payment-review.index') }}">{{ __('default.payment_review') }}</a> --}}
         </div>
 
         <div class="card mb-7">

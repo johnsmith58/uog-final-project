@@ -17,6 +17,7 @@ use App\Http\Requests\Admin\ListParamRequest;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
 use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
 use App\Http\Services\Admin\PaymentVerificationService;
+use App\Http\Services\PaymentNotificationService;
 use App\Models\Charge;
 use App\Models\Department;
 use App\Models\Invoice;
@@ -321,12 +322,12 @@ class PropertyOwnerController extends Controller
         ]);
     }
 
-    public function submitPayment(SubmitOwnerPaymentRequest $request, string $propertyOwnerId)
+    public function submitPayment(SubmitOwnerPaymentRequest $request, string $propertyOwnerId, PaymentNotificationService $notificationService)
     {
         $charge = Charge::query()->where('id', $request->charge_id)->where('user_id', $propertyOwnerId)->firstOrFail();
         abort_if($charge->balance_amount <= 0, 422, 'This charge has no amount due.');
 
-        DB::transaction(function () use ($request, $charge, $propertyOwnerId): void {
+        $payment = DB::transaction(function () use ($request, $charge, $propertyOwnerId): Payment {
             $file = $request->file('evidence');
             $path = $file->store('payment-evidence', 'public');
             $payment = Payment::create([
@@ -337,7 +338,11 @@ class PropertyOwnerController extends Controller
                 'status' => PaymentStatusEnum::PENDING, 'remark' => $request->remark,
             ]);
             $payment->evidences()->create(['file_path' => $path, 'original_name' => $file->getClientOriginalName(), 'file_size' => $file->getSize(), 'remark' => $request->remark]);
+
+            return $payment;
         });
+
+        $notificationService->notifyPaymentSubmitted($payment, User::findOrFail($propertyOwnerId));
 
         return redirect()->route('admin.property-owners.show', $propertyOwnerId)->with('alert-success', 'Payment evidence submitted for verification.');
     }

@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Support\Str;
+use App\Enums\InvoiceTypeEnum;
 use App\Models\Invoice;
 use App\Models\Payment;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class InvoiceSeeder extends Seeder
 {
@@ -16,7 +16,7 @@ class InvoiceSeeder extends Seeder
     public function run(): void
     {
         $payments = Payment::query()
-            ->with('charge')
+            ->with('charge.chargeType')
             ->where('status', 'verified')
             ->whereDoesntHave('invoice')
             ->get();
@@ -39,9 +39,12 @@ class InvoiceSeeder extends Seeder
                 'payment_id' => $payment->id,
                 'user_id' => $payment->user_id,
                 'unit_id' => $payment->charge?->unit_id,
+                'type' => $payment->charge?->chargeType?->category === 'Rent'
+                    ? InvoiceTypeEnum::RENT->value
+                    : InvoiceTypeEnum::CHARGE->value,
                 'amount' => $payment->amount,
                 'issued_at' => $issuedAt,
-                'invoice_file_path' => 'invoices/' . Str::uuid() . '.pdf',
+                'invoice_file_path' => 'invoices/'.Str::uuid().'.pdf',
                 'remark' => 'Invoice generated after payment verification.',
             ]);
         }

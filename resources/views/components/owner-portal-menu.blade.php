@@ -6,5 +6,6 @@
     <a class="nav-link {{ request()->routeIs('owner.charges') ? 'active' : '' }}" href="{{ route('owner.charges', request()->only('property_id')) }}"><i class="bi bi-receipt me-1"></i>{{ __('portal.charges_invoices') }}</a>
     <a class="nav-link {{ request()->routeIs('owner.maintenance*') ? 'active' : '' }}" href="{{ route('owner.maintenance', request()->only('property_id')) }}"><i class="bi bi-tools me-1"></i>{{ __('portal.maintenance') }}</a>
     <a class="nav-link {{ request()->routeIs('owner.payment-history') ? 'active' : '' }}" href="{{ route('owner.payment-history', request()->only('property_id')) }}"><i class="bi bi-clock-history me-1"></i>{{ __('portal.payment_history') }}</a>
+    <a class="nav-link {{ request()->routeIs('owner.rent-payments*') ? 'active' : '' }}" href="{{ route('owner.rent-payments', request()->only('property_id')) }}"><i class="bi bi-cash-stack me-1"></i>{{ __('portal.tenant_rent_payments') }}</a>
     <a class="nav-link {{ request()->routeIs('owner.notifications') ? 'active' : '' }}" href="{{ route('owner.notifications', request()->only('property_id')) }}"><i class="bi bi-bell me-1"></i>{{ __('notifications.notifications') }}</a>
 </div>

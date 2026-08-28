@@ -2,14 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use App\Enums\PaymentMethodTypeEnum;
-use Illuminate\Support\Str;
+use App\Models\Charge;
 use App\Models\Payment;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
-use App\Models\Charge;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PaymentSeeder extends Seeder
 {
@@ -19,6 +17,7 @@ class PaymentSeeder extends Seeder
     public function run(): void
     {
         $charges = Charge::query()
+            ->with('chargeType')
             ->whereIn('status', [
                 'pending',
                 'partially_paid',
@@ -28,12 +27,14 @@ class PaymentSeeder extends Seeder
             ->get();
 
         foreach ($charges as $charge) {
-            // Only some charges will have payments.
-            if (!fake()->boolean(70)) {
+            $isRentPayment = $charge->chargeType?->category === 'Rent';
+
+            // Every tenant submits rent; other sample charges are less predictable.
+            if (! $isRentPayment && ! fake()->boolean(70)) {
                 continue;
             }
 
-            DB::transaction(function () use ($charge) {
+            DB::transaction(function () use ($charge, $isRentPayment) {
                 $status = fake()->randomElement([
                     'pending',
                     'verified',
@@ -68,7 +69,9 @@ class PaymentSeeder extends Seeder
                     'charge_id' => $charge->id,
                     'user_id' => $charge->user_id,
                     'amount' => $amount,
-                    'payment_method_type' => fake()->randomElement(PaymentMethodTypeEnum::cases()),
+                    'payment_method_type' => $isRentPayment
+                        ? PaymentMethodTypeEnum::MOBILE_BANKING->value
+                        : fake()->randomElement(PaymentMethodTypeEnum::cases()),
                     'reference_no' => fake()->optional()->bothify('REF-########'),
                     'paid_at' => fake()->dateTimeBetween($charge->billing_month, 'now'),
                     'status' => $status,

@@ -16,7 +16,8 @@
         </div>
 
 
-        @forelse($leases as $lease)@php $days = now()->diffInDays($lease->end_date, false); @endphp
+        @forelse($leases as $lease)
+            @php $days = now()->diffInDays($lease->end_date, false); @endphp
             <div class="card mb-5">
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
@@ -27,7 +28,7 @@
                         </div>
                         <div><span
                                 class="badge badge-light-{{ $lease->lease_status->value === 'active' ? 'success' : 'secondary' }}">{{ $lease->lease_status->label() }}</span>@if($days !== null)<span
-                                class="badge badge-light-{{ $days < 0 ? 'danger' : 'warning' }} ms-2">{{ $days < 0 ? 'Expired' : $days . ' days left' }}</span>@endif
+                                class="badge badge-light-{{ $days < 0 ? 'danger' : 'warning' }} ms-2">{{ $days < 0 ? 'Expired' : (int)$days . ' days left' }}</span>@endif
                         </div>
                     </div>
                     <div class="row g-4 mt-2">

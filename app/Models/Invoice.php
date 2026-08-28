@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\InvoiceTypeEnum;
 use App\Models\Traits\ScopedToAssignedProperties;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -16,6 +17,7 @@ class Invoice extends BaseModel
         'payment_id',
         'user_id',
         'unit_id',
+        'type',
         'amount',
         'issued_at',
         'invoice_file_path',
@@ -33,6 +35,7 @@ class Invoice extends BaseModel
     {
         return [
             'issued_at' => 'datetime',
+            'type' => InvoiceTypeEnum::class,
         ];
     }
 

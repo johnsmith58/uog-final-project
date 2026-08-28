@@ -23,10 +23,10 @@
         </div>
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2x fw-bold mt-3">{{ formatMoney($summary['total_billed']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.collected') }}</div><div class="fs-2x fw-bold text-success mt-3">{{ formatMoney($summary['collected']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.pending') }}</div><div class="fs-2x fw-bold text-warning mt-3">{{ formatMoney($summary['pending']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase text-gray-500 fw-semibold fs-6">{{ __('default.overdue') }}</div><div class="fs-2x fw-bold text-danger mt-3">{{ formatMoney($summary['overdue']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2x fw-bold mt-3">{{ formatMoney($summary['total_billed']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.collected') }}</div><div class="fs-2x fw-bold text-success mt-3">{{ formatMoney($summary['collected']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.pending') }}</div><div class="fs-2x fw-bold text-warning mt-3">{{ formatMoney($summary['pending']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.overdue') }}</div><div class="fs-2x fw-bold text-danger mt-3">{{ formatMoney($summary['overdue']) }}</div></div></div></div>
         </div>
 
         <div class="card mb-4">
@@ -77,7 +77,7 @@
                             @endphp
                             <tr>
                                 <td class="ps-7"><div class="fw-bold text-gray-900">{{ $invoice->invoice_no }}</div><div class="text-muted">{{ $invoice->issued_at?->format('Y-m-d') }}</div></td>
-                                <td><span class="badge badge-light-primary">{{ $charge?->chargeType?->name ?? '—' }}</span></td>
+                                <td><span class="badge badge-light-primary">{{ $invoice->type?->label() ?? $charge?->chargeType?->name ?? '—' }}</span></td>
                                 <td>{{ $invoice->unit?->property?->name ?? '—' }}</td>
                                 <td class="fw-bold">{{ $invoice->unit?->code ?? '—' }}</td>
                                 <td>{{ $invoice->user?->name ?? '—' }}</td>

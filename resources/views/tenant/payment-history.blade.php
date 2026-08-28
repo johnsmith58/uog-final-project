@@ -30,7 +30,7 @@
                             <td class="fw-bold">{{ formatMoney($payment->amount) }}</td>
                             <td>{{ $payment->payment_method_type?->label() ?? '—' }}</td>
                             <td>{{ $payment->paid_at?->format('d M Y') ?? '—' }}</td>
-                            <td>@if($payment->evidences->first())<a href="{{ asset($payment->evidences->first()->file_path) }}" target="_blank" class="underline text-blue-500"><i class="bi bi-download"></i> {{ $payment->evidences->first()->original_name ?? 'View evidence' }}</a>@else<span class="text-muted">—</span>@endif</td>
+                            <td>@if($payment->evidences->first())<a href="{{ $payment->evidences->first()->url }}" target="_blank" class="underline text-blue-500"><i class="bi bi-download"></i> {{ $payment->evidences->first()->original_name ?? 'View evidence' }}</a>@else<span class="text-muted">—</span>@endif</td>
                             <td><span class="badge badge-light-{{ $styles[$payment->status->value] ?? 'secondary' }}">{{ $payment->status->label() }}</span></td>
                         </tr>
                     @empty

@@ -9,7 +9,11 @@ use App\Enums\NotificationStatusEnum;
 use App\Enums\PaymentStatusEnum;
 use App\Enums\UnitStatusEnum;
 use App\Http\Requests\Admin\MaintenanceRequestRequest;
+use App\Http\Requests\Admin\PaymentVerificationRequest;
 use App\Http\Requests\Admin\SubmitOwnerPaymentRequest;
+use App\Http\Services\Admin\PaymentVerificationService;
+use App\Http\Services\PaymentNotificationService;
+use App\Http\Services\RentPaymentReviewRoutingService;
 use App\Models\Charge;
 use App\Models\Invoice;
 use App\Models\Lease;
@@ -32,7 +36,23 @@ class OwnerDashboardController extends Controller
         $charges = Charge::query()->where('user_id', $owner->id)->with('unit')->latest('due_date')->get();
         $pendingStatuses = [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID];
         $pendingCharges = $charges->whereIn('status', $pendingStatuses);
-        $income = Payment::query()->where('user_id', $owner->id)->where('status', PaymentStatusEnum::VERIFIED)->whereMonth('verified_at', now()->month)->whereYear('verified_at', now()->year)->sum('amount');
+        $tenantRentPayments = Payment::query()
+            ->where('status', PaymentStatusEnum::PENDING)
+            ->whereHas('charge', fn ($query) => $query
+                ->whereIn('unit_id', $unitIds)
+                ->whereHas('chargeType', fn ($typeQuery) => $typeQuery->where('category', 'Rent')))
+            ->with(['user', 'charge.unit.property', 'evidences'])
+            ->latest('paid_at')
+            ->limit(10)
+            ->get();
+        $income = Payment::query()
+            ->where('status', PaymentStatusEnum::VERIFIED)
+            ->whereHas('charge', fn ($query) => $query
+                ->whereIn('unit_id', $unitIds)
+                ->whereHas('chargeType', fn ($typeQuery) => $typeQuery->where('category', 'Rent')))
+            ->whereMonth('verified_at', now()->month)
+            ->whereYear('verified_at', now()->year)
+            ->sum('amount');
         $maintenance = MaintenanceRequest::query()->whereIn('unit_id', $unitIds)->whereIn('status', [MaintenanceRequestStatusEnum::PENDING, MaintenanceRequestStatusEnum::ASSIGNED, MaintenanceRequestStatusEnum::IN_PROGRESS])->with('unit')->latest('request_date')->limit(5)->get();
 
         return view('owner.dashboard', [
@@ -40,6 +60,7 @@ class OwnerDashboardController extends Controller
             'ownerships' => $ownerships,
             'pendingCharges' => $pendingCharges->take(5),
             'maintenance' => $maintenance,
+            'tenantRentPayments' => $tenantRentPayments,
             'stats' => [
                 'units' => $ownerships->count(),
                 'occupied' => $ownerships->filter(fn ($ownership) => $ownership->unit?->unit_status === UnitStatusEnum::Occupied)->count(),
@@ -47,6 +68,7 @@ class OwnerDashboardController extends Controller
                 'income' => $income,
                 'pending' => $pendingCharges->count(),
                 'amountDue' => $pendingCharges->sum('balance_amount'),
+                'rentPaymentsAwaitingReview' => $tenantRentPayments->count(),
             ],
         ]);
     }
@@ -90,38 +112,55 @@ class OwnerDashboardController extends Controller
     {
         $owner = auth()->user();
         [$ownerProperties, $selectedPropertyId] = $this->propertyContext();
-        $charges = Charge::query()->where('user_id', $owner->id)
+        $ownedUnitIds = UnitOwner::query()
+            ->where('user_id', $owner->id)
+            ->pluck('unit_id');
+
+        $charges = Charge::query()
+            ->where('user_id', $owner->id)
+            ->whereIn('unit_id', $ownedUnitIds)
             ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)))
             ->with(['unit.property', 'payments.invoice'])->latest('due_date')->paginate(15)->withQueryString();
         $pending = $charges->getCollection()->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID]);
-        $invoices = Invoice::query()->where('user_id', $owner->id)
+        $invoices = Invoice::query()
+            ->where('user_id', $owner->id)
+            ->whereIn('unit_id', $ownedUnitIds)
             ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)))
             ->with(['unit.property', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
 
         return view('owner.charges', compact('owner', 'charges', 'pending', 'invoices', 'ownerProperties', 'selectedPropertyId'));
     }
 
-    public function submitPayment(SubmitOwnerPaymentRequest $request)
+    public function submitPayment(SubmitOwnerPaymentRequest $request, PaymentNotificationService $notificationService)
     {
         $owner = $request->user();
+        $validated = $request->validated();
         $charge = Charge::query()
-            ->whereKey($request->charge_id)
+            ->whereKey($validated['charge_id'])
             ->where('user_id', $owner->id)
-            ->firstOrFail();
+            ->whereIn('unit_id', UnitOwner::query()->where('user_id', $owner->id)->select('unit_id'))
+            ->first();
 
-        abort_if($charge->balance_amount <= 0, 422, 'This charge has no amount due.');
-        abort_if(
-            $charge->payments()->where('status', PaymentStatusEnum::PENDING)->exists(),
-            422,
-            'This charge already has a payment awaiting review.'
-        );
-        abort_if(
-            $charge->payments()->whereHas('invoice')->exists(),
-            422,
-            'An invoice has already been created for this charge.'
-        );
+        if (! $charge) {
+            return redirect()
+                ->route('owner.charges')
+                ->withErrors(['charge_id' => 'The selected charge is not linked to one of your currently owned units.'])
+                ->withInput();
+        }
 
-        DB::transaction(function () use ($request, $charge, $owner): void {
+        if ($charge->balance_amount <= 0) {
+            return back()->withErrors(['charge_id' => 'This charge has no amount due.'])->withInput();
+        }
+
+        if ($charge->payments()->where('status', PaymentStatusEnum::PENDING)->exists()) {
+            return back()->withErrors(['charge_id' => 'This charge already has a payment awaiting review.'])->withInput();
+        }
+
+        if ($charge->payments()->whereHas('invoice')->exists()) {
+            return back()->withErrors(['charge_id' => 'An invoice has already been created for this charge.'])->withInput();
+        }
+
+        $payment = DB::transaction(function () use ($request, $validated, $charge, $owner): Payment {
             $file = $request->file('evidence');
             $path = $file->store('payment-evidence', 'public');
             $payment = Payment::create([
@@ -129,19 +168,23 @@ class OwnerDashboardController extends Controller
                 'charge_id' => $charge->id,
                 'user_id' => $owner->id,
                 'amount' => $charge->balance_amount,
-                'payment_method_type' => $request->payment_method_type,
-                'reference_no' => $request->reference_no,
-                'paid_at' => $request->paid_at,
+                'payment_method_type' => $validated['payment_method_type'],
+                'reference_no' => $validated['reference_no'] ?? null,
+                'paid_at' => $validated['paid_at'],
                 'status' => PaymentStatusEnum::PENDING,
-                'remark' => $request->remark,
+                'remark' => $validated['remark'] ?? null,
             ]);
             $payment->evidences()->create([
                 'file_path' => $path,
                 'original_name' => $file->getClientOriginalName(),
                 'file_size' => $file->getSize(),
-                'remark' => $request->remark,
+                'remark' => $validated['remark'] ?? null,
             ]);
+
+            return $payment;
         });
+
+        $notificationService->notifyPaymentSubmitted($payment, $owner);
 
         return redirect()->route('owner.charges')->with('alert-success', 'Payment evidence submitted for verification.');
     }
@@ -173,6 +216,70 @@ class OwnerDashboardController extends Controller
             ->with(['charge.unit.property', 'evidences', 'invoice'])->latest('paid_at')->paginate(15, ['*'], 'invoice_page')->withQueryString();
 
         return view('owner.payment-history', compact('owner', 'payments', 'invoicePayments', 'ownerProperties', 'selectedPropertyId'));
+    }
+
+    public function rentPayments()
+    {
+        $owner = auth()->user();
+        [$ownerProperties, $selectedPropertyId] = $this->propertyContext();
+        $ownedUnitIds = UnitOwner::query()
+            ->where('user_id', $owner->id)
+            ->when($selectedPropertyId, fn ($query) => $query->where('property_id', $selectedPropertyId))
+            ->pluck('unit_id');
+
+        $rentChargeIds = Charge::query()
+            ->whereIn('unit_id', $ownedUnitIds)
+            ->whereHas('chargeType', fn ($query) => $query->where('category', 'Rent'))
+            ->pluck('id');
+        $rentPaymentsQuery = Payment::query()->whereIn('charge_id', $rentChargeIds);
+
+        $payments = (clone $rentPaymentsQuery)
+            ->with(['user', 'charge.chargeType', 'charge.unit.property', 'evidences', 'invoice'])
+            ->latest('paid_at')
+            ->paginate(15, ['*'], 'payments_page')
+            ->withQueryString();
+
+        $rentInvoicesQuery = Invoice::query()
+            ->whereIn('unit_id', $ownedUnitIds)
+            ->whereHas('payment.charge.chargeType', fn ($query) => $query->where('category', 'Rent'));
+        $rentInvoicedAmount = (clone $rentInvoicesQuery)->sum('amount');
+
+        $rentInvoices = $rentInvoicesQuery
+            ->with(['user', 'unit.property', 'payment.charge.chargeType'])
+            ->latest('issued_at')
+            ->paginate(10, ['*'], 'invoices_page')
+            ->withQueryString();
+
+        $summary = [
+            'pending' => (clone $rentPaymentsQuery)->where('status', PaymentStatusEnum::PENDING)->count(),
+            'verified' => (clone $rentPaymentsQuery)->where('status', PaymentStatusEnum::VERIFIED)->count(),
+            'rent_collected' => $rentInvoicedAmount,
+        ];
+
+        return view('owner.rent-payments', compact('owner', 'payments', 'rentInvoices', 'summary', 'ownerProperties', 'selectedPropertyId'));
+    }
+
+    public function reviewRentPayment(
+        PaymentVerificationRequest $request,
+        PaymentVerificationService $verificationService,
+        RentPaymentReviewRoutingService $reviewRouting,
+    ) {
+        $owner = $request->user();
+        $payment = Payment::query()
+            ->whereKey($request->validated('payment_id'))
+            ->whereHas('charge', fn ($query) => $query
+                ->whereHas('chargeType', fn ($typeQuery) => $typeQuery->where('category', 'Rent'))
+                ->whereIn('unit_id', UnitOwner::query()->where('user_id', $owner->id)->select('unit_id')))
+            ->first();
+
+        if (! $payment || ! $reviewRouting->canReview($owner, $payment)) {
+            return redirect()->route('owner.rent-payments')->withErrors(['payment_id' => 'This rent payment is not linked to one of your units.']);
+        }
+
+        $verificationService->process($payment, $request->validated('status'));
+
+        return redirect()->route('owner.rent-payments', request()->only('property_id'))
+            ->with('alert-success', 'Rent payment updated successfully.');
     }
 
     public function notifications()

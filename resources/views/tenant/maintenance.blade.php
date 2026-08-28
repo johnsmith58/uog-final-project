@@ -11,8 +11,9 @@
     @endphp
     <div class="container">
         <x-tenant-portal-menu />
+
         <div class="d-flex justify-content-between align-items-center mb-6">
-            <h2 class="mb-6 fs-3 fw-bold">{{ __('default.maintenance_requests') }}</h2>
+            <h2 class=" fs-3 fw-bold">{{ __('default.maintenance_requests') }}</h2>
             <button class="btn btn-light-primary" data-bs-toggle="modal" data-bs-target="#maintenance-request-modal">
                 <i class="bi bi-plus-lg"></i> New Request
             </button>

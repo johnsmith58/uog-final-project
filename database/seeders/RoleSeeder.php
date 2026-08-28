@@ -46,6 +46,7 @@ class RoleSeeder extends Seeder
                 'view_unit',
                 'view_lease',
                 'view_maintenance_request',
+                'view_invoice', 'update_invoice',
                 'view_notification',
                 'view_tenant',
                 'view_property_owner',
