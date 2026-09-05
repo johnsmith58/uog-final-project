@@ -543,3 +543,14 @@ body.auth-page {
         margin-bottom: 22px;
     }
 }
+
+/* Keep the longer reset form accessible on short screens and when zoomed. */
+.auth-page--reset-password .auth-main {
+    overflow-y: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.auth-page--reset-password .auth-card {
+    margin-block: auto;
+    flex-shrink: 0;
+}

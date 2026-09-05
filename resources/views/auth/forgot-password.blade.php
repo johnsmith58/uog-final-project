@@ -5,7 +5,7 @@
     <title>{{ config('app.name') }} | Forgot Password</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="shortcut icon" href="{{ asset('backend/media/logos/favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('backend/media/logos/new/favicon.ico') }}" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700">
     <link href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/css/auth-pages.css') }}" rel="stylesheet">
@@ -22,7 +22,7 @@
                 <p class="auth-card__subtitle">Enter the email associated with your account and we'll send you a
                     password reset link.</p>
                 @if (session('status'))
-                    <div class="auth-alert auth-alert--success" role="status"><i class="bi bi-check-circle me-2"
+                    <div class="auth-alert auth-alert--success" role="status"><i class="bi bi-check-circle me-2" style="margin-right: 10px;"
                             aria-hidden="true"></i>{{ session('status') }}</div>
                 @endif
                 <form method="POST" action="{{ route('password.email') }}" data-auth-form>

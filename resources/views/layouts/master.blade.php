@@ -67,6 +67,11 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <style>
+    html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
     .nav-tabs {
         background: white;
         padding: 10px;

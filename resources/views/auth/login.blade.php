@@ -4,9 +4,10 @@
 <head>
     <title>{{ config('app.name') }} | Login</title>
     <meta charset="utf-8">
+    <link rel="shortcut icon" href="{{ asset('backend/media/logos/new/favicon.ico') }}" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>document.documentElement.classList.toggle('dark-mode', localStorage.getItem('dashboard-theme') === 'dark');</script>
-    <link rel="shortcut icon" href="{{ asset('backend/media/logos/favicon.ico') }}">
+    
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:400,500,600,700">
     <link href="{{ asset('backend/plugins/global/plugins.bundle.css') }}" rel="stylesheet">
     <link href="{{ asset('backend/css/auth-pages.css') }}" rel="stylesheet">
