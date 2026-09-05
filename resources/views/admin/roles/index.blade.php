@@ -7,8 +7,8 @@
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-7">
             <div>
-                <h3 class="mb-1 text-xl font-semibold">Roles & Permissions</h3><span class="text-muted">Manage staff access across the property
-                    management system.</span>
+                <h3 class="mb-1 text-xl font-semibold">{{ __('default.roles_and_permissions') }}</h3>
+                <span class="text-muted">{{ __('default.manage_staff_access_across_the_property_management_system') }}</span>
             </div>
             {{-- @can('create_role')<button class="btn btn-light-primary" data-bs-toggle="modal"
             data-bs-target="#create-role-modal"><i class="bi bi-plus-lg"></i>Create Role</button>
@@ -42,15 +42,15 @@
         <div class="card permissions-matrix-card">
             <div class="card-header px-7 py-6">
                 <div>
-                    <h3 class="card-title">Permissions Matrix</h3><span class="text-muted fs-7">Role access by
-                        permission.</span>
+                    <h3 class="card-title">{{ __('default.permissions_matrix') }}</h3>
+                    <span class="text-muted fs-7">{{ __('default.role_access_by_permission') }}</span>
                 </div>
             </div>
             <div class="table-responsive px-7 pt-4 pb-7">
                 <table class="table table-row-bordered align-middle mb-0">
                     <thead>
                         <tr>
-                            <th class="ps-5">Permission</th>@foreach($roles as $role)
+                            <th class="ps-5">{{ __('default.permission') }}</th>@foreach($roles as $role)
                                 <th class="text-center"><span
                                         class="badge badge-light-{{ $colors[$loop->index % count($colors)] }}">{{ $role->name }}</span>
                             </th>@endforeach

@@ -67,7 +67,7 @@
                             <a href="{{ route('admin.property-owners.edit', $admin->id) }}"
                                 class="btn btn-sm btn-light-primary align-self-center flex flex-row">
                                 <i class="bi bi-pencil-square fs-4 me-1"></i>
-                                <span>{{ __('default.edit') }}</span>
+                                <span class="text-nowrap">{{ __('default.edit') }}</span>
                             </a>
                         </div>@endcan
                     </div>
@@ -81,19 +81,19 @@
         <div>
             <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6 property-management-nav">
                 <li class="nav-item">
-                    <a class="nav-link active" data-bs-toggle="tab" href="#profile_tab_pane">Profile</a>
+                    <a class="nav-link active" data-bs-toggle="tab" href="#profile_tab_pane">{{ __('default.profile') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#owned_units_tab_pane">Owned Units</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#owned_units_tab_pane">{{ __('default.owned_units') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#tenant_info_tab_pane">Tenant Info</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#tenant_info_tab_pane">{{ __('default.tenant_info') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#charges_fees_tab_pane">Charges & Fees</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#charges_fees_tab_pane">{{ __('default.charges_and_fees') }}</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" data-bs-toggle="tab" href="#payment_evidence_tab_pane">Payment Evidence</a>
+                    <a class="nav-link" data-bs-toggle="tab" href="#payment_evidence_tab_pane">{{ __('default.payment_evidence') }}</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#payment_history_tab_pane">{{ __('portal.payment_history') }}</a>
@@ -284,10 +284,10 @@
                 <div class="tab-pane fade show" id="maintenance_request_tab_pane" role="tabpanel">
                     <div class="card bg-white">
                         <div class="card-header">
-                            <h3 class="card-title">Existing Requests for This Owner's Units</h3>
+                            <h3 class="card-title">{{ __('default.existing_requests_for_this_owners_units') }}</h3>
                             <div class="card-toolbar">
 
-                                <x-form.submit-modal btnTxt="Create Request" title="Submit Maintenance Request">
+                                {{-- <x-form.submit-modal btnTxt="Create Request" title="Submit Maintenance Request">
                                     <div class="row">
                                         <x-form.input-select :is-plain-text="false" :input-title="__('default.unit')"
                                             inputName="unit_id" className="col-6" optionKey="code" :options="$units"
@@ -307,7 +307,7 @@
 
                                     <x-form.input-textarea :input-title="__('default.description')" inputName="description"
                                         className="col-12" inputType="text" :input-value="null" />
-                                </x-submit-modal>
+                                </x-submit-modal> --}}
                             </div>
                         </div>
                         <div class="card-body p-0">
@@ -321,7 +321,7 @@
                                             <th>{{ __('default.category') }}</th>
                                             <th>{{ __('default.priority') }}</th>
                                             <th>{{ __('default.status') }}</th>
-                                            <th>Request Date</th>
+                                            <th>{{ __('default.request_date') }}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -393,14 +393,14 @@
                         </form>
                     </div>
                     <div class="row g-5 mb-5">
-                        <div class="col-md-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-uppercase fw-bold fs-7">Total Charges</div><div class="fs-2 fw-bold mt-2">{{ $chargeStats['total'] }}</div></div></div></div>
+                        <div class="col-md-6 col-xl-3"><div class="card"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.total_charges') }}</div><div class="fs-2 fw-bold mt-2">{{ $chargeStats['total'] }}</div></div></div></div>
                         <div class="col-md-6 col-xl-3"><div class="card bg-light-warning"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('portal.pending_payment') }}</div><div class="fs-2 fw-bold text-warning mt-2">{{ $chargeStats['pending'] }}</div></div></div></div>
                         <div class="col-md-6 col-xl-3"><div class="card bg-light-primary"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('ui.under_review') }}</div><div class="fs-2 fw-bold text-primary mt-2">{{ $chargeStats['under_review'] }}</div></div></div></div>
-                        <div class="col-md-6 col-xl-3"><div class="card bg-light-danger"><div class="card-body"><div class="text-uppercase fw-bold fs-7">Amount Due</div><div class="fs-2 fw-bold text-danger mt-2">{{ number_format($chargeStats['amount_due']) }} {{ config('system.currency') }}</div></div></div></div>
+                        <div class="col-md-6 col-xl-3"><div class="card bg-light-danger"><div class="card-body"><div class="text-uppercase fw-bold fs-7">{{ __('default.amount_due') }}</div><div class="fs-2 fw-bold text-danger mt-2">{{ number_format($chargeStats['amount_due']) }} {{ config('system.currency') }}</div></div></div></div>
                     </div>
                     <div class="card bg-white">
                         <div class="card-header">
-                            <h3 class="card-title">All Charges — {{ \Carbon\Carbon::create()->month($chargeMonth)->format('F') }} {{ $chargeYear }}</h3>
+                            <h3 class="card-title">{{ __('default.all_charges') }} — {{ \Carbon\Carbon::create()->month($chargeMonth)->format('F') }} {{ $chargeYear }}</h3>
 
                             <div class="card-toolbar">
                                 <span class="text-gray-600 mr-1">Total: </span>
@@ -416,7 +416,7 @@
                                             <th style="min-width: 190px;">No.</th>
                                             <th style="min-width: 150px;">{{ __('default.charge_type') }}</th>
                                             <th style="min-width: 100px;">{{ __('default.unit') }}</th>
-                                            <th style="min-width: 100px;">Period</th>
+                                            <th style="min-width: 100px;">{{ __('default.period') }}</th>
                                             <th style="min-width: 190px;">{{ __('default.amount') }}</th>
                                             <th style="min-width: 100px;">{{ __('default.due_date') }}</th>
                                             <th style="min-width: 110px;">{{ __('default.status') }}</th>
@@ -545,10 +545,53 @@
                     </div>
                 </div>
                 <div class="tab-pane fade show" id="payment_evidence_tab_pane" role="tabpanel">
-                    <div class="card"><div class="card-header"><h3 class="card-title">Submit Payment Evidence</h3></div><div class="card-body"><form method="POST" action="{{ route('admin.property-owners.submit-payment', $admin) }}" enctype="multipart/form-data">@csrf
-                        <div class="mb-5"><label class="form-label required">Select Charge to Pay</label><select name="charge_id" class="form-select" required><option value="">— Select charge —</option>@foreach($payableCharges as $charge)<option value="{{ $charge->id }}">{{ $charge->title }} · {{ $charge->unit?->code }} · {{ number_format($charge->balance_amount) }} {{ config('system.currency') }}</option>@endforeach</select></div>
-                        <div class="row"><div class="col-md-6 mb-5"><label class="form-label required">Payment Date</label><input type="date" name="paid_at" class="form-control" value="{{ now()->format('Y-m-d') }}" required></div><div class="col-md-6 mb-5"><label class="form-label required">{{ __('default.payment_method') }}</label><select name="payment_method_type" class="form-select" required>@foreach(\App\Enums\PaymentMethodTypeEnum::cases() as $method)<option value="{{ $method->value }}">{{ $method->label() }}</option>@endforeach</select></div></div>
-                        <div class="mb-5"><label class="form-label">Reference / Transaction No.</label><input name="reference_no" class="form-control"></div><div class="mb-5"><label class="form-label required">Payment Slip / Evidence</label><input type="file" name="evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required><div class="form-text">PNG, JPG, or PDF up to 5MB.</div></div><div class="mb-5"><label class="form-label">Note</label><textarea name="remark" class="form-control" rows="3"></textarea></div><div class="text-end"><button class="btn btn-primary">Submit Payment Evidence</button></div></form></div></div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">{{ __('default.submit_payment_evidence') }}</h3>
+                        </div>
+                        <div class="card-body">
+                            <form method="POST" action="{{ route('admin.property-owners.submit-payment', $admin) }}" enctype="multipart/form-data">
+                                @csrf
+                                <div class="mb-5">
+                                    <label class="form-label required">{{ __('default.select_charge_to_pay') }}</label>
+                                    <select name="charge_id" class="form-select" required>
+                                        <option value="">— Select charge —</option>
+                                        @foreach($payableCharges as $charge)<option value="{{ $charge->id }}">{{ $charge->title }} · {{ $charge->unit?->code }} · {{ number_format($charge->balance_amount) }} {{ config('system.currency') }}</option>@endforeach
+                                    </select>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-5">
+                                        <label class="form-label required">{{ __('default.payment_date') }}</label>
+                                        <input type="date" name="paid_at" class="form-control" value="{{ now()->format('Y-m-d') }}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-5">
+                                        <label class="form-label required">{{ __('default.payment_method') }}</label>
+                                        <select name="payment_method_type" class="form-select" required>
+                                            @foreach(\App\Enums\PaymentMethodTypeEnum::cases() as $method)
+                                                <option value="{{ $method->value }}">{{ $method->label() }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label">{{ __('default.reference_transaction_no') }}</label>
+                                    <input name="reference_no" class="form-control">
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label required">{{ __('default.payment_slip_evidence') }}</label>
+                                    <input type="file" name="evidence" class="form-control" accept=".jpg,.jpeg,.png,.pdf" required>
+                                    <div class="form-text">PNG, JPG, or PDF up to 5MB.</div>
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label">{{ __('default.note') }}</label>
+                                    <textarea name="remark" class="form-control" rows="3"></textarea>
+                                </div>
+                                <div class="text-end">
+                                    <button class="btn btn-primary">{{ __('default.submit_payment_evidence') }}</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
                 </div>
                 <div class="tab-pane fade show" id="payment_history_tab_pane" role="tabpanel">
                     <div class="card"><div class="card-header"><h3 class="card-title">{{ __('portal.payment_history') }}</h3></div><div class="table-responsive"><table class="table table-row-bordered gy-7 gs-7"><thead><tr><th>{{ __('ui.invoice_charge') }}</th><th>{{ __('default.amount') }}</th><th>{{ __('ui.method') }}</th><th>{{ __('ui.paid_date') }}</th><th>{{ __('default.verification') }}</th><th>{{ __('default.evidence') }}</th></tr></thead><tbody>@forelse($paymentHistory as $payment)<tr><td>{{ $payment->invoice?->invoice_no ?? $payment->charge?->title }}</td><td>{{ number_format($payment->amount) }} {{ config('system.currency') }}</td><td>{{ $payment->payment_method_type?->label() }}</td><td>{{ $payment->paid_at?->format('d M Y') }}</td><td><span class="badge badge-light-{{ $payment->status->value === 'verified' ? 'success' : ($payment->status->value === 'rejected' ? 'danger' : 'warning') }}">{{ $payment->status->label() }}</span></td><td>@if($payment->evidences->first())<a href="{{ asset('storage/'.$payment->evidences->first()->file_path) }}" target="_blank">{{ __('ui.view') }}</a>@else — @endif</td></tr>@empty<tr><td colspan="6" class="text-center">{{ __('ui.no_payments_found') }}</td></tr>@endforelse</tbody></table></div>@if($paymentHistory->hasPages())<div class="card-footer">{{ $paymentHistory->links() }}</div>@endif</div>

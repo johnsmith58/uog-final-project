@@ -85,7 +85,7 @@ class AdminController extends Controller
                 'column' => 'email',
             ],
             [
-                'title' => 'Assigned Properties',
+                'title' => __('ui.assigned_properties'),
                 'is_sort' => false,
             ],
             [

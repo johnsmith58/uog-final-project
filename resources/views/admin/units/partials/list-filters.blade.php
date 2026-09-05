@@ -1,6 +1,6 @@
 <div class="d-flex align-items-center flex-nowrap gap-3 ms-3">
     <select name="property_id" class="form-select form-select-solid" data-control="select2"
-        data-placeholder="{{ __('notifications.all_properties') }}" data-allow-clear="true" data-width="200px"
+        data-placeholder="All Properties" data-allow-clear="true" data-width="200px"
         onchange="this.form.submit()">
         <option value=""></option>
         @foreach ($properties as $property)

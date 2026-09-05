@@ -10,8 +10,8 @@
                 <div class="d-flex align-items-center flex-nowrap gap-3 ms-3 overflow-x-auto pb-2">
                     <div class="flex-shrink-0">
                         <select name="property_id" class="form-select form-select-solid min-w-140px" data-control="select2"
-                            data-placeholder="{{ __('notifications.all_properties') }}" data-width="140px" onchange="this.form.submit()">
-                            <option value="">{{ __('notifications.all_properties') }}</option>
+                            data-placeholder="All Properties" data-width="140px" onchange="this.form.submit()">
+                            <option value="">All Properties</option>
                             @foreach ($properties as $property)
                                 <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>{{ $property->name }}</option>
                             @endforeach
@@ -19,9 +19,9 @@
                     </div>
                     <div class="flex-shrink-0">
                         <select name="lease_status" class="form-select form-select-solid min-w-130px" data-control="select2"
-                            data-placeholder="{{ __('default.all_statuses') }}" data-width="130px" data-hide-search="true"
+                            data-placeholder="All Status" data-width="130px" data-hide-search="true"
                             onchange="this.form.submit()">
-                            <option value="">{{ __('default.all_statuses') }}</option>
+                            <option value="">All Status</option>
                             @foreach ($leaseStatuses as $status)
                                 <option value="{{ $status }}" @selected(request('lease_status') === $status)>{{ ucfirst($status) }}
                                 </option>
@@ -30,9 +30,9 @@
                     </div>
                     <div class="flex-shrink-0">
                         <select name="tenant_id" class="form-select form-select-solid min-w-140px" data-control="select2"
-                            data-placeholder="{{ __('default.all_tenants') }}" data-width="160px"
+                            data-placeholder="All Tenants" data-width="160px"
                             onchange="this.form.submit()">
-                            <option value="">{{ __('default.all_tenants') }}</option>
+                            <option value="">All Tenants</option>
                             @foreach ($tenants as $tenant)
                                 <option value="{{ $tenant['id'] }}" @selected(request('tenant_id') === $tenant['id'])>
                                     {{ $tenant['name'] }}</option>
@@ -41,8 +41,8 @@
                     </div>
                     <div class="flex-shrink-0">
                         <select name="landlord_id" class="form-select form-select-solid min-w-160px" data-control="select2"
-                            data-placeholder="{{ __('default.all_landlords') }}" data-width="180px" onchange="this.form.submit()">
-                            <option value="">{{ __('default.all_landlords') }}</option>
+                            data-placeholder="All Landlords" data-width="180px" onchange="this.form.submit()">
+                            <option value="">All Landlords</option>
                             @foreach ($landlords as $landlord)
                                 <option value="{{ $landlord->id }}" @selected(request('landlord_id') === $landlord->id)>
                                     {{ $landlord->name }} ({{ $landlord->staff_id }})
@@ -52,8 +52,8 @@
                     </div>
                     <div class="flex-shrink-0">
                         <select name="unit_id" class="form-select form-select-solid min-w-120px" data-control="select2"
-                            data-placeholder="{{ __('default.all_units') }}" data-width="160px" onchange="this.form.submit()">
-                            <option value="">{{ __('default.all_units') }}</option>
+                            data-placeholder="All Units" data-width="160px" onchange="this.form.submit()">
+                            <option value="">All Units</option>
                             @foreach ($units as $unit)
                                 <option value="{{ $unit['id'] }}" @selected(request('unit_id') === $unit['id'])>{{ $unit['code'] }}
                                 </option>

@@ -91,7 +91,7 @@
             <div class="col-xl-6">
                 <div class="card h-100">
                     <div class="card-header">
-                        <h3 class="card-title">Open Maintenance Requests</h3>
+                        <h3 class="card-title">{{ __('default.maintenance_requests') }}</h3>
                         <div class="card-toolbar text-muted">{{ $dashboard['openMaintenanceCount'] }} open</div>
                     </div>
                     <div class="card-body">@forelse($maintenanceRequests as $request)

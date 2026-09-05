@@ -21,7 +21,7 @@
                     <x-slot name="customFilters">@include('admin.units.partials.list-filters')</x-slot>
                     @can('create_unit')
                     <x-slot name="customButton">
-                        <x-form.submit-modal btnTxt="Owner Register" title="{{ __('room_owners.title') }}"
+                        <x-form.submit-modal btnTxt="{{ __('room_owners.title') }}" title="{{ __('room_owners.title') }}"
                             :form-url="route('admin.units.owners.store')">
                             <div class="row">
                                 <x-form.input-select :is-plain-text="false" :input-title="__('default.unit')"
