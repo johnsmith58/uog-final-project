@@ -7,8 +7,8 @@
     {{-- <x-owner-portal-menu /> --}}
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-6">
         <div>
-            <h2 class="fs-3 fw-bold mb-1">Tenant Rent Payments</h2>
-            <div class="text-muted">Review monthly rent evidence submitted for your units.</div>
+            <h2 class="fs-3 fw-bold mb-1">{{ __('default.tenant_rent_payments') }}</h2>
+            <div class="text-muted">{{ __('default.review_monthly_rent_evidence_submitted_for_your_units') }}</div>
         </div>
         <x-owner-property-filter :owner-properties="$ownerProperties" :selected-property-id="$selectedPropertyId" />
     </div>
@@ -19,7 +19,7 @@
         <div class="col-md-4">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase fw-bold fs-7">Awaiting Review</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.awaiting_review') }}</div>
                     <div class="fs-2x fw-bold text-warning">{{ $summary['pending'] }}</div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
         <div class="col-md-4">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase fw-bold fs-7">Verified</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.verified') }}</div>
                     <div class="fs-2x fw-bold text-success">{{ $summary['verified'] }}</div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
         <div class="col-md-4">
             <div class="card h-100">
                 <div class="card-body">
-                    <div class="text-uppercase fw-bold fs-7">Rent Invoiced</div>
+                    <div class="text-uppercase fw-bold fs-7">{{ __('default.rent_invoiced') }}</div>
                     <div class="fs-2x fw-bold text-primary">{{ formatMoney($summary['rent_collected']) }}</div>
                 </div>
             </div>
@@ -44,20 +44,20 @@
 
     <div class="card mb-6">
         <div class="card-header">
-            <h3 class="card-title">Submitted Payment Evidence</h3>
+            <h3 class="card-title">{{ __('default.all_submitted_payment_evidence') }}</h3>
             <div class="card-toolbar text-muted">{{ $payments->total() }} submissions</div>
         </div>
         <div class="table-responsive">
             <table class="table table-row-bordered align-middle mb-0">
                 <thead>
                     <tr class="text-muted text-uppercase fs-7">
-                        <th class="ps-5">Tenant & Charge</th>
-                        <th>Property / Unit</th>
-                        <th>Amount</th>
-                        <th>Submitted</th>
-                        <th>Evidence</th>
-                        <th>Status</th>
-                        <th class="text-end pe-5">Action</th>
+                        <th class="ps-5">{{ __('default.tenant_and_charges') }}</th>
+                        <th>{{ __('default.property_unit') }}</th>
+                        <th>{{ __('default.amount') }}</th>
+                        <th>{{ __('default.submitted') }}</th>
+                        <th>{{ __('default.evidence') }}</th>
+                        <th>{{ __('default.status') }}</th>
+                        <th class="text-end pe-5">{{ __('default.action') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -112,20 +112,20 @@
 
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title"><i class="bi bi-receipt me-2 text-primary"></i>Rent Invoices</h3>
+            <h3 class="card-title"><i class="bi bi-receipt me-2 text-primary"></i>{{ __('default.rent_invoices') }}</h3>
             <div class="card-toolbar text-muted">{{ $rentInvoices->total() }} invoices</div>
         </div>
         <div class="table-responsive">
             <table class="table table-row-bordered align-middle mb-0">
                 <thead>
                     <tr class="text-muted text-uppercase fs-7">
-                        <th class="ps-5">Invoice</th>
-                        <th>Tenant</th>
-                        <th>Property / Unit</th>
-                        <th>Billing Month</th>
-                        <th>Amount</th>
-                        <th>Issued</th>
-                        <th>Type</th>
+                        <th class="ps-5">{{ __('default.invoice') }}</th>
+                        <th>{{ __('default.tenant') }}</th>
+                        <th>{{ __('default.property_unit') }}</th>
+                        <th>{{ __('default.billing_month') }}</th>
+                        <th>{{ __('default.amount') }}</th>
+                        <th>{{ __('default.issued') }}</th>
+                        <th>{{ __('default.type') }}</th>
                     </tr>
                 </thead>
                 <tbody>

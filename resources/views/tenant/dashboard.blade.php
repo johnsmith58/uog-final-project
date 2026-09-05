@@ -72,12 +72,12 @@
         </div>
         <div class="card mb-6">
             <div class="card-header">
-                <h3 class="card-title"><i class="bi bi-house-check me-2 text-primary"></i>Monthly Rent Payments</h3>
+                <h3 class="card-title"><i class="bi bi-house-check me-2 text-primary"></i>{{ __('default.monthly_rent_payments') }}</h3>
                 <div class="card-toolbar text-muted">Only monthly rent charges for your active lease</div>
             </div>
             <div class="table-responsive">
                 <table class="table table-row-bordered align-middle mb-0">
-                    <thead><tr class="text-muted text-uppercase fs-7"><th class="ps-5">Billing Month</th><th>Unit</th><th>Amount Due</th><th>Due Date</th><th>Status</th><th class="text-end pe-5">Action</th></tr></thead>
+                    <thead><tr class="text-muted text-uppercase fs-7"><th class="ps-5">{{ __('default.billing_month') }}</th><th>{{ __('default.unit') }}</th><th>{{ __('default.amount_due') }}</th><th>{{ __('default.due_date') }}</th><th>{{ __('default.status') }}</th><th class="text-end pe-5">{{ __('default.action') }}</th></tr></thead>
                     <tbody>
                     @forelse($rentCharges as $charge)
                         @php

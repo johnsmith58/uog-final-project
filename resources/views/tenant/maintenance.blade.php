@@ -15,7 +15,7 @@
         <div class="d-flex justify-content-between align-items-center mb-6">
             <h2 class=" fs-3 fw-bold">{{ __('default.maintenance_requests') }}</h2>
             <button class="btn btn-light-primary" data-bs-toggle="modal" data-bs-target="#maintenance-request-modal">
-                <i class="bi bi-plus-lg"></i> New Request
+                <i class="bi bi-plus-lg"></i> {{ __('default.new_request') }}
             </button>
         </div>
 
@@ -23,7 +23,7 @@
             <div class="col-md-4">
                 <div class="card">
                     <div class="card-body">
-                        <div class="fw-bold fs-7 text-uppercase">Open</div>
+                        <div class="fw-bold fs-7 text-uppercase">{{ __('default.open') }}</div>
                         <div class="fs-2 fw-bold text-warning">{{ $counts['open'] }}</div>
                     </div>
                 </div>

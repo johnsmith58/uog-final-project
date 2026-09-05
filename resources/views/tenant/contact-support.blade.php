@@ -10,7 +10,7 @@
     @endphp
     <div class="container">
         <x-tenant-portal-menu />
-        <h2 class="mb-6 fs-3 fw-bold">Contact &amp; Support</h2>
+        <h2 class="mb-6 fs-3 fw-bold">{{ __('default.contact_information') }}</h2>
 
         <div class="row g-2">
             <div class="col-lg-6">
@@ -27,7 +27,7 @@
                             <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span
                                         class="symbol-label bg-light"><i class="bi bi-telephone text-primary"></i></span></span>
                                 <div>
-                                    <div class="text-muted fs-7">Hotline</div>
+                                    <div class="text-muted fs-7">{{ __('default.hotline') }}</div>
                                     <div class="fw-semibold">@if($property->hotline)<a
                                     href="tel:{{ $property->hotline }}">{{ $property->hotline }}</a>@else — @endif</div>
                                 </div>
@@ -43,14 +43,14 @@
                             <div class="d-flex align-items-center gap-4 mb-5"><span class="symbol symbol-40px"><span
                                         class="symbol-label bg-light"><i class="bi bi-geo-alt text-primary"></i></span></span>
                                 <div>
-                                    <div class="text-muted fs-7">Office</div>
+                                    <div class="text-muted fs-7">{{ __('default.office') }}</div>
                                     <div class="fw-semibold">{{ $property->office ?: $property->address ?: '—' }}</div>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-4"><span class="symbol symbol-40px"><span
                                         class="symbol-label bg-light"><i class="bi bi-clock text-primary"></i></span></span>
                                 <div>
-                                    <div class="text-muted fs-7">Hours</div>
+                                    <div class="text-muted fs-7">{{ __('default.hours') }}</div>
                                     <div class="fw-semibold">{{ $property->hours ?: '—' }}</div>
                                 </div>
                             </div>
@@ -65,7 +65,7 @@
             <div class="col-lg-6">
                 <div class="card h-100">
                     <div class="card-header">
-                        <h3 class="card-title">Emergency Contacts</h3>
+                        <h3 class="card-title">{{ __('default.emergency_contacts') }}</h3>
                     </div>
                     <div class="card-body">
                         @foreach($emergencyContacts as $contact)

@@ -16,8 +16,8 @@ class MaintenanceRequestController extends Controller
     public function index()
     {
         $selectedStatus = request('status');
-        $perPage = (int) request('per_page', 12);
-        $perPage = in_array($perPage, [12, 24, 48], true) ? $perPage : 12;
+        $perPage = (int) request('per_page', 10);
+        $perPage = in_array($perPage, [10, 25, 50], true) ? $perPage : 10;
         $selectedPropertyId = request('property_id');
         $baseQuery = MaintenanceRequest::query()->with(['requestUser', 'assignedUser', 'unit.property', 'maintenanceRequestCategory'])
             ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)));

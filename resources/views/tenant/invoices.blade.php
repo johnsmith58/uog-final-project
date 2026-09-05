@@ -13,7 +13,7 @@
 
     <div class="card">
         <div class="card-header">
-            <h3 class="card-title">Invoice History</h3>
+            <h3 class="card-title">{{ __('default.invoice_history') }}</h3>
             <div class="card-toolbar text-muted">{{ $invoices->total() }} {{ Str::plural('invoice', $invoices->total()) }}</div>
         </div>
         <div class="table-responsive">
@@ -21,7 +21,7 @@
                 <thead>
                     <tr class="text-muted fw-semibold fs-7 text-uppercase">
                         <th class="ps-5">{{ __('default.description') }}</th>
-                        <th>Month</th>
+                        <th>{{ __('default.month') }}</th>
                         <th>{{ __('default.amount') }}</th>
                         <th>{{ __('default.due_date') }}</th>
                         <th>{{ __('default.status') }}</th>

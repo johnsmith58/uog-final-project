@@ -23,17 +23,17 @@
         </div>
 
         <div class="row g-2 mb-4">
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2x fw-bold mt-3">{{ formatMoney($summary['total_billed']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.collected') }}</div><div class="fs-2x fw-bold text-success mt-3">{{ formatMoney($summary['collected']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.pending') }}</div><div class="fs-2x fw-bold text-warning mt-3">{{ formatMoney($summary['pending']) }}</div></div></div></div>
-            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.overdue') }}</div><div class="fs-2x fw-bold text-danger mt-3">{{ formatMoney($summary['overdue']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.total_billed') }}</div><div class="fs-2 fw-bold mt-3">{{ formatMoney($summary['total_billed']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.collected') }}</div><div class="fs-2 fw-bold text-success mt-3">{{ formatMoney($summary['collected']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.pending') }}</div><div class="fs-2 fw-bold text-warning mt-3">{{ formatMoney($summary['pending']) }}</div></div></div></div>
+            <div class="col-md-6 col-xl-3"><div class="card h-100 border-0"><div class="card-body py-6"><div class="text-uppercase fw-bold fs-6">{{ __('default.overdue') }}</div><div class="fs-2 fw-bold text-danger mt-3">{{ formatMoney($summary['overdue']) }}</div></div></div></div>
         </div>
 
         <div class="card mb-4">
             <div class="card-body" style="padding: 1rem;">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div class="nav nav-pills gap-2">
-                        <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.invoices.index', ['per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ __('default.all') }}</a>
+                        <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.invoices.index', ['per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">All</a>
                         @foreach ($statuses as $status)
                             <a class="btn btn-sm {{ $selectedStatus === $status->value ? 'btn-primary' : 'btn-light' }}" href="{{ route('admin.invoices.index', ['status' => $status->value, 'per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ $status->label() }}</a>
                         @endforeach
@@ -41,9 +41,9 @@
                     <form method="GET" action="{{ route('admin.invoices.index') }}" class="d-flex align-items-center gap-2">
                         @if ($selectedStatus)<input type="hidden" name="status" value="{{ $selectedStatus }}">@endif
                         <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px"
-                            data-control="select2" data-placeholder="{{ __('notifications.all_properties') }}" data-width="220px"
-                            onchange="this.form.submit()"><option value="">{{ __('notifications.all_properties') }}</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach</select>
-                        <label for="invoice-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
+                            data-control="select2" data-placeholder="All Properties" data-width="220px"
+                            onchange="this.form.submit()"><option value="">All Properties</option>@foreach($properties as $property)<option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>{{ $property->name }}</option>@endforeach</select>
+                        <label for="invoice-per-page" class="text-muted fs-7">Per page</label>
                         <select id="invoice-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">
                             @foreach ([10, 25, 50] as $option)<option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>@endforeach
                         </select>
@@ -56,7 +56,7 @@
             <div class="table-responsive">
                 <table class="table table-row-bordered align-middle gy-5 mb-0">
                     <thead class="text-uppercase text-gray-600 fw-semibold bg-white">
-                        <tr>
+                        <tr class="text-nowrap">
                             <th class="ps-7">{{ __('default.invoice') }}</th>
                             <th>{{ __('default.type') }}</th>
                             <th>{{ __('default.property') }}</th>

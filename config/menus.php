@@ -173,7 +173,7 @@ return [
                     'default_params' => null,
                     'svg_icon' => '<i class="bi bi-credit-card"></i>',
                     'permissions' => ['view_invoice'],
-                    'tags' => ['invoices', 'invoices/*'],
+                    'tags' => ['invoices', 'invoices/*', 'payments', 'payments/*'],
                     'menus' => [],
                 ],
                 [

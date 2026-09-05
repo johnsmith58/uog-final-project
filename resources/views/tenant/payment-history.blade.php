@@ -14,8 +14,8 @@
     <h2 class="mb-6 fs-3 fw-bold">{{ __('portal.payment_history') }}</h2>
 
     <div class="row g-2 mb-2">
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">Total Paid</div><div class="fs-2 fw-bold text-success">{{ formatMoney($summary['totalPaid']) }}</div></div></div></div>
-        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">Payments Made</div><div class="fs-2 fw-bold">{{ $summary['paymentsMade'] }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">{{ __('default.total_paid') }}</div><div class="fs-2 fw-bold text-success">{{ formatMoney($summary['totalPaid']) }}</div></div></div></div>
+        <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">{{ __('default.payments_made') }}</div><div class="fs-2 fw-bold">{{ $summary['paymentsMade'] }}</div></div></div></div>
         <div class="col-md-4"><div class="card"><div class="card-body"><div class="fw-bold fs-7 text-uppercase">{{ __('default.verified') }}</div><div class="fs-2 fw-bold text-primary">{{ $summary['verified'] }}</div></div></div></div>
     </div>
 

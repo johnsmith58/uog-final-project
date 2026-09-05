@@ -18,15 +18,12 @@
 
         <div class="card mb-7">
             <div class="card-body">
-                <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">Charge Payment Flow</div>
+                <div class="text-uppercase fw-bold text-gray-600 fs-7 mb-3">{{ __('default.charge_payment_flow') }}</div>
                 <div class="d-flex flex-wrap gap-3">
-                    <span class="badge badge-light-primary fs-8 p-3">1. Charge Types Define
-                        templates</span>
-                    <span class="badge badge-light-warning fs-8 p-3">2. Auto-Generate Create charges per
-                        period</span>
-                    <span class="badge badge-light-info fs-8 p-3">3. Owner Pays Payment and
-                        evidence</span>
-                    <span class="badge badge-light-success fs-8 p-3">4. Invoice Created Formal record
+                    <span class="badge badge-light-primary fs-8 p-3">{{ __('default.define_templates') }}</span>
+                    <span class="badge badge-light-warning fs-8 p-3">{{ __('default.auto_generate') }}</span>
+                    <span class="badge badge-light-info fs-8 p-3">{{ __('default.create_charges_per_period') }}</span>
+                    <span class="badge badge-light-success fs-8 p-3">{{ __('default.owner_pays') }}
                         issued</span>
                 </div>
             </div>
@@ -35,8 +32,8 @@
         <div class="d-flex justify-content-between align-items-center mb-5">
             <form method="GET" class="d-flex align-items-center gap-2">
                 <select name="property_id" class="form-select form-select-solid min-w-200px" data-control="select2"
-                    data-placeholder="{{ __('notifications.all_properties') }}" data-width="220px" onchange="this.form.submit()">
-                    <option value="">{{ __('notifications.all_properties') }}</option>
+                    data-placeholder="All Properties" data-width="220px" onchange="this.form.submit()">
+                    <option value="">All Properties</option>
                     @foreach ($properties as $property)
                         <option value="{{ $property->id }}" @selected(request('property_id') === $property->id)>
                             {{ $property->name }}

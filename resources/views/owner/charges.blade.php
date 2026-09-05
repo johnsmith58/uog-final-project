@@ -43,7 +43,7 @@
                             <th>{{ __('default.amount') }}</th>
                             <th>{{ __('default.due_date') }}</th>
                             <th>{{ __('default.status') }}</th>
-                            <th>Action</th>
+                            <th>{{ __('default.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>

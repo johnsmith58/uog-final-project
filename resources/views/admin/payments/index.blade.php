@@ -21,24 +21,24 @@
 
         <div class="card mb-4"><div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-3" style="padding: 1rem !important;">
             <div class="nav nav-pills gap-2">
-                <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.payments.index', ['per_page' => $perPage]) }}">{{ __('default.all') }}</a>
+                <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}" href="{{ route('admin.payments.index', ['per_page' => $perPage]) }}">All</a>
                 @foreach (App\Enums\PaymentStatusEnum::cases() as $status)
                     <a class="btn btn-sm {{ $selectedStatus === $status->value ? 'btn-primary' : 'btn-light' }}" href="{{ route('admin.payments.index', ['status' => $status->value, 'per_page' => $perPage]) }}">{{ $status->label() }}</a>
                 @endforeach
             </div>
             <form method="GET" action="{{ route('admin.payments.index') }}" class="d-flex align-items-center gap-2">
                 @if ($selectedStatus)<input type="hidden" name="status" value="{{ $selectedStatus }}">@endif
-                <label for="payment-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
+                <label for="payment-per-page" class="text-muted fs-7">Per page</label>
                 <select id="payment-per-page" name="per_page" class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">@foreach ([10, 25, 50] as $option)<option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>@endforeach</select>
             </form>
         </div></div>
 
         <div class="card"><div class="table-responsive"><table class="table table-row-bordered align-middle gy-5 mb-0">
-            <thead class="text-uppercase text-gray-600 fw-semibold bg-white"><tr><th class="ps-7">{{ __('default.invoice_ref') }}</th><th>{{ __('default.amount') }}</th><th>{{ __('default.payment_method') }}</th><th>{{ __('default.paid_at') }}</th><th>{{ __('default.evidence') }}</th><th>{{ __('default.verification') }}</th><th class="text-end pe-7">{{ __('default.action') }}</th></tr></thead>
+            <thead class="text-uppercase text-gray-600 fw-semibold bg-white"><tr class="text-nowrap"><th class="ps-7">{{ __('default.invoice_ref') }}</th><th>{{ __('default.amount') }}</th><th>{{ __('default.payment_method') }}</th><th>{{ __('default.paid_at') }}</th><th>{{ __('default.evidence') }}</th><th>{{ __('default.verification') }}</th><th class="text-end pe-7">{{ __('default.action') }}</th></tr></thead>
             <tbody>
                 @forelse ($payments as $payment)
                     @php($evidence = $payment->evidences->first())
-                    <tr>
+                    <tr >
                         <td class="ps-7"><div class="fw-bold">{{ $payment->invoice?->invoice_no ?? $payment->payment_no }}</div><div class="text-muted text-truncate mw-175px">{{ $payment->charge?->title ?? '—' }}</div></td>
                         <td class="fw-bold">{{ formatMoney($payment->amount, 2) }}</td>
                         <td>{{ $payment->payment_method_type?->label() }}</td>

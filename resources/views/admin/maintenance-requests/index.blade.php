@@ -37,7 +37,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                 <div class="nav nav-pills gap-2">
                     <a class="btn btn-sm {{ $selectedStatus ? 'btn-light' : 'btn-primary' }}"
-                        href="{{ route('admin.maintenance-requests.index', ['per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">All</a>
+                        href="{{ route('admin.maintenance-requests.index', ['per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ __('default.all') }}</a>
                     @foreach (App\Enums\MaintenanceRequestStatusEnum::cases() as $status)
                         <a class="btn btn-sm {{ $selectedStatus === $status->value ? 'btn-primary' : 'btn-light' }}"
                             href="{{ route('admin.maintenance-requests.index', ['status' => $status->value, 'per_page' => $perPage, 'property_id' => $selectedPropertyId]) }}">{{ $status->label() }}</a>
@@ -49,17 +49,17 @@
                         <input type="hidden" name="status" value="{{ $selectedStatus }}">
                     @endif
                     <select name="property_id" class="form-select form-select-sm form-select-solid min-w-200px"
-                        data-control="select2" data-placeholder="All Properties"
+                        data-control="select2" data-placeholder="{{ __('ui.all_properties') }}"
                         data-width="220px" onchange="this.form.submit()">
-                        <option value="">All Properties</option>
+                        <option value="">{{ __('ui.all_properties') }}</option>
                         @foreach($properties as $property)
                             <option value="{{ $property->id }}" @selected($selectedPropertyId === $property->id)>
                         {{ $property->name }}</option>@endforeach
                     </select>
-                    <label for="maintenance-request-per-page" class="text-muted fs-7">Per Page</label>
+                    <label for="maintenance-request-per-page" class="text-muted fs-7">{{ __('ui.per_page') }}</label>
                     <select id="maintenance-request-per-page" name="per_page"
                         class="form-select form-select-sm form-select-solid w-100px" onchange="this.form.submit()">
-                        @foreach ([12, 24, 48] as $option)
+                        @foreach ([10, 25, 50] as $option)
                             <option value="{{ $option }}" @selected($perPage === $option)>{{ $option }}</option>
                         @endforeach
                     </select>
@@ -68,60 +68,97 @@
         </div>
     </div>
 
-    @forelse ($requests as $maintenanceRequest)
-    @php($style = $statusStyles[$maintenanceRequest->status->value])
-    <div class="card mb-2">
-        <div class="card-body p-7">
-            <div class="d-flex align-items-start gap-4">
-                <i class="bi {{ $style['icon'] }} fs-2 {{ $style['class'] }} mt-1"></i>
-                <div class="flex-grow-1">
-                    <div class="d-flex flex-wrap justify-content-between gap-3">
-                        <div>
-                            <div class="d-flex align-items-center gap-3 flex-wrap">
-                                <h3 class="mb-0">{{ $maintenanceRequest->title }}</h3>
-                                <span
-                                    class="badge badge-light-{{ $maintenanceRequest->priority?->value === 'urgent' || $maintenanceRequest->priority?->value === 'high' ? 'danger' : 'warning' }} fs-7">
-                                    {{ $maintenanceRequest->priority?->label() }}
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-row-bordered align-middle gy-5 mb-0">
+                <thead class="text-uppercase text-gray-600 fw-semibold bg-white">
+                    <tr  class="text-nowrap">
+                        <th class="ps-7 min-w-250px">{{ __('default.request') }}</th>
+                        <th class="min-w-150px">{{ __('default.property') }} / {{ __('default.unit') }}</th>
+                        <th>{{ __('default.category') }}</th>
+                        <th>{{ __('default.submitted_by') }}</th>
+                        <th>{{ __('default.assigned_to') }}</th>
+                        <th>{{ __('default.priority') }}</th>
+                        <th>{{ __('default.status') }}</th>
+                        @can('update_maintenance_request')
+                            <th class="text-end pe-7">{{ __('default.action') }}</th>
+                        @endcan
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($requests as $maintenanceRequest)
+                        @php($style = $statusStyles[$maintenanceRequest->status->value])
+                        <tr>
+                            <td class="ps-7">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi {{ $style['icon'] }} fs-3 {{ $style['class'] }} mt-1"></i>
+                                    <div>
+                                        <div class="fw-bold text-gray-900">{{ $maintenanceRequest->title }}</div>
+                                        <div class="text-muted fs-7 text-truncate mw-300px"
+                                            title="{{ $maintenanceRequest->description }}">
+                                            {{ $maintenanceRequest->description }}
+                                        </div>
+                                        @if ($maintenanceRequest->remark)
+                                            <div class="text-info fs-8 mt-1 text-truncate mw-300px"
+                                                title="{{ $maintenanceRequest->remark }}">
+                                                <i class="bi bi-chat-left-text me-1"></i>{{ __('default.admin_note') }}:
+                                                {{ $maintenanceRequest->remark }}
+                                            </div>
+                                        @endif
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="fw-semibold">{{ $maintenanceRequest->unit?->property?->name ?? '—' }}</div>
+                                <div class="text-muted fs-7">{{ $maintenanceRequest->unit?->code ?? '—' }}</div>
+                            </td>
+                            <td>{{ $maintenanceRequest->maintenanceRequestCategory?->name ?? '—' }}</td>
+                            <td>
+                                <div class="fw-semibold">{{ $maintenanceRequest->requestUser?->name ?? '—' }}</div>
+                                <div class="text-muted fs-7">{{ $maintenanceRequest->request_date?->format('d M Y') ?? '—' }}</div>
+                            </td>
+                            <td>
+                                @if ($maintenanceRequest->assignedUser)
+                                    <span class="fw-semibold">{{ $maintenanceRequest->assignedUser->name }}</span>
+                                @else
+                                    <span class="text-muted">{{ __('ui.not_assigned') }}</span>
+                                @endif
+                            </td>
+                            <td>
+                                <span class="badge badge-light-{{ in_array($maintenanceRequest->priority?->value, ['urgent', 'high'], true) ? 'danger' : 'warning' }}">
+                                    {{ $maintenanceRequest->priority?->label() ?? '—' }}
                                 </span>
-                            </div>
-                            <div class="text-muted fs-6 mt-2">
-                                {{ $maintenanceRequest->unit?->property?->name ?? '—' }} ·
-                                {{ $maintenanceRequest->unit?->code ?? '—' }} · by
-                                {{ $maintenanceRequest->requestUser?->name ?? '—' }} ·
-                                {{ $maintenanceRequest->request_date?->format('d M Y') }}
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-3">
-                            <span
-                                class="badge badge-light-{{ str_replace('text-', '', $style['class']) }} fs-6">{{ $maintenanceRequest->status->label() }}</span>
-                            @can('update_maintenance_request')<button type="button"
-                                class="btn btn-icon btn-sm btn-light-primary" data-bs-toggle="modal"
-                                data-bs-target="#maintenance-request-modal-{{ $maintenanceRequest->id }}"
-                                title="{{ __('default.update_request') }}">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>@endcan
-                        </div>
-                    </div>
-
-                    <p class="text-gray-700 fs-6 mt-5 mb-4">{{ $maintenanceRequest->description }}</p>
-
-                    @if ($maintenanceRequest->remark)
-                        <div class="alert alert-info py-3 px-4 mb-4">
-                            <strong>{{ __('default.admin_note') }}:</strong> {{ $maintenanceRequest->remark }}
-                        </div>
-                    @endif
-
-                    <div class="text-gray-600 fw-semibold">
-                        <i class="bi bi-person-gear me-2"></i>
-                        {{ __('default.assigned') }}:
-                        {{ $maintenanceRequest->assignedUser?->name ?? 'Not assigned' }}
-                    </div>
-                </div>
-            </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-light-{{ str_replace('text-', '', $style['class']) }}">
+                                    {{ $maintenanceRequest->status->label() }}
+                                </span>
+                            </td>
+                            @can('update_maintenance_request')
+                                <td class="text-end pe-7">
+                                    <button type="button" class="btn btn-icon btn-sm btn-light-primary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#maintenance-request-modal-{{ $maintenanceRequest->id }}"
+                                        title="{{ __('default.update_request') }}">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </button>
+                                </td>
+                            @endcan
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-12">
+                                {{ __('ui.no_maintenance_requests_found') }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 
     @can('update_maintenance_request')
+        @foreach ($requests as $maintenanceRequest)
         <div class="modal fade" id="maintenance-request-modal-{{ $maintenanceRequest->id }}" tabindex="-1"
             aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
@@ -170,16 +207,13 @@
                     </div>
                 </form>
             </div>
-    </div>@endcan
-    @empty
-    <div class="card">
-        <div class="card-body text-center py-15 text-gray-500">{{ __('ui.no_maintenance_requests_found') }}</div>
-    </div>
-    @endforelse
+        </div>
+        @endforeach
+    @endcan
 
     @if ($requests->hasPages())
         <div class="d-flex flex-wrap justify-content-between align-items-center mt-7 gap-3">
-            <span class="text-muted fs-7">Showing {{ $requests->firstItem() }}–{{ $requests->lastItem() }} of
+            <span class="text-muted fs-7">Showing {{ $requests->firstItem() }}–{{ $requests->lastItem() }} {{ __('default.of') }}
                 {{ $requests->total() }} requests</span>
             {{ $requests->links('pagination::bootstrap-4') }}
         </div>
