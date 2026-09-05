@@ -36,7 +36,7 @@
                 </div>
         </div>@else<div class="alert alert-info">{{ __('portal.no_active_lease') }}</div>@endif
         <div class="row g-2 mb-2">
-            <div class="col-md-4">
+            <div class="col-md-4 mb-1">
                 <div class="card">
                     <div class="card-body">
                         <div class="fw-bold text-uppercase fs-7">{{ __('portal.lease_remaining') }}</div>
@@ -48,7 +48,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4 mb-1">
                 <div class="card">
                     <div class="card-body">
                         <div class="fw-bold text-uppercase fs-7">{{ __('portal.pending_payment') }}</div>
@@ -60,7 +60,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-4 mb-1">
                 <div class="card">
                     <div class="card-body">
                         <div class="fw-bold text-uppercase fs-7">{{ __('portal.open_requests') }}</div>

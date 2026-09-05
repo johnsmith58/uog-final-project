@@ -6,7 +6,7 @@
     <div class="container">
 
         <div class="row">
-            <div class="col-9">
+            <div class="col-md-9 col-sm-12">
                 <x-detail-view :model="$admin" :form-title="__('default.staff_details')" edit-route="admin.admins.edit" :id="$admin->id"
                     :permission="'staff'">
                     <div class="row mb-7">

@@ -11,7 +11,7 @@ $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress
             class="text-muted">{{ __('portal.portfolio_overview') }}</span>
     </div>
     <div class="row g-2 mb-4">
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 mb-2">
             <div class="card">
                 <div class="card-body">
                     <div class="fw-bold fs-7 text-uppercase">{{ __('portal.units_owned') }}</div>
@@ -20,7 +20,7 @@ $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 mb-2">
             <div class="card">
                 <div class="card-body">
                     <div class="fw-bold fs-7 text-uppercase">{{ __('portal.active_tenants') }}</div>
@@ -29,7 +29,7 @@ $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 mb-2">
             <div class="card">
                 <div class="card-body">
                     <div class="fw-bold fs-7 text-uppercase">{{ __('portal.income_collected') }}</div>
@@ -38,7 +38,7 @@ $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress
                 </div>
             </div>
         </div>
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl-3 mb-2">
             <div class="card">
                 <div class="card-body">
                     <div class="fw-bold fs-7 text-uppercase">{{ __('portal.pending_payments') }}</div>
@@ -51,7 +51,7 @@ $statusStyles = ['pending' => 'warning', 'assigned' => 'secondary', 'in_progress
         </div>
     </div>
     <div class="row g-2">
-        <div class="col-xl-6">
+        <div class="col-xl-6 mb-2">
             <div class="card h-100">
                 <div class="card-header">
                     <h3 class="card-title">{{ __('portal.units_quick_view') }}</h3>
