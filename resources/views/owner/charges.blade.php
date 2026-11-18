@@ -48,7 +48,8 @@
                     </thead>
                     <tbody>
                         @forelse($charges as $charge)@php
-                            $pendingPayment = $charge->payments->contains(fn ($payment) => $payment->status?->value === 'pending');
+                            $pendingPayment = $charge->status !== \App\Enums\ChargeStatusEnum::CANCELLED
+                                && $charge->payments->contains(fn ($payment) => $payment->status?->value === 'pending');
                             $invoicePayment = $charge->payments->first(fn ($payment) => $payment->invoice !== null);
                         @endphp
                             <tr>
@@ -62,15 +63,16 @@
                                 <td>@if($invoicePayment)<span
                                         class="badge badge-light-success">{{ __('ui.invoice_created') }}</span>@elseif($pendingPayment)<span
                                 class="badge badge-light-primary">{{ __('ui.under_review') }}</span>@else<span
-                                        class="badge badge-light-{{ in_array($charge->status->value, $payable) ? 'warning' : 'success' }}">{{ $charge->status->label() }}</span>@endif
+                                        class="badge badge-light-{{ $charge->status === \App\Enums\ChargeStatusEnum::CANCELLED ? 'secondary' : (in_array($charge->status->value, $payable) ? 'warning' : 'success') }}">{{ $charge->status->label() }}</span>@endif
                                 </td>
                                 <td>@if(in_array($charge->status->value, $payable) && !$pendingPayment && !$invoicePayment)<button
                                     class="btn btn-sm btn-light-primary pay-charge" data-id="{{ $charge->id }}"
                                     data-title="{{ $charge->title }}" data-unit="{{ $charge->unit?->code }}"
                                     data-amount="{{ number_format($charge->balance_amount) }}" data-bs-toggle="modal"
                                 data-bs-target="#pay-charge-modal"><i class="bi bi-credit-card me-1"></i>{{ __('ui.pay') }}</button>@elseif($invoicePayment)<span
-                                        class="text-success">#{{ $invoicePayment->invoice->invoice_no }}</span>@else<span
-                                        class="text-muted">{{ __('ui.awaiting_review_status') }}</span>@endif</td>
+                                        class="text-success me-2">#{{ $invoicePayment->invoice->invoice_no }}</span>
+                                    <button type="button" class="btn btn-icon btn-sm btn-light-primary" title="{{ __('default.view_details') }}" aria-label="{{ __('default.view_details') }}" data-bs-toggle="modal" data-bs-target="#invoice-modal-{{ $invoicePayment->invoice->id }}"><i class="bi bi-eye"></i></button>@elseif($pendingPayment)<span
+                                        class="text-muted">{{ __('ui.awaiting_review_status') }}</span>@else<span class="text-muted">—</span>@endif</td>
                         </tr>@empty<tr>
                             <td colspan="6" class="text-center text-muted py-10">{{ __('ui.no_charges_found') }}</td>
                         </tr>@endforelse
@@ -92,17 +94,19 @@
                             <th>{{ __('default.amount') }}</th>
                             <th>{{ __('ui.issued') }}</th>
                             <th>{{ __('default.status') }}</th>
+                            <th>{{ __('default.action') }}</th>
                         </tr>
                     </thead>
                     <tbody>@forelse($invoices as $invoice)
                         <tr>
-                            <td class="ps-5">{{ $invoice->payment?->charge?->title ?? $invoice->invoice_no }}</td>
+                            <td class="ps-5"><div class="fw-bold">{{ $invoice->invoice_no }}</div><div class="text-muted fs-7">{{ $invoice->payment?->charge?->title }}</div></td>
                             <td>{{ $invoice->unit?->code }}</td>
                             <td class="fw-bold">{{ formatMoney($invoice->amount) }}</td>
                             <td>{{ $invoice->issued_at?->format('d M Y') }}</td>
                             <td><span class="badge badge-light-success">Paid</span></td>
+                            <td><button type="button" class="btn btn-icon btn-sm btn-light-primary" title="{{ __('default.view_details') }}" aria-label="{{ __('default.view_details') }}" data-bs-toggle="modal" data-bs-target="#invoice-modal-{{ $invoice->id }}"><i class="bi bi-eye"></i></button></td>
                     </tr>@empty<tr>
-                            <td colspan="5" class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</td>
+                            <td colspan="6" class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</td>
                         </tr>@endforelse
                     </tbody>
                 </table>
@@ -110,6 +114,9 @@
             <div class="card-footer">{{ $invoices->links() }}</div>@endif
         </div>
     </div>
+    @foreach ($modalInvoices as $invoice)
+        <x-invoice-details-modal :invoice="$invoice" />
+    @endforeach
     <div class="modal fade" id="pay-charge-modal" tabindex="-1">
         <div class="modal-dialog">
             <form method="POST" action="{{ route('owner.charges.payment') }}" enctype="multipart/form-data" class="modal-content">@csrf<input type="hidden" name="charge_id" id="pay-charge-id">

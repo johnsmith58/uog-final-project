@@ -76,20 +76,20 @@ class PaymentNotificationService
     public function notifyChargeCreated(Charge $charge, ?User $creator): void
     {
         $charge->loadMissing('user', 'unit');
-        $landlord = $charge->user;
+        $payer = $charge->user;
 
-        if (! $landlord) {
+        if (! $payer) {
             return;
         }
 
         $this->notifyUsers(
-            collect([$landlord]),
+            collect([$payer]),
             $creator,
             $charge,
             $charge->unit?->property_id,
             'New charge generated',
             $charge->title.' of '.number_format((float) $charge->amount, 2).' '.config('system.currency').' was generated for unit '.($charge->unit?->code ?? '—').'.',
-            ['charge_id' => $charge->id, 'unit_id' => $charge->unit_id, 'route' => 'owner.charges'],
+            ['charge_id' => $charge->id, 'unit_id' => $charge->unit_id, 'route' => $payer->hasRole(Role::$tenant) ? 'tenant.dashboard' : 'owner.charges'],
             NotificationPriorityEnum::REMINDER,
         );
     }

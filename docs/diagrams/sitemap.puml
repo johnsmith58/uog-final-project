@@ -1,0 +1,97 @@
+@startmindmap
+title Property Management System - Sitemap
+' Sources: routes/web.php, routes/auth.php, config/*menus.php
+' Page hierarchy only; form submissions, API/data endpoints, downloads and vendor utilities are omitted.
+' Portal access is role restricted; admin pages also follow configured permissions.
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName Arial
+* Property Management System
+** Authentication
+*** Sign In\n/letadminin
+*** Forgot Password\n/forgot-password
+*** Reset Password\n/reset-password/{token}
+*** Two-Factor Challenge\n/two-factor-challenge
+** Shared Account Pages (authenticated)
+*** My Profile\n/profile/{authId}
+**** Edit Profile\n/profile/{authId}/edit
+*** Confirm Password\n/user/confirm-password
+** Admin Portal
+*** Dashboard\n/admin
+**** Alternate Dashboard URL\n/
+*** User Management
+**** Staff\n/admins
+***** Create\n/admins/create
+***** Details\n/admins/{admin}
+***** Edit\n/admins/{admin}/edit
+**** Property Owners\n/property-owners
+***** Create\n/property-owners/create
+***** Details\n/property-owners/{property_owner}
+***** Edit\n/property-owners/{property_owner}/edit
+**** Tenants\n/tenants
+***** Create\n/tenants/create
+***** Details\n/tenants/{tenant}
+***** Edit\n/tenants/{tenant}/edit
+**** Roles and Permissions\n/roles
+***** Create\n/roles/create
+***** Details\n/roles/{role}
+***** Edit\n/roles/{role}/edit
+*** Buildings and Units
+**** Properties\n/properties
+***** Create\n/properties/create
+***** Details\n/properties/{property}
+***** Edit\n/properties/{property}/edit
+**** Buildings\n/buildings
+***** Create\n/buildings/create
+***** Details\n/buildings/{building}
+***** Edit\n/buildings/{building}/edit
+**** Units\n/units
+***** Create\n/units/create
+***** Details\n/units/{unit}
+***** Edit\n/units/{unit}/edit
+**** Room Owners\n/room-owners
+*** Leases\n/leases
+**** Create\n/leases/create
+**** Details\n/leases/{lease}
+**** Edit\n/leases/{lease}/edit
+*** Maintenance Requests\n/maintenance-requests
+*** Billing and Payments
+**** Invoices\n/invoices
+**** Payments\n/payments
+**** Payment Review\n/payment-review
+**** Charge Types\n/charge-types
+**** Generated Charges\n/generated-charges
+*** Reports
+**** Financial\n/reports/financial
+**** Occupancy\n/reports/occupancy
+**** Lease\n/reports/lease
+**** Maintenance\n/reports/maintenance
+**** Tenants\n/reports/tenants
+**** Owner Portfolio\n/reports/owner-portfolio
+*** Communication Centre
+**** Notifications\n/notifications
+***** Create Notification\n/notifications/create
+*** Settings
+**** Audit Log\n/settings/audit-log
+**** Profile (admin URL)\n/auth/user/{authId}
+***** Edit Profile (admin URL)\n/auth/user/edit/{authId}
+** Property Owner Portal
+*** Overview\n/owner/dashboard
+*** My Units\n/owner/units
+*** Tenants\n/owner/tenants
+*** Lease Information\n/owner/leases
+*** Charges and Invoices\n/owner/charges
+*** Maintenance\n/owner/maintenance
+*** Payment History\n/owner/payment-history
+*** Tenant Rent Payments\n/owner/rent-payments
+*** Notifications\n/owner/notifications
+** Tenant Portal
+*** Overview\n/tenant/dashboard
+*** My Lease\n/tenant/lease
+*** Invoices and Payments\n/tenant/invoices
+*** Maintenance\n/tenant/maintenance
+*** Payment History\n/tenant/payment-history
+*** Contact Support\n/tenant/contact-support
+*** Notifications\n/tenant/notifications
+** Error Pages
+*** 404 - Unmatched URL\n/{any}
+@endmindmap

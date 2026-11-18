@@ -120,7 +120,7 @@ class TenantDashboardController extends Controller
         $invoices = Invoice::query()
             ->where('user_id', $tenant->id)
             ->whereIn('unit_id', $unitIds)
-            ->with(['unit', 'payment.charge'])
+            ->with(['user', 'unit.property', 'payment.charge.chargeType'])
             ->latest('issued_at')
             ->paginate(15)
             ->withQueryString();

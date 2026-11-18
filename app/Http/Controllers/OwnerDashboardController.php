@@ -119,8 +119,9 @@ class OwnerDashboardController extends Controller
         $charges = Charge::query()
             ->where('user_id', $owner->id)
             ->whereIn('unit_id', $ownedUnitIds)
+            ->whereDoesntHave('payments.invoice')
             ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)))
-            ->with(['unit.property', 'payments.invoice'])->latest('due_date')->paginate(15)->withQueryString();
+            ->with(['chargeType', 'unit.property', 'payments.invoice'])->latest('due_date')->paginate(15)->withQueryString();
         $pending = $charges->getCollection()->whereIn('status', [ChargeStatusEnum::PENDING, ChargeStatusEnum::OVERDUE, ChargeStatusEnum::PARTIALLY_PAID]);
         $invoices = Invoice::query()
             ->where('user_id', $owner->id)
@@ -128,7 +129,12 @@ class OwnerDashboardController extends Controller
             ->when($selectedPropertyId, fn ($query) => $query->whereHas('unit', fn ($unitQuery) => $unitQuery->where('property_id', $selectedPropertyId)))
             ->with(['unit.property', 'payment.charge'])->latest('issued_at')->paginate(10, ['*'], 'invoices_page')->withQueryString();
 
-        return view('owner.charges', compact('owner', 'charges', 'pending', 'invoices', 'ownerProperties', 'selectedPropertyId'));
+        $modalInvoices = $invoices->getCollection()
+            ->concat($charges->getCollection()->flatMap(fn (Charge $charge) => $charge->payments->pluck('invoice')->filter()))
+            ->unique('id');
+        $modalInvoices->loadMissing(['user', 'unit', 'payment.charge.chargeType']);
+
+        return view('owner.charges', compact('owner', 'charges', 'pending', 'invoices', 'modalInvoices', 'ownerProperties', 'selectedPropertyId'));
     }
 
     public function submitPayment(SubmitOwnerPaymentRequest $request, PaymentNotificationService $notificationService)

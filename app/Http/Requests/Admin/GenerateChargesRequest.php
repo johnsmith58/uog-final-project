@@ -19,6 +19,7 @@ class GenerateChargesRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'override_amount' => ['nullable', 'numeric', 'min:0.01', 'decimal:0,2'],
             'billing_month' => ['required', 'date_format:Y-m'],
             'apply_type' => ['required', new Enum(ChargeAppliesToEnum::class)],
             'charge_type_ids' => ['required', 'array', 'min:1'],
@@ -41,9 +42,10 @@ class GenerateChargesRequest extends FormRequest
 
             if ($applyType && ChargeType::query()
                 ->whereIn('id', $this->input('charge_type_ids', []))
+                ->whereNotNull('property_id')
                 ->where('property_id', '!=', $this->property_id)
                 ->exists()) {
-                $validator->errors()->add('charge_type_ids', 'Every selected charge type must belong to the selected property.');
+                $validator->errors()->add('charge_type_ids', 'Every selected charge type must apply to all properties or belong to the selected property.');
             }
 
             if ($needsBuilding && ! $this->filled('building_id')) {

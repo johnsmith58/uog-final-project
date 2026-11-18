@@ -45,7 +45,7 @@ class GeneratedChargeController extends Controller
         $count = $this->chargeGenerationService->generate(
             $request->billing_month,
             $request->charge_type_ids,
-            $request->safe()->only(['apply_type', 'property_id', 'building_id', 'unit_id']),
+            $request->safe()->only(['apply_type', 'property_id', 'building_id', 'unit_id', 'override_amount']),
         );
 
         return redirect()->route('admin.generated-charges.index')

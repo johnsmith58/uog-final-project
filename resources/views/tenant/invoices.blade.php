@@ -20,29 +20,36 @@
             <table class="table table-row-bordered align-middle">
                 <thead>
                     <tr class="text-muted fw-semibold fs-7 text-uppercase">
-                        <th class="ps-5">{{ __('default.description') }}</th>
+                        <th class="ps-5">{{ __('default.invoice') }}</th>
+                        <th>{{ __('default.description') }}</th>
                         <th>{{ __('default.month') }}</th>
                         <th>{{ __('default.amount') }}</th>
                         <th>{{ __('default.due_date') }}</th>
                         <th>{{ __('default.status') }}</th>
+                        <th class="text-end pe-5">{{ __('default.action') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($invoices as $invoice)
                         @php($charge = $invoice->payment?->charge)
                         <tr>
-                            <td class="ps-5">{{ $charge?->title ?? $invoice->invoice_no }}</td>
+                            <td class="ps-5"><div class="fw-bold text-gray-900">{{ $invoice->invoice_no }}</div><div class="text-muted">{{ $invoice->issued_at?->format('Y-m-d') }}</div></td>
+                            <td>{{ $charge?->title ?? '—' }}</td>
                             <td>{{ $charge?->billing_month?->format('Y-m') ?? $invoice->issued_at?->format('Y-m') ?? '—' }}</td>
                             <td class="fw-bold">{{ formatMoney($invoice->amount) }}</td>
                             <td>{{ $charge?->due_date?->format('d M Y') ?? '—' }}</td>
                             <td><span class="badge badge-light-success">Paid</span></td>
+                            <td class="text-end pe-5"><button type="button" class="btn btn-icon btn-sm btn-light-primary" title="{{ __('default.view_details') }}" aria-label="{{ __('default.view_details') }}" data-bs-toggle="modal" data-bs-target="#invoice-modal-{{ $invoice->id }}"><i class="bi bi-eye"></i></button></td>
                         </tr>
                     @empty
-                        <tr><td colspan="5" class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</td></tr>
+                        <tr><td colspan="7" class="text-center text-muted py-10">{{ __('default.no_invoices_found') }}</td></tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+        @foreach ($invoices as $invoice)
+            <x-invoice-details-modal :invoice="$invoice" />
+        @endforeach
         @if($invoices->hasPages())
             <div class="card-footer">{{ $invoices->links() }}</div>
         @endif

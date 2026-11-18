@@ -155,6 +155,15 @@
                     @error('unit_id')
                     <div class="text-danger fs-7 mt-2">{{ $message }}</div>@enderror
                 </div>
+                <div class="mb-5">
+                    <label class="form-label" for="generate-override-amount">Override Amount</label>
+                    <input type="number" name="override_amount" id="generate-override-amount"
+                        value="{{ old('override_amount') }}" min="0.01" step="0.01"
+                        class="form-control form-control-solid" placeholder="Use default amount">
+                    <div class="text-muted fs-7 mt-2">Optional final amount for each generated charge. Leave blank to use the active lease rent for Monthly Rent, or the charge type amount and basis for other charges. The final amount must be greater than zero.</div>
+                    @error('override_amount')
+                    <div class="text-danger fs-7 mt-2">{{ $message }}</div>@enderror
+                </div>
                 <label class="form-label required">Charge
                     Types to Generate</label>
                 <div id="charge-type-options">
@@ -164,7 +173,7 @@
                             class="form-check-input me-3" type="checkbox" name="charge_type_ids[]"
                             value="{{ $chargeType->id }}" @checked(!old('charge_type_ids') || in_array($chargeType->id, old('charge_type_ids', []), true))><span
                             class="form-check-label flex-grow-1"><strong>{{ $chargeType->name }}</strong><span
-                                class="d-block text-muted fs-7">{{ formatMoney($chargeType->amount, 2) }} ·
+                                class="d-block text-muted fs-7">{{ $chargeType->category === 'Rent' && $chargeType->frequency === \App\Enums\ChargeFrequencyEnum::MONTHLY ? 'Active lease rent' : formatMoney($chargeType->amount, 2) }} ·
                                 {{ $chargeType->frequency->label() }}</span></span><span
                     class="badge badge-light-primary">{{ $chargeType->category }}</span></label>@endforeach
                     <div id="no-matching-charge-types" class="text-muted py-4">Choose an apply type to see matching
@@ -172,8 +181,7 @@
                 </div>
                 @error('charge_type_ids')
                 <div class="text-danger fs-7 mt-2">{{ $message }}</div>@enderror
-                <div class="alert alert-warning mt-5 mb-0">Charges are generated for registered unit owners according to
-                    each charge type's apply type. Existing
+                <div class="alert alert-warning mt-5 mb-0">Monthly Rent charges use the active lease rent and are assigned to the tenant. Other charges are assigned to unit owners. Existing
                     charges for the same charge type and billing period are skipped.</div>
             </div>
             <div class="modal-footer"><button type="button" class="btn btn-light"
@@ -228,7 +236,7 @@
                 typeOptions.forEach(option => {
                     const matches = Boolean(property.value)
                         && Boolean(selectedType)
-                        && option.dataset.propertyId === property.value;
+                        && (!option.dataset.propertyId || option.dataset.propertyId === property.value);
                     option.classList.toggle('d-none', !matches);
                     option.querySelector('input').disabled = !matches;
                     if (matches) matchingCount++;
@@ -245,7 +253,7 @@
             building.addEventListener('change', refreshUnits);
             refreshTargets();
 
-            @if($errors->hasAny(['billing_month', 'apply_type', 'charge_type_ids', 'property_id', 'building_id', 'unit_id']))
+            @if($errors->hasAny(['override_amount', 'billing_month', 'apply_type', 'charge_type_ids', 'property_id', 'building_id', 'unit_id']))
                 bootstrap.Modal.getOrCreateInstance(document.getElementById('generate-charges-modal')).show();
             @endif
     });
